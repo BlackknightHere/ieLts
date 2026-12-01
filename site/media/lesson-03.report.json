@@ -1,0 +1,33 @@
+{
+  "lesson": "lesson-03",
+  "draft": false,
+  "sourceHash": "75ad100d1c1febfc9f7df38bfd37090f235dbd87605d0df6c7c67c36743df141",
+  "sharedHash": "63a6cb8a0eca265a4989d9183a81c8cce8d7cfad4989e00160f1ba592c7a719b",
+  "voices": {
+    "th": {
+      "provider": "paxa",
+      "name": "voice_e515f5c4c8044bb9b17618976c47efc6"
+    },
+    "en": {
+      "provider": "edge",
+      "name": "en-GB-SoniaNeural"
+    }
+  },
+  "duration": 374.695,
+  "scenes": [
+    "title",
+    "hook",
+    "rank1",
+    "rank2",
+    "try1",
+    "scan",
+    "read",
+    "work",
+    "skim",
+    "summary"
+  ],
+  "warnings": [],
+  "newSentences": 58,
+  "creditsCharged": 42.88,
+  "builtAt": "2026-12-01T13:00:23.929Z"
+}

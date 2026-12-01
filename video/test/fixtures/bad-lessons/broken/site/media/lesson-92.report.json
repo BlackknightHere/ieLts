@@ -1,0 +1,27 @@
+{
+  "lesson": "lesson-92",
+  "draft": true,
+  "sourceHash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "voices": {
+    "th": {
+      "provider": "edge",
+      "name": "th-TH-NiwatNeural"
+    },
+    "en": {
+      "provider": "edge",
+      "name": "en-GB-SoniaNeural"
+    }
+  },
+  "duration": 200,
+  "scenes": [
+    "open",
+    "middle",
+    "close"
+  ],
+  "warnings": [
+    "open: content reaches x=1900, safe area ends at 1800"
+  ],
+  "newSentences": 0,
+  "creditsCharged": 0,
+  "builtAt": "2026-12-01T00:00:00.000Z"
+}

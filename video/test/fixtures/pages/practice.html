@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน้าทดสอบ งานฝึกที่ไม่มีคลิป</title>
+<link rel="stylesheet" href="../../../../site/assets/fonts.css">
+<link rel="stylesheet" href="../../../../site/assets/style.css">
+</head>
+<body>
+<!-- Test page, not a lesson. A practice-shaped page: question screens and a finish screen, no clip.
+     It carries the question shapes that lessons 2 onward use and lesson 1 does not:
+     data-accept, a keyed answer with capital letters, data-hint, data-answer-label,
+     choices written in the page, and an explanation with bold text of its own. -->
+<div class="wrap wide">
+  <header class="topbar">
+    <a class="site" href="../../../../site/index.html">สมุดติว IELTS</a>
+  </header>
+
+  <main class="flow" data-lesson="t1">
+    <div class="flow-head">
+      <p class="no">หน้าทดสอบ งานฝึกที่ไม่มีคลิป</p>
+      <div class="meter">
+        <div class="progress" role="progressbar" aria-label="ความคืบหน้าของบท" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"><span></span></div>
+        <p class="count">ขั้นที่ 1 จาก 5</p>
+      </div>
+    </div>
+
+    <div data-shared="passage" hidden>
+      <p class="passage" lang="en">The first bridge in <span id="ev-g2">New York was opened in 1883</span>. The old bridge in the village was built of <span id="ev-g1">grey stone</span>, and nobody knows who paid for it.</p>
+    </div>
+
+    <section class="screen" data-type="ask" data-screen="q-g1">
+      <p class="kind"></p>
+      <h2>เติมคำจากบทความ ONE WORD ONLY</h2>
+      <div data-use="passage"></div>
+      <div class="q" data-id="g1" data-answer="grey" data-accept="gray|Grey Stone" data-ref="ev-g1">
+        <label class="q-text" lang="en" for="g1">The village bridge was made of <input id="g1" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"> stone.</label>
+        <div class="actions"></div>
+        <p class="why" hidden>บทความเขียนว่า <b>grey stone</b> คำที่บอกสีของหินคือ grey</p>
+      </div>
+    </section>
+
+    <section class="screen" data-type="ask" data-screen="q-g2" hidden>
+      <p class="kind"></p>
+      <h2>เติมคำจากบทความ NO MORE THAN TWO WORDS</h2>
+      <div data-use="passage"></div>
+      <div class="q" data-id="g2" data-answer="New York" data-hint="ยังไม่ถูก ดูชื่อเมืองในประโยคแรกอีกครั้ง" data-ref="ev-g2">
+        <label class="q-text" lang="en" for="g2">A bridge opened in <input id="g2" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"> in 1883.</label>
+        <div class="actions"></div>
+        <p class="why" hidden>ช่องว่างอยู่หลัง in จึงเป็นชื่อสถานที่ บทความเขียนว่า New York was opened in 1883</p>
+      </div>
+    </section>
+
+    <section class="screen" data-type="ask" data-screen="q-m1" hidden>
+      <p class="kind"></p>
+      <h2>ประโยคนี้ตรงกับบทความไหม</h2>
+      <div class="q" data-id="m1" data-answer="ng" data-answer-label="NOT GIVEN">
+        <p class="q-text" lang="en">The village paid for the old bridge.</p>
+        <div class="choices" role="group" aria-label="เลือกคำตอบ"><button type="button" data-v="t">TRUE</button><button type="button" data-v="f">FALSE</button><button type="button" data-v="ng">NOT GIVEN</button></div>
+        <p class="why" hidden>บทความบอกว่าไม่มีใครรู้ว่าใครจ่าย จึงไม่มีข้อมูล</p>
+      </div>
+    </section>
+
+    <section class="screen" data-type="ask" data-screen="q-m2" hidden>
+      <p class="kind"></p>
+      <h2>คำที่ขีดเส้นใต้เป็นคำชนิดไหน</h2>
+      <div class="q" data-id="m2" data-answer="verb">
+        <p class="q-text" lang="en">Nobody <u>knows</u> who paid for it.</p>
+        <div class="choices" role="group" aria-label="เลือกชนิดของคำ"></div>
+        <p class="why" hidden>อยู่หลังประธาน Nobody และบอกว่าทำอะไร</p>
+      </div>
+    </section>
+
+    <section class="screen" data-type="done" data-screen="done" hidden>
+      <p class="kind">จบงานฝึก</p>
+      <h2>จบงานฝึกแล้ว</h2>
+      <div class="score">
+        <p>แบบฝึกทำถูก <span class="num">0 / 4</span></p>
+        <button type="button" class="button mark-done">บันทึกว่าเรียนบทนี้จบแล้ว</button>
+        <button type="button" class="button quiet reset">ล้างคำตอบ แล้วเริ่มใหม่</button>
+      </div>
+      <div class="missed" data-live></div>
+    </section>
+
+    <div class="flow-nav">
+      <div class="inner">
+        <button type="button" class="prev">ย้อนกลับ</button>
+        <button type="button" class="next">ถัดไป</button>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="../../../../site/assets/app.js"></script>
+<script src="../../../../site/assets/flow.js"></script>
+</body>
+</html>

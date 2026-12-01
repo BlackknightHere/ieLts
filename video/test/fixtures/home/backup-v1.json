@@ -1,0 +1,10 @@
+{
+  "app": "ielts-notebook",
+  "version": 1,
+  "exportedAt": "2026-11-20T06:00:00.000Z",
+  "data": {
+    "ielts.lesson.01": "{\"answers\":{\"a1\":{\"v\":\"noun\",\"ok\":true,\"tries\":1},\"a2\":{\"v\":\"verb\",\"ok\":true,\"tries\":2}},\"done\":true}",
+    "ielts.mocks": "[{\"date\":\"2026-11-19\",\"name\":\"ตัวอย่างทางการ ชุด 1\",\"reading\":12,\"listening\":14}]",
+    "ielts.player": "{\"rate\":1.25,\"captions\":true}"
+  }
+}

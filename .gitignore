@@ -1,0 +1,16 @@
+# secrets and local settings
+video/.env
+
+# dependencies and caches
+video/node_modules/
+video/.venv/
+video/out/
+voice-lab/
+
+# large generated media (clips are rebuilt by video/build.mjs)
+site/media/*.mp4
+backup/
+
+# trial audio made from the owner's voice clip, and the raw clip itself
+site/mockups/voices-local/
+video/clips/

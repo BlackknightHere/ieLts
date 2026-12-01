@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>สมุดติว IELTS</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="site" href="index.html">สมุดติว IELTS</a>
+    <nav><a href="#lessons">บทเรียน</a><a href="#scores">คะแนนซ้อม</a><a href="#plan">แผน 12 สัปดาห์</a></nav>
+  </header>
+
+  <main>
+    <!-- shown by home.js only when the browser refuses to keep data -->
+    <p class="notice" id="storage-note" hidden>เบราว์เซอร์นี้ไม่ยอมให้เก็บข้อมูล ความคืบหน้า งานฝึกที่ติ๊ก และคะแนนซ้อมจะไม่ถูกบันทึก ลองเปิดด้วย Chrome หน้าต่างปกติ ไม่ใช่หน้าต่างไม่ระบุตัวตน</p>
+
+    <section class="hero">
+      <h1>เรียน IELTS ทีละบท ให้ถึง 5.5 ถึง 6.0</h1>
+      <p class="lead">แต่ละบทมีคลิปสั้น ใจความสำคัญ และแบบฝึกที่เฉลยพร้อมเหตุผล เริ่มจาก Reading กับ Grammar ก่อน</p>
+
+      <div class="demo">
+        <p class="sentence" lang="en">A <span class="mark adj">German</span> <span class="mark noun">inventor</span> <span class="mark adv">quickly</span> <span class="mark verb">built</span> a <span class="mark adj">wooden</span> <span class="mark noun">machine</span>.</p>
+        <div class="legend">
+          <button type="button" data-type="noun" aria-pressed="false">noun</button>
+          <button type="button" data-type="verb" aria-pressed="false">verb</button>
+          <button type="button" data-type="adj" aria-pressed="false">adjective</button>
+          <button type="button" data-type="adv" aria-pressed="false">adverb</button>
+          <p class="hint">กดชนิดของคำ เพื่อดูว่าคำไหนในประโยคเป็นชนิดนั้น</p>
+        </div>
+      </div>
+
+      <!-- home.js points this at the lesson to study next and says where the learner is -->
+      <div class="continue">
+        <a class="button" id="continue" href="lessons/01-word-types.html">เริ่มบทที่ 1</a>
+        <p class="where" id="continue-where"></p>
+      </div>
+    </section>
+
+    <section class="block" id="lessons">
+      <h2>บทเรียน</h2>
+      <p class="sub">สัปดาห์ละ 4 บท กับงานฝึกจากข้อสอบจริงที่ทำบนกระดาษแล้วกลับมาติ๊ก บทที่มีป้าย ร่าง เรียนได้ครบทุกขั้น แต่คลิปยังใช้เสียงพากย์ทดลอง บทที่ขึ้นว่ายังไม่เปิดเป็นหัวข้อที่วางไว้ ยังไม่ได้ทำ</p>
+      <div class="week-list" id="weeks"></div>
+    </section>
+
+    <section class="block" id="scores">
+      <h2>คะแนนซ้อมจากข้อสอบจริง</h2>
+      <p class="sub">ทำข้อสอบจริง ตรวจกับเฉลย แล้วใส่จำนวนข้อที่ถูก ใส่ทักษะเดียวก็ได้</p>
+      <form class="score-form" id="score-form" novalidate>
+        <div class="field name">
+          <label for="score-name">ชื่อข้อสอบ</label>
+          <input id="score-name" name="name" type="text" maxlength="80" autocomplete="off" placeholder="เช่น ตัวอย่างทางการ ชุด 1">
+        </div>
+        <div class="field">
+          <label for="score-reading">Reading ถูกกี่ข้อ จาก 40</label>
+          <input id="score-reading" name="reading" type="number" min="0" max="40" step="1" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label for="score-listening">Listening ถูกกี่ข้อ จาก 40</label>
+          <input id="score-listening" name="listening" type="number" min="0" max="40" step="1" inputmode="numeric">
+        </div>
+        <button class="button" type="submit">บันทึกคะแนน</button>
+      </form>
+      <p class="msg" id="score-msg" role="status"></p>
+      <p class="empty" id="score-empty">ยังไม่มีคะแนน เริ่มจากข้อสอบตัวอย่าง 1 ชุดในสัปดาห์ที่ 0 แล้วกลับมาใส่คะแนนที่นี่</p>
+      <div class="table-wrap score-log" id="score-table" hidden>
+        <table>
+          <thead><tr><th>วันที่</th><th>ข้อสอบ</th><th>Reading</th><th>Listening</th><th>เทียบเป้า Reading</th><th>ลบ</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block" id="plan">
+      <h2>แผน 12 สัปดาห์</h2>
+      <p class="sub">เรียงทักษะจากรับเข้าไปส่งออก คือ อ่าน ฟัง เขียน พูด แผนนี้ยังเป็นร่าง จะปรับตามวันสอบและผลวัดระดับ</p>
+      <ol class="phases">
+        <li class="now" style="flex:4"><span class="here">อยู่ช่วงนี้</span><span class="weeks">สัปดาห์ 1 ถึง 4</span><span class="focus">Reading และ Grammar</span><span class="goal">เป้า: Reading ถูก 15 จาก 40</span></li>
+        <li style="flex:3"><span class="weeks">สัปดาห์ 5 ถึง 7</span><span class="focus">Listening</span><span class="goal">เป้า: Reading และ Listening ถูก 19 จาก 40</span></li>
+        <li style="flex:3"><span class="weeks">สัปดาห์ 8 ถึง 10</span><span class="focus">Writing</span><span class="goal">เป้า: เขียนครบ 2 Task ใน 60 นาที</span></li>
+        <li style="flex:2"><span class="weeks">สัปดาห์ 11 ถึง 12</span><span class="focus">Speaking และซ้อมเต็มชุด</span><span class="goal">เป้า: ถูก 23 จาก 40</span></li>
+      </ol>
+    </section>
+
+    <section class="block" id="backup">
+      <h2>สำรองข้อมูล</h2>
+      <p class="sub">ความคืบหน้าและคะแนนเก็บอยู่ในเบราว์เซอร์นี้ที่เดียว ถ้าล้างข้อมูลเบราว์เซอร์หรือเปลี่ยนเครื่อง ข้อมูลจะหาย บันทึกไฟล์สำรองไว้เป็นระยะ และเปิดเว็บด้วยวิธีเดิมทุกครั้ง</p>
+      <div class="backup-actions">
+        <button type="button" class="button quiet" id="backup-save">บันทึกไฟล์สำรอง</button>
+        <button type="button" class="button quiet" id="backup-open">กู้จากไฟล์</button>
+        <input type="file" id="backup-file" accept=".json,application/json" hidden>
+      </div>
+      <p class="msg" id="backup-msg" role="status"></p>
+      <!-- the confirm for a restore: shown after a chosen file has passed every check -->
+      <div class="confirm" id="backup-confirm" role="group" aria-label="ยืนยันการกู้ข้อมูล" aria-describedby="backup-summary" tabindex="-1" hidden>
+        <div id="backup-summary"></div>
+        <p class="warn" id="backup-warn" hidden></p>
+        <div class="backup-actions">
+          <button type="button" class="button" id="backup-apply">กู้ข้อมูลจากไฟล์นี้</button>
+          <button type="button" class="button quiet" id="backup-cancel">ยกเลิก</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">ความคืบหน้าและคะแนนเก็บอยู่ในเบราว์เซอร์เครื่องนี้เท่านั้น บันทึกไฟล์สำรองไว้เป็นระยะ</footer>
+</div>
+<script src="assets/course.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/home.js"></script>
+</body>
+</html>

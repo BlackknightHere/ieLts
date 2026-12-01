@@ -1,0 +1,34 @@
+{
+  "lesson": "lesson-02",
+  "draft": false,
+  "sourceHash": "411e98d796c8c1cc2a31898e7462d4180838572def8c9826818e45ba1131d24e",
+  "sharedHash": "63a6cb8a0eca265a4989d9183a81c8cce8d7cfad4989e00160f1ba592c7a719b",
+  "voices": {
+    "th": {
+      "provider": "paxa",
+      "name": "voice_e515f5c4c8044bb9b17618976c47efc6"
+    },
+    "en": {
+      "provider": "edge",
+      "name": "en-GB-SoniaNeural"
+    }
+  },
+  "duration": 377.331,
+  "scenes": [
+    "title",
+    "hook",
+    "verb",
+    "subject",
+    "object",
+    "try",
+    "prep",
+    "trap",
+    "comma",
+    "work",
+    "summary"
+  ],
+  "warnings": [],
+  "newSentences": 62,
+  "creditsCharged": 43.63,
+  "builtAt": "2026-12-01T12:57:07.591Z"
+}

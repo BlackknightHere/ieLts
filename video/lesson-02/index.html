@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>คลิปบทที่ 2 โครงประโยค</title>
+<link rel="stylesheet" href="../../site/assets/fonts.css">
+<link rel="stylesheet" href="../video.css">
+<style>
+/* Lesson 2 only (video.css has no look for these).
+   - .role / .lab: a small Thai label (ประธาน, กริยา, กรรม) under a word of an English sentence.
+   - data-fx="br": a preposition group is put in pen-coloured brackets and its words turn grey;
+     data-fx="soft": a part to skip on the first reading turns grey. Both come back to full ink
+     at the step named by data-out, when the narration returns to read them. Never a strike.
+   - .sk / .md / .lg / .long: sentence sizes with room under each line for the labels. */
+.role{position:relative;display:inline-block;line-height:1.15}
+.role .lab{position:absolute;left:.02em;top:100%;font-family:var(--head);font-weight:600;font-size:36px;line-height:1.25;color:var(--pen);white-space:nowrap}
+.nb{white-space:nowrap}
+[data-fx="br"],[data-fx="soft"]{color:color-mix(in srgb,#A9B3C7 calc((var(--p) - var(--q)) * 100%),var(--ink))}
+[data-fx="br"]::before,[data-fx="br"]::after{color:var(--pen);font-weight:600;font-size:calc(var(--p) * 1em);line-height:0}
+[data-fx="br"]::before{content:"("}
+[data-fx="br"]::after{content:")"}
+.cm{color:var(--pen);font-weight:700}
+
+.sc-title .legend.roles b{font-family:var(--head);font-weight:700;color:var(--pen)}
+
+.sc-hook .long{font-size:70px;line-height:2.05;max-width:1640px;margin-top:-20px}
+.sc-hook .long [data-fx="ul"]{background-image:linear-gradient(var(--pen),var(--pen));background-size:calc(var(--p) * 100%) 4px;padding-bottom:2px}
+.sc-hook .gloss{font-family:var(--head);font-weight:600;font-size:56px;margin-top:34px}
+.sc-hook .gloss small{font-family:'IBM Plex Sans Thai Looped',sans-serif;font-weight:400;font-size:44px;color:var(--ink-soft);margin-left:28px}
+
+.sc-sentence .sentence.sk{font-size:92px;line-height:2.05;margin-top:0}
+.sc-sentence .sentence.sk.fit{font-size:84px}
+.sc-sentence .slot{margin-top:16px}
+.sc-sentence .sentence.md{font-size:72px;line-height:2.05;margin-top:0}
+.sc-sentence .sentence.lg{font-size:62px;line-height:2.05;margin-top:-10px}
+.qline{font-family:var(--head);font-weight:600;font-size:52px;color:var(--pen);margin-top:8px}
+.qline .en{font-weight:600}
+.fact{font-size:46px;line-height:1.4;white-space:nowrap}
+.fact b{font-family:var(--head);font-weight:600}
+p.fact{margin-top:22px}
+.sc-sentence .keys b.th{font-family:var(--head);font-weight:600}
+.sc-sentence .keys i,.sc-sentence .keys em{font-family:var(--serif);font-style:normal}
+.sc-sentence .note{margin-top:auto}
+.preps{display:flex;align-items:center;gap:16px;margin-top:26px;font-family:var(--serif);font-size:48px;line-height:1.3}
+.preps b{font-weight:600;border:3px solid var(--ink);border-radius:12px;padding:2px 20px 4px}
+.preps .eq{font-family:'IBM Plex Sans Thai Looped',sans-serif;font-size:42px;margin-left:16px;white-space:nowrap}
+.sc-summary .steps{row-gap:24px}
+.sc-summary .also{font-size:44px;margin-top:26px}
+.steps li i{font-family:var(--head);font-style:normal;font-weight:600;font-size:44px;color:var(--pen);margin-left:22px;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+
+  <!-- title -->
+  <section class="scene sc-title" id="title">
+    <p class="lesson-no">บทที่ 2</p>
+    <h1 class="mega">โครงประโยค</h1>
+    <p class="sub">ใคร ทำอะไร กับอะไร</p>
+    <ul class="legend roles">
+      <li data-step="1" data-delay="300"><b>ประธาน</b>ใครหรืออะไร</li>
+      <li data-step="1" data-delay="700"><b>กริยา</b>ทำ หรือเป็น</li>
+      <li data-step="1" data-delay="1100"><b>กรรม</b>อะไร</li>
+    </ul>
+  </section>
+
+  <!-- hook: a 25-word sentence, then its 4-word core; the rest turns grey, then comes back as detail -->
+  <section class="scene sc-hook" id="hook">
+    <h2 class="h">ประโยคยาว 25 คำ อ่านอย่างไร</h2>
+    <p class="en long"><span data-fx="ul" data-step="3" data-word="เมื่อไหร่"><span data-fx="soft" data-step="2" data-out="3">In the spring of 2019,</span></span> <span class="role"><span class="mark noun" data-fx="hl" data-step="2" data-word="engineers">engineers</span><small class="lab" data-step="2" data-word="engineers">ประธาน</small></span> <span data-fx="ul" data-step="3" data-word="จากไหน"><span data-fx="soft" data-step="2" data-out="3">from the city council</span></span> <span class="role"><span class="mark verb" data-fx="hl" data-step="2" data-word="tested">tested</span><small class="lab" data-step="2" data-word="tested">กริยา</small></span> the <span data-fx="soft" data-step="2" data-out="3">old</span> <span class="role"><span class="mark noun" data-fx="hl" data-step="2" data-word="bridge">bridge</span><small class="lab" data-step="2" data-word="bridge">กรรม</small></span> <span data-fx="ul" data-step="3" data-word="ที่ไหน"><span data-fx="soft" data-step="2" data-out="3">at the end of the main road</span></span> <span data-fx="ul" data-step="3" data-word="เพื่ออะไร"><span data-fx="soft" data-step="2" data-out="3">for signs of damage</span></span>.</p>
+    <p class="gloss" data-step="2" data-word="วิศวกร">วิศวกร ตรวจ สะพาน<small data-step="3">ที่เหลือคือรายละเอียด</small></p>
+    <p class="note" data-step="4">ดึงโครงออกมาก่อน ด้วยคำถาม 3 ข้อ</p>
+  </section>
+
+  <!-- step 1: the main verb -->
+  <section class="scene sc-sentence" id="verb">
+    <h2 class="h">ขั้นที่ 1 หากริยาหลัก</h2>
+    <p class="en sentence sk"><span data-fx="say" data-step="0" data-word="the">The</span> <span data-fx="say" data-step="0" data-word="council">council</span> <span class="role"><span class="mark verb" data-fx="hl" data-step="3" data-word="opened"><span data-fx="say" data-step="0" data-word="opened">opened</span></span><small class="lab" data-step="3" data-word="opened">กริยา</small></span> <span data-fx="say" data-step="0" data-word="a">a</span> <span data-fx="say" data-step="0" data-word="new">new</span> <span data-fx="say" data-step="0" data-word="station">station</span>.</p>
+    <div class="slot">
+      <span class="think" data-step="2" data-out="3">คิดก่อน<i class="track"><i class="bar" data-fx="bar" data-step="2" data-dur="step"></i></i></span>
+      <span class="fact" data-step="4"><b>กริยาหลัก</b> คือ verb ตัวที่บอกเวลา</span>
+    </div>
+    <div class="keys">
+      <span data-step="5" data-word="หนึ่ง"><b class="mark verb">-ed &nbsp;-s</b><i>opened, stops</i></span>
+      <span data-step="6"><b class="mark verb">is are was were</b><i>The road is narrow.</i></span>
+      <span data-step="7"><b class="mark verb">has have</b><i>The city has a port.</i></span>
+      <span data-step="8"><b class="mark verb">will, can + verb</b>นับเป็นกริยาก้อนเดียว</span>
+    </div>
+  </section>
+
+  <!-- step 2: the subject -->
+  <section class="scene sc-sentence" id="subject">
+    <h2 class="h">ขั้นที่ 2 หาประธาน</h2>
+    <p class="en sentence sk">The <span class="role"><span class="mark noun" data-fx="hl" data-step="2" data-word="council">council</span><small class="lab" data-step="2" data-word="council">ประธาน</small></span> <span class="role"><span class="mark verb">opened</span><small class="lab">กริยา</small></span> a new station.</p>
+    <p class="qline" data-step="0" data-word="ใคร">ถามว่า ใครหรืออะไร <span class="en">opened</span></p>
+    <div class="slot">
+      <span class="think" data-step="1" data-out="2">คิดก่อน<i class="track"><i class="bar" data-fx="bar" data-step="1" data-dur="step"></i></i></span>
+    </div>
+    <div class="keys">
+      <span data-step="3" data-word="ประธาน"><b class="th">ประธาน (subject)</b>คนหรือสิ่งที่ทำกริยานั้น</span>
+      <span data-step="4"><b class="th">คำหลักเป็น noun</b>มักอยู่หน้ากริยา</span>
+    </div>
+  </section>
+
+  <!-- step 3: the object, and sentences that have none -->
+  <section class="scene sc-sentence" id="object">
+    <h2 class="h">ขั้นที่ 3 หากรรม</h2>
+    <p class="en sentence sk">The <span class="role"><span class="mark noun">council</span><small class="lab">ประธาน</small></span> <span class="role"><span class="mark verb">opened</span><small class="lab">กริยา</small></span> a new <span class="nb"><span class="role"><span class="mark noun" data-fx="hl" data-step="2" data-word="station">station</span><small class="lab" data-step="2" data-word="station">กรรม</small></span>.</span></p>
+    <p class="qline" data-step="0" data-word="opened">ถามต่อว่า <span class="en">opened</span> อะไร</p>
+    <div class="slot">
+      <span class="think" data-step="1" data-out="2">คิดก่อน<i class="track"><i class="bar" data-fx="bar" data-step="1" data-dur="step"></i></i></span>
+      <span class="fact" data-step="4" data-word="council"><b>โครง</b> <span class="en">council opened station</span> เทศบาลเปิดสถานี</span>
+    </div>
+    <div class="keys">
+      <span data-step="3" data-word="กรรม"><b class="th">กรรม (object)</b>สิ่งที่ถูกกระทำ คำหลักเป็น noun</span>
+      <span data-step="5" data-word="ไม่มีกรรม"><b>The train <em class="mark verb">stopped</em>.</b>ไม่มีกรรม โครงจบที่กริยา</span>
+    </div>
+  </section>
+
+  <!-- the learner tries one sentence -->
+  <section class="scene sc-sentence" id="try">
+    <h2 class="h">ลองเองหนึ่งประโยค</h2>
+    <p class="en sentence sk fit" data-step="0" data-delay="400"><span data-fx="say" data-step="1" data-word="the">The</span> <span data-fx="say" data-step="1" data-word="new">new</span> <span class="role"><span class="mark noun" data-fx="hl" data-step="4" data-word="tram"><span data-fx="say" data-step="1" data-word="tram">tram</span></span><small class="lab" data-step="4" data-word="tram">ประธาน</small></span> <span class="role"><span class="mark verb" data-fx="hl" data-step="3" data-word="carries"><span data-fx="say" data-step="1" data-word="carries">carries</span></span><small class="lab" data-step="3" data-word="carries">กริยา</small></span> <span data-fx="say" data-step="1" data-word="many">many</span> <span class="nb"><span class="role"><span class="mark noun" data-fx="hl" data-step="5" data-word="passengers"><span data-fx="say" data-step="1" data-word="passengers">passengers</span></span><small class="lab" data-step="5" data-word="passengers">กรรม</small></span>.</span></p>
+    <div class="slot">
+      <span class="think" data-step="2" data-out="3">ถาม 3 คำถามในใจ<i class="track"><i class="bar" data-fx="bar" data-step="2" data-dur="step"></i></i></span>
+    </div>
+    <div class="keys">
+      <span data-step="3" data-word="carries"><b class="th">1 กริยาหลัก</b><i>carries</i></span>
+      <span data-step="4" data-word="tram"><b class="th">2 อะไร carries</b><i>tram</i></span>
+      <span data-step="5" data-word="passengers"><b class="th">3 carries อะไร</b><i>passengers</i></span>
+      <span data-step="6"><b class="th">passengers ลงท้าย -s</b>แต่ตอบว่า อะไร จึงเป็น noun</span>
+    </div>
+  </section>
+
+  <!-- extras 1: preposition groups go in brackets, and are read again afterwards -->
+  <section class="scene sc-sentence" id="prep">
+    <h2 class="h">ส่วนเสริมแบบที่ 1 กลุ่ม preposition</h2>
+    <p class="en sentence md">The <span class="role"><span class="mark noun" data-fx="hl" data-step="4" data-word="council">council</span><small class="lab" data-step="4" data-word="council">ประธาน</small></span> <span class="role"><span class="mark verb" data-fx="hl" data-step="4" data-word="opened">opened</span><small class="lab" data-step="4" data-word="opened">กริยา</small></span> a new <span class="role"><span class="mark noun" data-fx="hl" data-step="4" data-word="station">station</span><small class="lab" data-step="4" data-word="station">กรรม</small></span><br><span data-fx="br" data-step="3" data-word="in" data-out="6">in the centre</span> <span data-fx="br" data-step="3" data-word="of" data-out="6">of the town</span> <span class="nb"><span data-fx="br" data-step="3" data-word="in@2" data-out="6">in 2020</span>.</span></p>
+    <div class="preps" data-step="2" data-word="คำเล็ก"><b>in</b><b>on</b><b>at</b><b>of</b><b>for</b><b>with</b><b>by</b><b>from</b><span class="eq" data-step="2" data-word="noun">+ noun ที่ตามมา = หนึ่งกลุ่ม</span></div>
+    <p class="fact" data-step="5">ประธาน กริยาหลัก และกรรม ไม่อยู่ในวงเล็บ</p>
+    <p class="note" data-step="6" data-word="กลับมาอ่าน">ได้โครงแล้ว กลับมาอ่านในวงเล็บ คำตอบมักอยู่ในนั้น</p>
+  </section>
+
+  <!-- the trap: the noun next to the verb is inside a bracket -->
+  <section class="scene sc-sentence" id="trap">
+    <h2 class="h">กับดัก noun ที่อยู่ติดหน้ากริยา</h2>
+    <p class="en sentence md">The <span class="role"><span class="mark noun" data-fx="hl" data-step="5" data-word="cost">cost</span><small class="lab" data-step="5" data-word="cost">ประธาน</small></span> <span data-fx="br" data-step="4" data-word="of">of tickets</span><br><span data-fx="br" data-step="4" data-word="for">for the new <span data-fx="ul" data-step="3" data-word="trains">trains</span></span> <span class="role"><span class="mark verb" data-fx="hl" data-step="1" data-word="increased">increased</span><small class="lab" data-step="1" data-word="increased">กริยา</small></span> <span class="nb"><span data-fx="br" data-step="4" data-word="of" data-delay="350">in 2021</span>.</span></p>
+    <div class="slot">
+      <span class="think" data-step="2" data-out="3">อะไรเพิ่มขึ้น<i class="track"><i class="bar" data-fx="bar" data-step="2" data-dur="step"></i></i></span>
+      <span class="fact" data-step="5" data-word="ราคา">สิ่งที่เพิ่มขึ้นคือ <b>ราคา</b> ไม่ใช่จำนวนรถไฟ</span>
+    </div>
+    <p class="fact" data-step="6">ข้อสอบถามว่า ใครทำอะไร จับประธานผิด ก็ตอบผิดทั้งข้อ</p>
+    <p class="note" data-step="7">noun ที่อยู่ติดหน้ากริยา อาจอยู่ในวงเล็บ</p>
+  </section>
+
+  <!-- extras 2: the part between two commas is skipped first, then read -->
+  <section class="scene sc-sentence" id="comma">
+    <h2 class="h">ส่วนเสริมแบบที่ 2 ส่วนระหว่าง comma สองตัว</h2>
+    <p class="en sentence md">The old <span class="nb"><span class="role"><span class="mark noun" data-fx="hl" data-step="4" data-word="bridge">bridge</span><small class="lab" data-step="4" data-word="bridge">ประธาน</small></span><b class="cm">,</b></span> <span data-fx="soft" data-step="2" data-word="ข้าม" data-out="6">which</span> <span data-fx="ul" data-step="5" data-word="is"><span data-fx="soft" data-step="2" data-word="ข้าม" data-out="6">is</span></span> <span data-fx="soft" data-step="2" data-word="ข้าม" data-out="6">ninety years old</span><b class="cm">,</b><br><span class="role"><span class="mark verb" data-fx="hl" data-step="4" data-word="needs">needs</span><small class="lab" data-step="4" data-word="needs">กริยา</small></span> expensive <span class="nb"><span class="role"><span class="mark noun" data-fx="hl" data-step="4" data-word="repairs">repairs</span><small class="lab" data-step="4" data-word="repairs">กรรม</small></span>.</span></p>
+    <div class="slot">
+      <span class="think" data-step="3" data-out="4">ข้ามแล้ว โครงคืออะไร<i class="track"><i class="bar" data-fx="bar" data-step="3" data-dur="step"></i></i></span>
+      <span class="fact" data-step="4" data-word="สะพาน"><b>โครง</b> <span class="en">bridge needs repairs</span> สะพานต้องซ่อม</span>
+    </div>
+    <p class="fact" data-step="5"><span class="en">is</span> อยู่ในส่วนที่ข้าม จึงไม่ใช่กริยาหลัก</p>
+    <p class="note" data-step="6">ได้โครงแล้ว ค่อยกลับมาอ่านส่วนที่ข้าม</p>
+  </section>
+
+  <!-- a long sentence, every step -->
+  <section class="scene sc-sentence" id="work">
+    <h2 class="h">ประโยคยาว 23 คำ ทำครบทุกขั้น</h2>
+    <p class="en sentence lg">The <span class="role"><span class="mark noun" data-fx="hl" data-step="9" data-word="manager">manager</span><small class="lab" data-step="9" data-word="manager">ประธาน</small></span> <span class="nb"><span data-fx="br" data-step="5" data-word="of" data-out="12">of the bus company</span><b class="cm">,</b></span><br><span data-fx="soft" data-step="4" data-word="ข้าม" data-out="12">a young engineer from the north of the country</span><b class="cm">,</b><br><span class="role"><span class="mark verb" data-fx="hl" data-step="8" data-word="signed">signed</span><small class="lab" data-step="8" data-word="signed">กริยา</small></span> a <span class="role"><span class="mark noun" data-fx="hl" data-step="10" data-word="contract">contract</span><small class="lab" data-step="10" data-word="contract">กรรม</small></span> <span data-fx="br" data-step="5" data-word="with" data-out="12">with the council</span> <span class="nb"><span data-fx="br" data-step="5" data-word="in" data-out="12">in May</span>.</span></p>
+    <div class="slot">
+      <span class="think" data-step="3" data-out="4">หาส่วนที่ข้ามได้ และกลุ่มที่วงเล็บได้<i class="track"><i class="bar" data-fx="bar" data-step="3" data-dur="step"></i></i></span>
+      <span class="think" data-step="7" data-out="8">ถาม 3 คำถาม หาโครง<i class="track"><i class="bar" data-fx="bar" data-step="7" data-dur="step"></i></i></span>
+      <span class="fact" data-step="11" data-word="manager"><b>โครง</b> <span class="en">manager signed a contract</span> ผู้จัดการเซ็นสัญญา</span>
+    </div>
+    <p class="fact" data-step="11" data-word="ยี่สิบสาม">23 คำ เหลือ 4 คำ</p>
+    <p class="note" data-step="12">ได้โครงแล้ว ค่อยกลับมาเก็บรายละเอียด</p>
+  </section>
+
+  <!-- summary -->
+  <section class="scene sc-summary" id="summary">
+    <h2 class="h">เจอประโยคยาว ถาม 3 คำถาม</h2>
+    <ol class="steps">
+      <li data-step="1"><b>1</b><span>กริยาหลักคือคำไหน</span></li>
+      <li data-step="2"><b>2</b><span>ใครหรืออะไร ทำกริยานั้น<i>ประธาน</i></span></li>
+      <li data-step="3"><b>3</b><span>กริยานั้น ทำกับอะไร<i>กรรม ถ้ามี</i></span></li>
+    </ol>
+    <p class="also" data-step="4">ข้ามส่วนใน comma และวงเล็บกลุ่ม preposition ไว้ก่อน<br>ได้โครงแล้วค่อยกลับมาอ่าน</p>
+    <p class="note" data-step="5">เจอประโยคยาว ถาม 3 คำถามนี้ทุกครั้ง</p>
+  </section>
+
+</div>
+<script src="timeline.js"></script>
+<script src="../engine.js"></script>
+</body>
+</html>

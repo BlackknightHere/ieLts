@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "E:/ielts/video/lesson-01/index.html"
+        ],
+        "createdAt": "2026-11-30T14:06:41.844Z",
+        "reason": "Claude decided, not user confirmed: the remaining tight boxes are highlighter marks over single words (colour = word type, the lesson's core device). They hug the word like a real highlighter stroke; wider padding made adjacent marks merge in render stills. The one real container (s7 chip) was given 11px/24px padding."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "E:/ielts/site/index.html"
+        ],
+        "createdAt": "2026-11-30T14:49:15.021Z",
+        "reason": "Claude decided, not user confirmed: after widening the legend buttons (0.3rem to 0.5rem/1rem), the only tight boxes left on the home page are the highlighter marks over single words in the demo sentence. Colour = word type is the site's core device and the marks are meant to hug the word like a highlighter stroke."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "E:/ielts/site/mockups/lesson-layouts.html"
+        ],
+        "createdAt": "2026-11-30T15:46:39.324Z",
+        "reason": "Claude decided, not user confirmed: this page shows mock screens drawn at full size and scaled down as thumbnails, so padding inside them measures small on purpose; the rest are highlighter marks that hug a word by design. Padding on the real page elements (figures, table, pick box) is 12px or more."
+      }
+    ]
+  }
+}

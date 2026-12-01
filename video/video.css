@@ -1,0 +1,129 @@
+/* Clip stage: fixed 1920x1080. Every animated value is a pure function of --p / --q,
+   which engine.js sets from the timeline, so any frame can be rendered on its own.
+   Scene looks are classes (sc-title, sc-hook, ...) so later lessons can reuse them. */
+:root{
+  --page:#EEF2F7; --paper:#FBFCFE; --ink:#14213D; --ink-soft:#4A5672; --line:#CBD4E3;
+  --noun:#8EC5FF; --verb:#FFA69E; --adj:#9BE7A4; --adv:#FFE27A; --pen:#1F4FD8;
+  --head:'IBM Plex Sans Thai',sans-serif; --serif:'IBM Plex Serif',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#0B1324;overflow:hidden}
+.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;background:var(--page);color:var(--ink);
+  font-family:'IBM Plex Sans Thai Looped',sans-serif;font-size:44px;line-height:1.5;overflow:hidden;transform-origin:0 0}
+.scene{position:absolute;inset:0;padding:92px 132px 80px;display:flex;flex-direction:column;opacity:0;visibility:hidden}
+
+/* ---- timeline effects ---- */
+[data-step]{--p:0;--q:0}
+[data-step]:not([data-fx]){opacity:calc(var(--p) * (1 - var(--q)));transform:translateY(calc((1 - var(--p)) * 22px))}
+[data-fx="fill"]{opacity:var(--p)}
+[data-fx="pop"]{opacity:var(--p);transform:scale(calc(.86 + var(--p) * .14));transform-origin:0 50%}
+[data-fx="dim"]{opacity:calc(1 - var(--p) * .84)}
+[data-fx="lit"]{opacity:calc(.22 + var(--p) * .78)}
+[data-fx="say"]{opacity:calc(.3 + var(--p) * .7)}
+[data-fx="bar"]{transform:scaleX(var(--p));transform-origin:0 50%}
+[data-fx="ul"]{background-image:linear-gradient(var(--ink),var(--ink));background-repeat:no-repeat;
+  background-position:0 100%;background-size:calc(var(--p) * 100%) 5px;padding-bottom:6px}
+
+/* ---- highlighter marks: colour means word type everywhere ---- */
+.mark{background-repeat:no-repeat;background-position:0 58%;background-size:100% 84%;
+  padding:0 .16em;margin:0 -.16em;border-radius:.1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.mark.noun{background-image:linear-gradient(var(--noun),var(--noun))}
+.mark.verb{background-image:linear-gradient(var(--verb),var(--verb))}
+.mark.adj{background-image:linear-gradient(var(--adj),var(--adj))}
+.mark.adv{background-image:linear-gradient(var(--adv),var(--adv))}
+.mark[data-fx="hl"]{background-size:calc(var(--p) * 100%) 84%;padding:0 .06em;margin:0 -.06em}
+
+/* ---- shared pieces ---- */
+.h{font-family:var(--head);font-weight:700;font-size:66px;line-height:1.3;letter-spacing:-.01em;margin-bottom:54px}
+.en{font-family:var(--serif);line-height:1.45}
+.note{font-family:var(--head);font-weight:600;font-size:50px;color:var(--pen)}
+.blank{display:inline-block;min-width:4.4em;border-bottom:5px solid var(--ink);text-align:center;line-height:1.1;position:relative;vertical-align:baseline}
+.blank .num{font-family:var(--head);font-style:normal;font-weight:700;font-size:.5em;position:absolute;left:.1em;bottom:.25em;color:var(--ink-soft)}
+.blank .num + .fill{margin-left:.9em}
+.blank .fill{font-weight:600;padding:0 .25em;margin:0}
+.chip{display:inline-block;font-family:var(--head);font-weight:600;font-size:34px;line-height:1.2;padding:11px 24px;border-radius:999px;color:var(--ink)}
+.chip.noun{background:var(--noun)} .chip.verb{background:var(--verb)} .chip.adj{background:var(--adj)} .chip.adv{background:var(--adv)}
+
+/* think beat: a quiet countdown while the learner answers in their head */
+.think{display:inline-flex;align-items:center;gap:26px;font-family:var(--head);font-weight:600;font-size:42px;color:var(--pen);white-space:nowrap}
+.think .track{display:block;width:340px;height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.think .bar{display:block;width:100%;height:100%;background:var(--pen)}
+.slot{position:relative;height:100px}
+.slot > *{position:absolute;left:0;top:14px}
+
+/* ---- title ---- */
+.sc-title{justify-content:center}
+.sc-title .lesson-no{font-family:var(--head);font-weight:600;font-size:54px;color:var(--ink-soft)}
+.sc-title .mega{font-family:var(--head);font-weight:700;font-size:216px;line-height:1.16;letter-spacing:-.02em;margin:6px 0 10px}
+.sc-title .sub{font-size:68px}
+.sc-title .legend{display:flex;gap:56px;margin-top:84px;list-style:none;font-size:46px}
+.sc-title .legend b{font-family:var(--serif);font-weight:600;margin-right:.5em}
+
+/* ---- hook ---- */
+.sc-hook .ask{font-size:84px;margin:10px 0 48px}
+.sc-hook .passage{font-size:48px;line-height:1.6;max-width:1500px;background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:36px 52px}
+.sc-hook .note{margin-top:auto;padding-top:30px}
+
+/* ---- four types ---- */
+.types{display:grid;row-gap:26px}
+.type-row{display:grid;grid-template-columns:400px 1fr auto;align-items:center;column-gap:24px;padding-bottom:26px;border-bottom:2px solid var(--line)}
+.type-row .what{display:flex;flex-direction:column}
+.type-row .tag{font-family:var(--serif);font-weight:600;font-size:70px;justify-self:start}
+.type-row .th-name{font-family:var(--head);font-weight:600;font-size:52px}
+.type-row .tells{font-size:40px;color:var(--ink-soft)}
+.type-row .ex{font-style:italic;font-size:50px;text-align:right}
+
+/* ---- one sentence, coloured by type ---- */
+.sc-sentence .sentence{font-size:104px;line-height:1.5;margin:40px 0 0;max-width:1640px}
+.sc-sentence .keys{display:flex;gap:48px;margin-top:auto;font-size:40px}
+.sc-sentence .keys span{display:flex;flex-direction:column;gap:10px}
+.sc-sentence .keys b{font-family:var(--serif);font-weight:600;font-size:48px;align-self:flex-start}
+
+/* ---- clue rows ---- */
+.clues{display:grid;row-gap:38px}
+.clue{display:grid;grid-template-columns:840px 300px 1fr;align-items:center;column-gap:36px;padding-bottom:38px;border-bottom:2px solid var(--line)}
+.clue .pat{font-size:64px}
+.clue .pat u{text-decoration:none;border-bottom:5px solid var(--ink);padding-bottom:2px}
+.clue .slotbox{display:inline-block;width:3.4em;height:.9em;border-radius:.12em;vertical-align:-.08em}
+.clue .slotbox.noun{background:var(--noun)} .clue .slotbox.verb{background:var(--verb)} .clue .slotbox.adj{background:var(--adj)} .clue .slotbox.adv{background:var(--adv)}
+.clue .is{font-family:var(--serif);font-weight:600;font-size:54px;justify-self:start}
+.clue .when{font-size:40px;color:var(--ink-soft);line-height:1.4}
+
+/* ---- quick check ---- */
+.sc-check .item{margin-bottom:46px}
+.sc-check .big{font-size:122px;line-height:1.35}
+.sc-check .slot{height:124px}
+.sc-check .verdict{display:inline-flex;align-items:baseline;gap:34px;font-size:52px;color:var(--ink-soft)}
+.sc-check .verdict b{font-family:var(--serif);font-weight:600;font-size:70px;color:var(--ink)}
+
+/* ---- word endings ---- */
+.family{display:flex;gap:60px;align-items:flex-start;margin-bottom:64px}
+.family div{display:flex;flex-direction:column;gap:6px}
+.family .w{font-family:var(--serif);font-size:88px;line-height:1.25}
+.family .w .mark{padding:0 .05em 0 0;margin:0 -.05em 0 0}
+.family small{font-size:40px;color:var(--ink-soft)}
+.endings{display:grid;grid-template-columns:repeat(4,1fr);column-gap:40px;border-top:2px solid var(--line);padding-top:44px}
+.endings h3{font-family:var(--serif);font-weight:600;font-size:56px;margin-bottom:22px;display:inline-block}
+.endings ul{list-style:none}
+.endings li{font-family:var(--serif);font-size:46px;line-height:1.62;display:flex;gap:18px}
+.endings li b{font-weight:600;min-width:3.1em}
+.endings li i{color:var(--ink-soft)}
+
+/* ---- worked example: questions left, passage right ---- */
+.sc-work{padding-top:70px}
+.sc-work .cols{display:grid;grid-template-columns:830px 1fr;column-gap:56px;flex:1;min-height:0}
+.sc-work .h{font-size:52px;margin-bottom:16px}
+.sc-work .instr{font-size:31px;color:var(--ink-soft);margin-bottom:28px}
+.sc-work .q{font-size:40px;line-height:1.5;margin-bottom:6px}
+.sc-work .need{display:block;margin:6px 0 26px}
+.sc-work .chip{font-size:28px}
+.sc-work .passage{align-self:start;background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:32px 40px;font-size:35px;line-height:1.62}
+.sc-work .note{font-size:40px;margin-top:10px}
+.sc-work .think{position:absolute;left:132px;bottom:66px}
+
+/* ---- summary ---- */
+.steps{list-style:none;display:grid;row-gap:34px;margin-top:6px}
+.steps li{display:grid;grid-template-columns:150px 1fr;align-items:baseline;font-size:62px;line-height:1.35}
+.steps li b{font-family:var(--serif);font-weight:600;font-size:128px;line-height:1;color:var(--pen)}
+.sc-summary .also{font-size:50px;margin:34px 0 0 150px;color:var(--ink-soft)}
+.sc-summary .note{margin-top:auto}

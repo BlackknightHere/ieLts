@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>หน้าทดสอบ คลิปที่ยังเผยแพร่ไม่ได้</title>
+</head>
+<body>
+<!-- Test page, not a lesson. A teach-shaped page whose screens and questions are in order, but
+     whose clip is not fit to publish. Every mistake is there on purpose: video/test/lint.test.mjs
+     expects the lints to report each one, and nothing else.
+       scenes  the watch screens show "middle" before "open", show "open" twice, name a scene
+               "nope" that the clip does not have, and never show "close"
+       shape   the report gives a clip of 200 seconds, under the 4 minutes of a teach clip
+       report  ../media/lesson-92.report.json is a draft with a warning, its sourceHash is not the
+               hash of ../../video/lesson-92, its length is not CLIP_DURATION, and there is no
+               ../media/lesson-92.mp4 to read a length from
+       voice   the report names the free voice
+     The page opens on a question, so the clip is not on screen when the lints read it. -->
+<main class="flow" data-lesson="92">
+  <div class="flow-head">
+    <p class="no">หน้าทดสอบ คลิปที่ยังเผยแพร่ไม่ได้</p>
+    <div class="meter">
+      <div class="progress" role="progressbar" aria-label="ความคืบหน้าของบท" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1"><span></span></div>
+      <p class="count">ขั้นที่ 1 จาก 4</p>
+    </div>
+  </div>
+
+  <div class="player clipbox" data-shared="clip" data-clip="../media/lesson-92.mp4" hidden></div>
+
+  <section class="screen" data-type="ask" data-screen="q-a1">
+    <p class="kind"></p>
+    <h2>คำที่ขีดเส้นใต้เป็นคำชนิดไหน</h2>
+    <div class="q" data-id="a1" data-answer="noun">
+      <p class="q-text" lang="en">The <u>bridge</u> was built of stone.</p>
+      <div class="choices" role="group" aria-label="เลือกชนิดของคำ"></div>
+      <p class="why" hidden>อยู่หลัง The และเป็นชื่อของสิ่งของ</p>
+    </div>
+  </section>
+
+  <section class="screen" data-type="watch" data-screen="w-late" data-scenes="middle open" hidden>
+    <p class="kind"></p>
+    <h2>ช่วงกลางมาก่อนช่วงเปิด</h2>
+    <div class="watch-grid">
+      <div data-use="clip"></div>
+    </div>
+  </section>
+
+  <section class="screen" data-type="watch" data-screen="w-again" data-scenes="open nope" hidden>
+    <p class="kind"></p>
+    <h2>ช่วงเปิดซ้ำ และช่วงที่คลิปไม่มี</h2>
+    <div class="watch-grid">
+      <div data-use="clip"></div>
+    </div>
+  </section>
+
+  <section class="screen" data-type="done" data-screen="done" hidden>
+    <p class="kind">จบบท</p>
+    <h2>จบหน้าทดสอบแล้ว</h2>
+    <div class="score">
+      <p>แบบฝึกทำถูก <span class="num">0 / 1</span></p>
+      <button type="button" class="button mark-done">บันทึกว่าเรียนบทนี้จบแล้ว</button>
+      <button type="button" class="button quiet reset">ล้างคำตอบ แล้วเริ่มใหม่</button>
+    </div>
+  </section>
+
+  <div class="flow-nav">
+    <div class="inner">
+      <button type="button" class="prev">ย้อนกลับ</button>
+      <button type="button" class="next">ถัดไป</button>
+    </div>
+  </div>
+</main>
+<script src="../media/lesson-92.cues.js"></script>
+<script src="../../../../../../../site/assets/app.js"></script>
+<script src="../../../../../../../site/assets/flow.js"></script>
+</body>
+</html>

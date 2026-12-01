@@ -1,0 +1,8 @@
+.env
+node_modules/
+.venv/
+out/
+# audio-cache/ is kept: its .mp3 and .json files are the narration (some of it paid for).
+# These two kinds are rebuilt from them on demand.
+audio-cache/*.pcm
+audio-cache/*.txt

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน้าทดสอบ แบบฝึกในหน้าเดียว</title>
+<link rel="stylesheet" href="../../../../site/assets/fonts.css">
+<link rel="stylesheet" href="../../../../site/assets/style.css">
+</head>
+<body>
+<!-- Test page, not a lesson. Exercises on one page without the step-by-step flow (flow.js is not loaded),
+     with a missed-questions list: retry has no screen to open here, so it reopens the question in place. -->
+<div class="wrap">
+  <main>
+    <section class="part" id="practice" data-lesson="t2">
+      <h2>ทำแบบฝึก</h2>
+      <div class="q" data-id="p1" data-answer="verb">
+        <p class="q-text" lang="en"><span class="n">1</span>Engineers <u>tested</u> the bridge twice.</p>
+        <div class="choices" role="group" aria-label="ข้อ 1"></div>
+        <p class="why" hidden>อยู่หลังประธาน Engineers และบอกว่าวิศวกรทำอะไร</p>
+      </div>
+      <div class="q" data-id="p2" data-answer="chain">
+        <label class="q-text" lang="en" for="p2"><span class="n">2</span>The bicycle had two wheels and a <input id="p2" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">.</label>
+        <div class="actions"></div>
+        <p class="why" hidden>ช่องว่างอยู่หลัง a จึงเป็น noun</p>
+      </div>
+      <div class="score">
+        <p>ทำถูก <span class="num">0 / 2</span></p>
+        <button type="button" class="button mark-done">บันทึกว่าเรียนบทนี้จบแล้ว</button>
+        <button type="button" class="button quiet reset">ล้างคำตอบ แล้วทำใหม่</button>
+      </div>
+      <div class="missed" data-live></div>
+    </section>
+  </main>
+</div>
+<script src="../../../../site/assets/app.js"></script>
+</body>
+</html>

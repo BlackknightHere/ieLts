@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>หน้าทดสอบ จอและคำถามที่ตั้งใจทำผิด</title>
+</head>
+<body>
+<!-- Test page, not a lesson. Every mistake below is there on purpose: video/test/lint.test.mjs
+     expects the lints to report each one, and nothing else. It is a practice-shaped page (no clip),
+     so only the rules about the page, its screens and its questions can fail.
+     Each mistake is marked with the rule that must catch it. -->
+<main class="flow" data-lesson="91">
+  <div class="flow-head">
+    <p class="no">หน้าทดสอบ จอและคำถามที่ตั้งใจทำผิด</p>
+    <div class="meter">
+      <div class="progress" role="progressbar" aria-label="ความคืบหน้าของบท" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"><span></span></div>
+      <p class="count">ขั้นที่ 1 จาก 5</p>
+    </div>
+  </div>
+
+  <div data-shared="passage" hidden>
+    <p class="passage" lang="en">Riders pushed the machine with their feet. <span id="ev-pedals">Pedals were added in the 1860s</span>, and <span id="ev-chain">a chain came later</span>.</p>
+  </div>
+  <p id="ev-outside" hidden>a chain</p>
+
+  <!-- gap-key: the key is "pedal" but the passage, and the evidence, say "Pedals" -->
+  <section class="screen" data-type="ask" data-screen="q-pedal">
+    <p class="kind"></p>
+    <h2>เติมคำจากบทความ ONE WORD ONLY</h2>
+    <div data-use="passage"></div>
+    <div class="q" data-id="g1" data-answer="pedal" data-ref="ev-pedals">
+      <label class="q-text" lang="en" for="g1"><input id="g1" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"> were added in the 1860s.</label>
+      <div class="actions"></div>
+      <p class="why" hidden>ช่องว่างเป็นประธานของประโยค จึงเป็น noun</p>
+    </div>
+  </section>
+
+  <!-- screens: the same data-screen as the screen above
+       gap-key: data-ref points at an element that is not inside the passage
+       quotes: the explanation quotes words the passage does not have -->
+  <section class="screen" data-type="ask" data-screen="q-pedal" hidden>
+    <p class="kind"></p>
+    <h2>เติมคำจากบทความ ONE WORD ONLY</h2>
+    <div data-use="passage"></div>
+    <div class="q" data-id="g2" data-answer="chain" data-ref="ev-outside">
+      <label class="q-text" lang="en" for="g2">Later the machine got a <input id="g2" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">.</label>
+      <div class="actions"></div>
+      <p class="why" hidden>บทความเขียนว่า <q>the chain came first</q> คำตอบจึงเป็น chain</p>
+    </div>
+  </section>
+
+  <!-- screens: no data-screen
+       choice-key: the key is not one of the four word types app.js offers -->
+  <section class="screen" data-type="ask" hidden>
+    <p class="kind"></p>
+    <h2>คำที่ขีดเส้นใต้เป็นคำชนิดไหน</h2>
+    <div class="q" data-id="a1" data-answer="pronoun">
+      <p class="q-text" lang="en">Riders <u>pushed</u> the machine.</p>
+      <div class="choices" role="group" aria-label="เลือกชนิดของคำ"></div>
+      <p class="why" hidden>อยู่หลังประธาน Riders และบอกว่าทำอะไร</p>
+    </div>
+  </section>
+
+  <!-- screens: the done screen is not the last screen
+       question-ids: no .mark-done button -->
+  <section class="screen" data-type="done" data-screen="done" hidden>
+    <p class="kind">จบงานฝึก</p>
+    <h2>จบงานฝึกแล้ว</h2>
+    <div class="score">
+      <p>แบบฝึกทำถูก <span class="num">0 / 4</span></p>
+      <button type="button" class="button quiet reset">ล้างคำตอบ แล้วเริ่มใหม่</button>
+    </div>
+  </section>
+
+  <!-- question-ids: data-id "a1" is used again, and the question has no .why
+       (app.js stops on a question without .why, so the page rule reports a script error too)
+       choice-key: the key "ng" is not among the buttons written here -->
+  <section class="screen" data-type="ask" data-screen="q-late" hidden>
+    <p class="kind"></p>
+    <h2>ประโยคนี้ตรงกับบทความไหม</h2>
+    <div class="q" data-id="a1" data-answer="ng">
+      <p class="q-text" lang="en">Pedals were added before the chain.</p>
+      <div class="choices" role="group" aria-label="เลือกคำตอบ"><button type="button" data-v="t">TRUE</button><button type="button" data-v="f">FALSE</button></div>
+    </div>
+  </section>
+
+  <div class="flow-nav">
+    <div class="inner">
+      <button type="button" class="prev">ย้อนกลับ</button>
+      <button type="button" class="next">ถัดไป</button>
+    </div>
+  </div>
+</main>
+<script src="../../../../../../../site/assets/app.js"></script>
+<script src="../../../../../../../site/assets/flow.js"></script>
+</body>
+</html>

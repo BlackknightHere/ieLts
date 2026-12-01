@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน้าทดสอบ จอที่ไม่ได้ตั้งรหัส</title>
+<link rel="stylesheet" href="../../../../site/assets/fonts.css">
+<link rel="stylesheet" href="../../../../site/assets/style.css">
+</head>
+<body>
+<!-- Test page, not a lesson. Its screens have no data-screen: a page written by hand may forget one,
+     and the lesson must still step, remember its place and reopen a missed question. -->
+<div class="wrap wide">
+  <main class="flow" data-lesson="t3">
+    <div class="flow-head">
+      <p class="no">หน้าทดสอบ จอที่ไม่ได้ตั้งรหัส</p>
+      <div class="meter">
+        <div class="progress" role="progressbar" aria-label="ความคืบหน้าของบท" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1"><span></span></div>
+        <p class="count">ขั้นที่ 1 จาก 3</p>
+      </div>
+    </div>
+
+    <section class="screen" data-type="ask">
+      <p class="kind"></p>
+      <h2>คำที่ขีดเส้นใต้เป็นคำชนิดไหน</h2>
+      <div class="q" data-id="u1" data-answer="verb">
+        <p class="q-text" lang="en">Engineers <u>tested</u> the bridge twice.</p>
+        <div class="choices" role="group" aria-label="เลือกชนิดของคำ"></div>
+        <p class="why" hidden>อยู่หลังประธาน Engineers และบอกว่าวิศวกรทำอะไร</p>
+      </div>
+    </section>
+
+    <section class="screen" data-type="ask" hidden>
+      <p class="kind"></p>
+      <h2>คำที่ขีดเส้นใต้เป็นคำชนิดไหน</h2>
+      <div class="q" data-id="u2" data-answer="noun">
+        <p class="q-text" lang="en">The <u>bridge</u> was tested twice.</p>
+        <div class="choices" role="group" aria-label="เลือกชนิดของคำ"></div>
+        <p class="why" hidden>อยู่หลัง The และเป็นประธานของประโยค</p>
+      </div>
+    </section>
+
+    <section class="screen" data-type="done" hidden>
+      <p class="kind">จบงานฝึก</p>
+      <h2>จบงานฝึกแล้ว</h2>
+      <div class="score">
+        <p>แบบฝึกทำถูก <span class="num">0 / 2</span></p>
+        <button type="button" class="button mark-done">บันทึกว่าเรียนบทนี้จบแล้ว</button>
+        <button type="button" class="button quiet reset">ล้างคำตอบ แล้วเริ่มใหม่</button>
+      </div>
+      <div class="missed" data-live></div>
+    </section>
+
+    <div class="flow-nav">
+      <div class="inner">
+        <button type="button" class="prev">ย้อนกลับ</button>
+        <button type="button" class="next">ถัดไป</button>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="../../../../site/assets/app.js"></script>
+<script src="../../../../site/assets/flow.js"></script>
+</body>
+</html>

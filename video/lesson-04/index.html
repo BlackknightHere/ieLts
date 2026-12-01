@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>คลิปบทที่ 4 ข้อเติมคำ</title>
+<link rel="stylesheet" href="../../site/assets/fonts.css">
+<link rel="stylesheet" href="../video.css">
+<style>
+/* Looks that only this lesson uses: video.css has no class for them.
+   None of them uses a highlighter colour: those four mean word types only. */
+.x{text-decoration:line-through;text-decoration-thickness:.07em;color:var(--ink-soft)}
+/* the answer on a blank line stands clear of the line (video.css sets no inset); the gap number keeps its place */
+.blank{padding-bottom:12px}
+.blank .num{bottom:calc(.25em + 12px)}
+.chip.kind{background:transparent;box-shadow:inset 0 0 0 3px var(--pen);color:var(--pen);padding:11px 24px}
+.verdict{font-family:var(--head);font-weight:600;font-size:46px;color:var(--pen);white-space:nowrap}
+.sc-work .q.later{opacity:.3}
+.sc-work .q.done{opacity:.62}
+.sc-work .pairs{font-size:36px;line-height:1.55;margin-top:6px}
+.sc-work .pairs i{font-style:normal;font-family:var(--head);color:var(--pen);margin:0 .4em}
+
+/* title: the three tasks this routine covers */
+.sc-title .legend.tasks{gap:72px}
+.sc-title .legend.tasks li{display:flex;flex-direction:column;font-size:40px;color:var(--ink-soft)}
+.sc-title .legend.tasks b{margin:0;font-size:48px;color:var(--ink)}
+
+/* hook: instruction line above the question, verdicts under the passage */
+.sc-hook .h{margin-bottom:26px}
+.sc-hook .instr{font-size:40px;color:var(--ink-soft);margin-bottom:8px}
+.sc-hook .ask{font-size:76px;margin:0 0 36px}
+.sc-hook .slot{margin-top:18px}
+
+/* limits: one card per instruction */
+.limits{display:grid;grid-template-columns:repeat(3,1fr);column-gap:36px}
+.limit{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:32px 38px 34px}
+.limit .rule{font-weight:600;font-size:44px;line-height:1.3;min-height:2.6em}
+.limit .means{font-family:var(--head);font-weight:600;font-size:40px;line-height:1.35;color:var(--pen);min-height:2.7em;margin-top:12px}
+.limit small{display:block;font-size:30px;color:var(--ink-soft);margin-top:16px}
+.limit .ex{font-size:48px;line-height:1.35}
+.sc-limits .note{margin-top:34px}
+.sc-limits .also{font-size:44px;color:var(--ink-soft);margin-top:6px}
+
+/* order: the notes beside a drawing of the passage */
+.cols2{display:grid;column-gap:64px;align-items:start}
+.sc-order .cols2{grid-template-columns:620px 1fr}
+.sheet{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:26px 42px 34px}
+.sheet .cap{font-family:var(--head);font-weight:600;font-size:34px;color:var(--ink-soft);margin-bottom:8px}
+.sheet .head{font-weight:600;font-size:40px;margin:12px 0 2px}
+.sheet .row{display:flex;align-items:baseline;gap:18px;font-size:40px;line-height:1.75}
+.sheet .row b{font-family:var(--head);font-weight:700;font-size:30px;color:var(--ink-soft);width:1.2em}
+.sheet .row .blank{flex:1;min-width:0;height:1em}
+.para{display:grid;row-gap:24px}
+.para + .para{margin-top:30px}
+.para .tag{font-family:var(--serif);font-weight:600;font-size:32px;line-height:1.2;color:var(--pen)}
+.ln{display:block;position:relative;height:24px;border-radius:12px;background:var(--line)}
+.ln.short{width:64%}
+.ln .hi{position:absolute;inset:0;border-radius:12px;background:var(--pen);opacity:.6}
+.pin{position:absolute;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--pen);color:#fff;
+  font-family:var(--head);font-style:normal;font-weight:700;font-size:38px;line-height:64px;text-align:center}
+.sc-order .slot{margin-top:22px}
+
+/* helper words: the clue rows of lesson 1, a little tighter, with a plain middle column */
+.helps{row-gap:24px}
+.helps .clue{padding-bottom:24px}
+.helps .pat{font-size:60px}
+.helps .is{font-family:var(--head);font-weight:600;font-size:46px;color:var(--pen)}
+.sc-clues .note{margin-top:26px;font-size:46px}
+
+/* final check: the four checks beside one question with three candidate answers */
+.sc-final .cols2{grid-template-columns:720px 1fr}
+.checks{list-style:none;display:grid;row-gap:22px}
+.checks li{display:grid;grid-template-columns:96px 1fr;align-items:baseline;font-size:50px;line-height:1.35}
+.checks li b{font-family:var(--serif);font-weight:600;font-size:88px;line-height:1;color:var(--pen)}
+.trial .src{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:22px 34px;font-size:38px;line-height:1.5;margin-bottom:22px}
+.trial .src small{display:block;font-family:var(--head);font-weight:600;font-size:28px;color:var(--ink-soft)}
+.trial .q{font-size:40px;margin-bottom:26px}
+.cands{display:grid;row-gap:14px}
+.cand{display:flex;align-items:baseline;gap:30px;font-size:54px;line-height:1.4}
+.cand small{font-family:var(--head);font-size:36px;color:var(--ink-soft)}
+.sc-final .slot{margin-top:10px}
+
+/* summary: six steps in two columns */
+.steps.six{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);grid-auto-flow:column;column-gap:56px;row-gap:30px}
+.steps.six li{grid-template-columns:104px 1fr;font-size:46px;line-height:1.4}
+.steps.six li b{font-size:100px}
+.sc-summary .note{padding-top:20px}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+
+  <!-- title -->
+  <section class="scene sc-title" id="title">
+    <p class="lesson-no">บทที่ 4</p>
+    <h1 class="mega">ข้อเติมคำ</h1>
+    <p class="sub">ขั้นตอนชุดเดียว ใช้ได้ทุกช่องว่าง</p>
+    <ul class="legend tasks">
+      <li data-step="1" data-word="ประโยค"><b class="en">Sentence completion</b>เติมประโยค</li>
+      <li data-step="1" data-word="โน้ต"><b class="en">Note completion</b>เติมโน้ต</li>
+      <li data-step="1" data-word="สรุป"><b class="en">Summary completion</b>เติมสรุป</li>
+    </ul>
+  </section>
+
+  <!-- hook: an answer that is right in meaning and still scores nothing -->
+  <section class="scene sc-hook" id="hook">
+    <h2 class="h">ตอบถูกความหมาย แต่ไม่ได้คะแนน</h2>
+    <p class="en instr">Choose <span data-fx="ul" data-step="0" data-word="one">ONE WORD ONLY</span> from the passage.</p>
+    <p class="en ask">Early boats were made of <span class="blank"><span class="fill" data-fx="fill" data-step="2" data-word="thick"><span data-fx="dim" data-step="6" data-word="wood">thick</span> wood</span></span>.</p>
+    <p class="en passage" data-step="1">The first boats on the lake were built of <span data-fx="ul" data-step="2" data-word="thick">thick wood</span>.</p>
+    <div class="slot">
+      <span class="verdict" data-step="2" data-word="ศูนย์" data-out="4">ข้อนี้ได้ 0 คะแนน</span>
+      <span class="think" data-step="4" data-out="5">คิดก่อน<i class="track"><i class="bar" data-fx="bar" data-step="4" data-dur="step"></i></i></span>
+      <span class="verdict" data-step="5" data-word="สองคำ" data-out="6">คำสั่งให้ 1 คำ เขาตอบ 2 คำ</span>
+      <span class="verdict" data-step="6" data-word="wood">wood คำเดียว ได้คะแนน</span>
+    </div>
+    <p class="note" data-step="7">รู้คำตอบอย่างเดียวไม่พอ ต้องทำให้ครบทุกขั้น</p>
+  </section>
+
+  <!-- step 1: the instruction sets how many words -->
+  <section class="scene sc-limits" id="limits">
+    <h2 class="h">ขั้นที่ 1 อ่านคำสั่ง นับจำนวนคำ</h2>
+    <div class="limits">
+      <div class="limit" data-step="1">
+        <p class="en rule">ONE WORD ONLY</p>
+        <p class="means">1 คำ และไม่ใช่ตัวเลข</p>
+        <small>ได้คะแนน</small><p class="en ex">wood</p>
+        <small>ไม่ได้คะแนน</small><p class="en ex x">thick wood</p>
+      </div>
+      <div class="limit" data-step="2">
+        <p class="en rule">NO MORE THAN TWO WORDS</p>
+        <p class="means">1 หรือ 2 คำ</p>
+        <small>ได้คะแนน</small><p class="en ex">thick wood</p>
+        <small>ไม่ได้คะแนน</small><p class="en ex x">the thick wood</p>
+      </div>
+      <div class="limit" data-step="3">
+        <p class="en rule">ONE WORD AND/OR A NUMBER</p>
+        <p class="means">คำ 1 คำ ตัวเลข 1 ตัว หรือตัวเลขคู่กับคำ</p>
+        <small>ได้คะแนน</small><p class="en ex">12 boats</p>
+        <small>ไม่ได้คะแนน</small><p class="en ex x">12 small boats</p>
+      </div>
+    </div>
+    <p class="note" data-step="4">เกินมาคำเดียว ผิดทั้งข้อ</p>
+    <p class="also" data-step="5">คำสั่งเปลี่ยนไปทุกชุด อ่านคำสั่งจริงทุกครั้ง</p>
+  </section>
+
+  <!-- step 2: answers follow the order of the passage -->
+  <section class="scene sc-order" id="order">
+    <h2 class="h">ขั้นที่ 2 คำตอบเรียงตามบทความ</h2>
+    <div class="cols2">
+      <div class="sheet">
+        <p class="cap">โจทย์</p>
+        <p class="en head"><span data-fx="ul" data-step="3" data-word="หัวข้อ">Before the bridge</span></p>
+        <p class="en row"><b>1</b><span class="blank"></span></p>
+        <p class="en row"><b>2</b><span class="blank"></span></p>
+        <p class="en head"><span data-fx="ul" data-step="3" data-word="หัวข้อ" data-delay="400">The new bridge</span></p>
+        <p class="en row"><b>3</b><span class="blank"></span></p>
+        <p class="en row"><b>4</b><span class="blank"></span></p>
+      </div>
+      <div class="sheet">
+        <p class="cap">บทความ</p>
+        <div class="para">
+          <p class="tag" data-step="3" data-word="ช่วงไหน">Before the bridge</p>
+          <i class="ln"><i class="hi" data-fx="bar" data-step="4" data-word="ย่อหน้า@2"></i></i>
+          <i class="ln"><b class="pin" style="left:42%" data-fx="pop" data-step="1" data-word="หนึ่ง">1</b></i>
+          <i class="ln"></i>
+          <i class="ln short"><b class="pin" style="left:30%" data-fx="pop" data-step="1" data-word="สอง">2</b></i>
+        </div>
+        <div class="para">
+          <p class="tag" data-step="3" data-word="ช่วงไหน" data-delay="400">The new bridge</p>
+          <i class="ln"><i class="hi" data-fx="bar" data-step="4" data-word="ย่อหน้า@2" data-delay="300"></i></i>
+          <i class="ln"><b class="pin" style="left:66%" data-fx="pop" data-step="2" data-word="ลงไป">3</b></i>
+          <i class="ln"></i>
+          <i class="ln short"><b class="pin" style="left:44%" data-fx="pop" data-step="2" data-word="ลงไป" data-delay="450">4</b></i>
+        </div>
+      </div>
+    </div>
+    <div class="slot">
+      <span class="verdict" data-step="2" data-out="3">กวาดตาต่อจากข้อ 2 ลงไป ไม่ย้อนขึ้น</span>
+      <span class="verdict" data-step="3" data-out="4">หัวข้อย่อยบอกว่า อยู่ช่วงไหนของบทความ</span>
+      <span class="verdict" data-step="4">ข้อเติมสรุป: หาก่อนว่าสรุปเริ่มที่ย่อหน้าไหน จากประโยคแรกของย่อหน้า</span>
+    </div>
+  </section>
+
+  <!-- step 3: read the question first and predict -->
+  <section class="scene sc-work" id="predict">
+    <div class="cols">
+      <div>
+        <h2 class="h">ขั้นที่ 3 อ่านโจทย์ก่อน แล้วเดา</h2>
+        <p class="en instr">Complete the notes. Choose ONE WORD ONLY from the passage.</p>
+
+        <p class="en q">Before <span data-fx="ul" data-step="1" data-word="1904">1904</span>, people went across the river <span data-fx="ul" data-step="2" data-word="by">by</span> <span class="blank"><i class="num">1</i></span>.</p>
+        <span class="need"><span class="chip noun" data-fx="pop" data-step="2" data-word="noun@2">ต้องเป็น noun</span> <span class="chip kind" data-fx="pop" data-step="6" data-word="พาหนะ">น่าจะเป็นพาหนะ</span></span>
+
+        <p class="en q later">The money for the bridge came from a rich <span class="blank"><i class="num">2</i></span>.</p>
+        <p class="en q later">The bridge that stands today is made of <span class="blank"><i class="num">3</i></span>.</p>
+
+        <p class="note" data-step="3">ส่วนใหญ่เป็น noun แต่ไม่ทุกข้อ</p>
+      </div>
+
+      <p class="en passage" data-fx="lit" data-step="7" data-word="บทความ">Until 1904, people crossed the river at Marlen by ferry. The trip was slow and often dangerous. Then a bridge was opened. It was designed by a young engineer and paid for by a wealthy merchant. The first plan was for a bridge of stone, but in the end it was built of steel, which was lighter. Today, around 2,000 vehicles cross it every day.</p>
+    </div>
+    <span class="think" data-step="5" data-out="6">เดาก่อน<i class="track"><i class="bar" data-fx="bar" data-step="5" data-dur="step"></i></i></span>
+  </section>
+
+  <!-- step 4: find the place by the anchor, read only that sentence -->
+  <section class="scene sc-work" id="find">
+    <div class="cols">
+      <div>
+        <h2 class="h">ขั้นที่ 4 หาจุด แล้วอ่านแค่ประโยคนั้น</h2>
+        <p class="en instr">Choose ONE WORD ONLY from the passage.</p>
+
+        <p class="en q">Before <span data-fx="ul" data-step="0" data-word="1904">1904</span>, people went across the river <span data-fx="ul" data-step="4" data-word="by">by</span> <span class="blank"><i class="num">1</i><span class="fill mark noun" data-fx="fill" data-step="4" data-word="ferry">ferry</span></span>.</p>
+        <span class="need"><span class="chip noun">ต้องเป็น noun</span> <span class="chip kind">น่าจะเป็นพาหนะ</span></span>
+
+        <p class="en q later">The money for the bridge came from a rich <span class="blank"><i class="num">2</i></span>.</p>
+        <p class="en q later">The bridge that stands today is made of <span class="blank"><i class="num">3</i></span>.</p>
+
+        <p class="note" data-step="4" data-word="ตรงกัน">เจอคำ อ่านประโยคนั้น แล้วอ่านโจทย์ซ้ำ</p>
+      </div>
+
+      <p class="en passage">Until <span data-fx="ul" data-step="0" data-word="1904">1904</span>, people crossed the river at Marlen <span data-fx="ul" data-step="3" data-word="by">by</span> <span class="mark noun" data-fx="hl" data-step="3" data-word="ferry">ferry</span>. <span data-fx="dim" data-step="1" data-word="ประโยคเดียว">The trip was slow and often dangerous. Then a bridge was opened. It was designed by a young engineer and paid for by a wealthy merchant. The first plan was for a bridge of stone, but in the end it was built of steel, which was lighter. Today, around 2,000 vehicles cross it every day.</span></p>
+    </div>
+    <span class="think" data-step="2" data-out="3">ลองหาในประโยคนี้ก่อน<i class="track"><i class="bar" data-fx="bar" data-step="2" data-dur="step"></i></i></span>
+  </section>
+
+  <!-- step 4 again: no anchor, so look for a word with the same meaning -->
+  <section class="scene sc-work" id="same">
+    <div class="cols">
+      <div>
+        <h2 class="h">ไม่มีคำเด่น หาคำที่ความหมายเหมือน</h2>
+        <p class="en instr">Choose ONE WORD ONLY from the passage.</p>
+
+        <p class="en q done">Before 1904, people went across the river by <span class="blank"><i class="num">1</i><span class="fill mark noun">ferry</span></span>.</p>
+
+        <p class="en q"><span data-fx="ul" data-step="6" data-word="money">The money</span> for the bridge <span data-fx="ul" data-step="6" data-word="came">came from</span> a <span data-fx="ul" data-step="2" data-word="rich">rich</span> <span class="blank"><i class="num">2</i><span class="fill mark noun" data-fx="fill" data-step="7" data-word="merchant@2">merchant</span></span>.</p>
+        <span class="need"><span class="chip noun" data-fx="pop" data-step="2" data-word="noun">ต้องเป็น noun</span> <span class="chip kind" data-fx="pop" data-step="2" data-word="คน">น่าจะเป็นคน</span></span>
+
+        <p class="en q later">The bridge that stands today is made of <span class="blank"><i class="num">3</i></span>.</p>
+
+        <p class="en pairs" data-step="5" data-word="wealthy">rich<i>คือ</i>wealthy</p>
+        <p class="en pairs" data-step="6" data-word="paid">the money came from<i>คือ</i>paid for</p>
+      </div>
+
+      <p class="en passage">Until 1904, people crossed the river at Marlen by ferry. The trip was slow and often dangerous. Then a bridge was opened. It was designed by a young engineer and <span data-fx="ul" data-step="6" data-word="paid">paid for</span> by a <span data-fx="ul" data-step="5" data-word="wealthy">wealthy</span> <span class="mark noun" data-fx="hl" data-step="7" data-word="merchant">merchant</span>. The first plan was for a bridge of stone, but in the end it was built of steel, which was lighter. Today, around 2,000 vehicles cross it every day.</p>
+    </div>
+    <span class="think" data-step="4" data-out="5">ลองหาในบทความก่อน<i class="track"><i class="bar" data-fx="bar" data-step="4" data-dur="step"></i></i></span>
+  </section>
+
+  <!-- step 5: small words around the gap -->
+  <section class="scene sc-clues" id="helpers">
+    <h2 class="h">ขั้นที่ 5 คำเล็ก ๆ ช่วยบอกใบ้</h2>
+    <div class="clues helps">
+      <div class="clue" data-step="1"><span class="en pat">salt <u>and</u> <span class="blank"></span></span><span class="is" data-fx="pop" data-step="1" data-word="อีกสิ่ง">อีกสิ่งหนึ่ง</span><span class="when">มีสองสิ่งคู่กัน<br>หาสิ่งที่หายไป</span></div>
+      <div class="clue" data-step="2"><span class="en pat">fruit <u>such as</u> <span class="blank"></span></span><span class="is" data-fx="pop" data-step="2" data-word="ตัวอย่าง">ตัวอย่าง</span><span class="when">such as แปลว่า เช่น<br>ตามด้วยตัวอย่าง</span></div>
+      <div class="clue" data-step="3"><span class="en pat"><u>This</u> <span class="blank"></span> was new.</span><span class="is" data-fx="pop" data-step="3" data-word="noun">noun เดิม</span><span class="when">ชี้กลับไปหา noun<br>ที่เพิ่งพูดถึง</span></div>
+      <div class="clue" data-step="4"><span class="en pat">kept <u>in a</u> <span class="blank"></span></span><span class="is" data-fx="pop" data-step="4" data-word="สถานที่">สถานที่</span><span class="when">preposition (คำบุพบท)<br>เช่น in, on, at</span></div>
+    </div>
+    <p class="note" data-step="5">คำเล็กหน้าช่องว่าง มักอยู่หน้าคำตอบในบทความด้วย แต่ไม่ทุกครั้ง</p>
+  </section>
+
+  <!-- the trap: a word of the right type that answers another question -->
+  <section class="scene sc-work" id="trap">
+    <div class="cols">
+      <div>
+        <h2 class="h">ระวังตัวหลอก</h2>
+        <p class="en instr">Choose ONE WORD ONLY from the passage.</p>
+
+        <p class="en q done">Before 1904, people went across the river by <span class="blank"><i class="num">1</i><span class="fill mark noun">ferry</span></span>.</p>
+        <p class="en q done">The money for the bridge came from a rich <span class="blank"><i class="num">2</i><span class="fill mark noun">merchant</span></span>.</p>
+
+        <p class="en q">The bridge that <span data-fx="ul" data-step="6" data-word="ทุกวันนี้">stands today</span> is <span data-fx="ul" data-step="1" data-word="made">made of</span> <span class="blank"><i class="num">3</i><span class="fill mark noun" data-fx="fill" data-step="6" data-word="steel">steel</span></span>.</p>
+        <span class="need"><span class="chip noun" data-fx="pop" data-step="1" data-word="noun">ต้องเป็น noun</span> <span class="chip kind" data-fx="pop" data-step="1" data-word="วัสดุ">น่าจะเป็นวัสดุ</span></span>
+
+        <p class="note" data-step="7">ตัวหลอก: ถูกชนิด อยู่ใกล้ แต่ตอบคนละคำถาม</p>
+      </div>
+
+      <p class="en passage">Until 1904, people crossed the river at Marlen by ferry. The trip was slow and often dangerous. Then a bridge was opened. It was designed by a young engineer and paid for by a wealthy merchant. The <span data-fx="ul" data-step="5" data-word="แผนแรก">first plan</span> was for a bridge of <span data-fx="dim" data-step="7" data-word="ตัวหลอก"><span data-fx="ul" data-step="2" data-word="stone">stone</span></span>, but <span data-fx="ul" data-step="5" data-word="steel">in the end</span> it was built of <span class="mark noun" data-fx="hl" data-step="6" data-word="steel"><span data-fx="ul" data-step="2" data-word="steel">steel</span></span>, which was lighter. Today, around 2,000 vehicles cross it every day.</p>
+    </div>
+    <span class="think" data-step="4" data-out="5">ลองหาในบทความก่อน<i class="track"><i class="bar" data-fx="bar" data-step="4" data-dur="step"></i></i></span>
+  </section>
+
+  <!-- step 6: four checks before writing -->
+  <section class="scene sc-final" id="check">
+    <h2 class="h">ขั้นที่ 6 ตรวจ 4 อย่างก่อนเขียน</h2>
+    <div class="cols2">
+      <ol class="checks">
+        <li data-step="1"><b>1</b>ชนิดของคำถูก</li>
+        <li data-step="2"><b>2</b>ลอกตรงทุกตัวอักษร<br>รวม s ท้ายคำ</li>
+        <li data-step="3"><b>3</b>ไม่เกินจำนวนคำของคำสั่ง</li>
+        <li data-step="4"><b>4</b>อ่านทั้งประโยคแล้วได้ความ</li>
+      </ol>
+      <div class="trial" data-step="5">
+        <p class="en src"><small>บทความ</small>Today, around 2,000 <span data-fx="ul" data-step="5" data-word="vehicles">vehicles</span> cross it every day.</p>
+        <p class="en q">About 2,000 <span class="blank"><i class="num">4</i><span class="fill mark noun" data-fx="fill" data-step="9" data-word="vehicles@2">vehicles</span></span> use the bridge daily.</p>
+        <div class="cands" data-step="5" data-word="สาม">
+          <p class="cand"><span class="en" data-fx="dim" data-step="7" data-word="ไม่ผ่าน">vehicle</span><small data-step="7" data-word="ไม่ผ่าน">ขาด s ไม่ตรงบทความ</small></p>
+          <p class="cand"><span class="en" data-fx="dim" data-step="8" data-word="ไม่ผ่าน">many vehicles</span><small data-step="8" data-word="ไม่ผ่าน">เกิน 1 คำ</small></p>
+          <p class="cand"><span class="en"><span class="mark noun" data-fx="hl" data-step="9" data-word="ผ่าน">vehicles</span></span><small data-step="9" data-word="ผ่าน">ผ่านครบ 4 อย่าง</small></p>
+        </div>
+      </div>
+    </div>
+    <div class="slot">
+      <span class="think" data-step="6" data-out="7">คิดก่อน<i class="track"><i class="bar" data-fx="bar" data-step="6" data-dur="step"></i></i></span>
+    </div>
+  </section>
+
+  <!-- summary -->
+  <section class="scene sc-summary" id="summary">
+    <h2 class="h">ข้อเติมคำทุกข้อ ทำ 6 ขั้นนี้</h2>
+    <ol class="steps six">
+      <li data-step="1"><b>1</b>อ่านคำสั่ง นับจำนวนคำ</li>
+      <li data-step="2"><b>2</b>คำตอบเรียงตามบทความ<br>กวาดตาลงทางเดียว</li>
+      <li data-step="3"><b>3</b>อ่านโจทย์ก่อน<br>เดาชนิดของคำและสิ่งที่มันเป็น</li>
+      <li data-step="4"><b>4</b>หาจุดด้วยคำเด่น<br>หรือคำที่ความหมายเหมือน</li>
+      <li data-step="5"><b>5</b>ใช้คำเล็ก ๆ ช่วย<br>ระวังตัวหลอก</li>
+      <li data-step="6"><b>6</b>ตรวจ 4 อย่างก่อนเขียน</li>
+    </ol>
+    <p class="note" data-step="7">ทำแบบนี้ทุกข้อ จนติดเป็นนิสัย</p>
+  </section>
+
+</div>
+<script src="timeline.js"></script>
+<script src="../engine.js"></script>
+</body>
+</html>

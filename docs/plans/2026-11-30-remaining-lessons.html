@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แผนทำบทที่เหลือ | สมุดติว IELTS</title>
+<link rel="stylesheet" href="../../site/assets/fonts.css">
+<style>
+:root{--page:#EEF2F7;--paper:#FBFCFE;--ink:#14213D;--soft:#4A5672;--line:#CBD4E3;--pen:#1F4FD8;--new:#BFEBC6;--chg:#FFE7A3;--del:#FFC9C2;--ok:#17693A;--bad:#A8261B;--tint:#E4EAF4;--on-pen:#fff}
+@media (prefers-color-scheme:dark){:root{--page:#0F1626;--paper:#172038;--ink:#E7ECF6;--soft:#A9B4CC;--line:#33405C;--pen:#8FB0FF;--new:#1F5A30;--chg:#6A5410;--del:#6E2A23;--ok:#7BD99A;--bad:#FF9D92;--tint:#1E2A47;--on-pen:#0F1626}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font-family:'IBM Plex Sans Thai Looped','Leelawadee UI',system-ui,sans-serif;font-size:1.05rem;line-height:1.75}
+.wrap{max-width:74rem;margin:0 auto;padding:0 1.25rem 5rem}
+h1,h2,h3{font-family:'IBM Plex Sans Thai','Leelawadee UI',system-ui,sans-serif;line-height:1.3;margin:0}
+h1{font-size:clamp(1.9rem,4.4vw,2.9rem);font-weight:700;letter-spacing:-.015em;padding:2.25rem 0 .6rem}
+h2{font-size:1.7rem;font-weight:700;margin:3rem 0 1rem;padding-bottom:.5rem;border-bottom:2px solid var(--ink)}
+h3{font-size:1.2rem;font-weight:700;margin:1.75rem 0 .5rem}
+p{margin:0 0 1em;max-width:52rem}
+ul,ol{margin:0 0 1em;padding-left:1.4rem;max-width:52rem}
+li{margin-bottom:.3em}
+a{color:var(--pen)}
+code{font-family:Consolas,'Cascadia Mono',monospace;font-size:.92em;background:var(--tint);padding:.1em .35em;border-radius:.25em}
+.lead{font-size:1.15rem}
+.status{display:inline-block;font-weight:600;background:var(--chg);border-radius:.4rem;padding:.3rem .8rem}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:.6rem;padding:1rem 1.25rem;margin:0 0 1.25rem}
+.box > :last-child{margin-bottom:0}
+.two{display:grid;gap:1.25rem}
+@media (min-width:60rem){.two{grid-template-columns:1fr 1fr}}
+.tw{overflow-x:auto;margin:0 0 1.25rem}
+table{border-collapse:collapse;width:100%;background:var(--paper)}
+th,td{text-align:left;vertical-align:top;padding:.55rem .75rem;border:1px solid var(--line)}
+th{background:var(--tint);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin:0 0 1rem}
+.legend span{display:inline-flex;align-items:center;gap:.5rem}
+.legend i{width:1.1rem;height:1.1rem;border-radius:.25rem;border:1px solid var(--line)}
+pre.mermaid{background:var(--paper);border:1px solid var(--line);border-radius:.6rem;padding:1rem;margin:0;overflow:auto;font-size:.8rem;line-height:1.5;white-space:pre-wrap}
+.tag{display:inline-block;font-weight:600;font-size:.85rem;border-radius:.3rem;padding:.1rem .5rem}
+.tag.fix{background:var(--new)} .tag.rej{background:var(--del)} .tag.ask{background:var(--chg)} .tag.min{background:var(--tint)}
+/* mockup */
+.mock{background:var(--paper);border:2px solid var(--ink);border-radius:.75rem;overflow:hidden}
+.mock-tabs{display:flex;flex-wrap:wrap;gap:.25rem;padding:.6rem .6rem 0;background:var(--tint);border-bottom:1px solid var(--line)}
+.mock-tabs button{font:inherit;font-weight:600;color:var(--soft);background:transparent;border:1px solid transparent;border-bottom:0;border-radius:.4rem .4rem 0 0;padding:.5rem 1rem;cursor:pointer}
+.mock-tabs button[aria-selected="true"]{background:var(--paper);color:var(--ink);border-color:var(--line)}
+.mock-pane{padding:1.25rem}
+.mock-pane[hidden]{display:none}
+.btn{font:inherit;font-weight:600;line-height:1.3;color:var(--on-pen);background:var(--pen);border:2px solid var(--pen);border-radius:.45rem;padding:.55rem 1rem;cursor:pointer}
+.btn.quiet{background:transparent;color:var(--pen)}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center}
+.field{display:flex;flex-direction:column;gap:.2rem;font-size:.95rem}
+.field input,.field select{font:inherit;color:var(--ink);background:var(--page);border:2px solid var(--line);border-radius:.4rem;padding:.45rem .6rem;min-width:7rem}
+.msg{margin:.75rem 0 0;font-weight:600}
+.msg.err{color:var(--bad)} .msg.good{color:var(--ok)}
+.weeks details{border-bottom:1px solid var(--line);padding:.6rem 0}
+.weeks summary{cursor:pointer;font-weight:600}
+.weeks ol{margin:.5rem 0 0}
+.weeks .st{color:var(--soft);font-size:.92rem;margin-left:.5rem}
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.5rem;margin:1rem 0}
+.sheet label{display:flex;align-items:center;gap:.4rem;font-size:.95rem}
+.sheet input{font:inherit;width:100%;color:var(--ink);background:var(--page);border:2px solid var(--line);border-radius:.4rem;padding:.4rem .5rem}
+.clock{font-family:Georgia,serif;font-size:2rem;font-weight:600}
+.empty{color:var(--soft);padding:1rem;border:2px dashed var(--line);border-radius:.5rem;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>แผนทำบทที่เหลือ</h1>
+<p class="lead">สมุดติว IELTS เป้า 5.5 ถึง 6.0 จัดทำ 30 พ.ย. 2026 <span class="status">รออนุมัติ ยังไม่ได้แก้โค้ดตามแผนนี้</span></p>
+
+<!-- ============ 1 ============ -->
+<h2 id="summary">1. สรุป</h2>
+<div class="box">
+  <p><strong>เป้าหมาย:</strong> ผลิตบทที่เหลือให้ครบ 12 สัปดาห์ ในรูปแบบที่อนุมัติแล้ว (เรียนทีละขั้น คลิปใหญ่ จำตำแหน่งได้) โดยไม่ทำให้บทที่ 1 เสีย และวัดความคืบหน้าด้วยคะแนนจากข้อสอบจริง ไม่ใช่จำนวนหน้าที่ทำเสร็จ</p>
+  <p><strong>แนวทางที่แนะนำ:</strong> แผนนี้ลงรายละเอียดเฉพาะ "ฐานของระบบ" กับ "ชุดแรก คือบทที่ 2 ถึง 4" แล้วหยุดให้คุณลอง ชุดถัดไป (สัปดาห์ 2 ถึง 12) วางเป็นโครงไว้ และจะวางแผนละเอียดอีกรอบเมื่อรู้วันสอบกับคะแนนตั้งต้น</p>
+</div>
+<h3>ข้อความเดิมจากคุณที่แผนนี้ยึด</h3>
+<ul>
+  <li>"เราอยากให้นายทำเว็ปไซต์ไว้ให้เราเรียน ielts ... ในส่วน reading แลพ grammar ค่อนข้างอ่อน ... เป้าหมายเราอยากได้ 5.5-6.0 เป็นไปได้อยากในนายสร้างวิดีโอหรือทำเป็นคลิป"</li>
+  <li>"ให้ไปดูว่าพี่ภูผาสอนยังไง แล้วเอาเก็บไว้"</li>
+  <li>"นายสามารถทำทั้งเอกสารการสอนและคลิปประกอบการสอนพร้อมกันเลยได้มั้ย ... โดยเว็ปเราจะให้เอาไว้เก็บเอกสารและคลิปไว้เรียน"</li>
+  <li>"เรางงกับเอกสาร คือเราต้องไล่ดูไปเรื่อยๆแบบนี้หรอ ... เราว่ามันใช้งานยากไป" และ "เอาหน้านี้แหล่ะแต่เพิ่มขนาดจอคลิปใหญ่กว่านี้หน่อย"</li>
+  <li>"พอเรากดออกนายเก้บข้อมูล เป้น localstorage ด้วยเวลากับมาจะได้จำวินาทีไม่ต้องกรอวิดีโอใหม่"</li>
+  <li>"วางแผนบทที่เหลือ"</li>
+</ul>
+<h3>สิ่งที่เปลี่ยนจากร่างแรก หลังผู้ตรวจ 2 ตัวอ่าน</h3>
+<ol>
+  <li><strong>เพิ่มสัปดาห์ 0</strong> คุณตอบ 4 คำถาม และทำข้อสอบตัวอย่างทางการ 1 ชุดแบบจับเวลา บันทึกเป็นคะแนนตั้งต้น ชุดถัดจากบทที่ 4 จะปรับตามคำตอบนี้</li>
+  <li><strong>ยังไม่ทำตัวสร้างหน้าอัตโนมัติ</strong> บทที่ 2 ถึง 4 เขียนด้วยมือตามแบบบทที่ 1 พอมี 4 บทจริงแล้วค่อยตัดสินว่าควรทำตัวสร้างไหม หน้าบทที่ 1 ที่อนุมัติแล้วจึงไม่ถูกสร้างทับ</li>
+  <li><strong>งานซ้อมจับเวลาใช้ข้อสอบจริง</strong> ไม่แต่งบทความยาวเอง ตรงกับที่พี่ภูผาบอกว่าให้ซ้อมกับข้อสอบของผู้ออกข้อสอบ เว็บทำหน้าที่จับเวลา ให้กรอกคำตอบ และเก็บคะแนน</li>
+  <li><strong>ตรวจเฉลยแบบไม่เห็นเฉลย</strong> ผู้ตรวจอีกตัวต้องตอบทุกข้อจากบทความเองก่อน ถ้าตอบไม่ตรงกับเฉลย ข้อนั้นถูกแก้หรือตัดทิ้ง</li>
+  <li><strong>ซื้อเครดิตเสียงก่อนเริ่มผลิต</strong> ชุดแรกใช้ราว 120 ถึง 135 เครดิต ตอนนี้เหลือราว 53 และระบบจะหยุดพร้อมแจ้งเหตุผลเมื่อเครดิตหมด ไม่สลับเสียงกลางคลิป</li>
+</ol>
+
+<!-- ============ curriculum ============ -->
+<h2 id="curriculum">2. รายการบท 12 สัปดาห์</h2>
+<p>สัปดาห์ละ 4 บทสอน (บทละ 20 ถึง 25 นาที มีคลิป) กับงานฝึกจากข้อสอบจริง 1 ถึง 2 ครั้ง รวม 46 บทสอน บทที่ 1 เสร็จแล้ว รายการนี้ตั้งบนสมมติฐานว่าสอบแบบ Academic และมีเวลา 12 สัปดาห์ ซึ่งคุณยังไม่ได้ยืนยัน</p>
+<div class="tw"><table>
+<thead><tr><th>สัปดาห์</th><th>บทสอน</th><th>งานฝึกจากข้อสอบจริง</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>ไม่มี</td><td>ข้อสอบตัวอย่างทางการ 1 ชุด จับเวลา เป็นคะแนนตั้งต้น</td></tr>
+<tr><td>1</td><td>1 ชนิดของคำ (เสร็จแล้ว), 2 โครงประโยค ประธาน กริยา กรรม, 3 อ่านเร็วแบบ skim scan และหาคำสำคัญ, 4 ข้อเติมคำ ONE WORD ONLY ครบทุกขั้น</td><td>Reading 1 บทความ ไม่จับเวลา</td></tr>
+<tr><td>2</td><td>5 present และ past simple, 6 present perfect continuous และ future, 7 ประธานกับกริยาสอดคล้อง, 8 True False Not Given</td><td>Reading 1 บทความ ไม่จับเวลา</td></tr>
+<tr><td>3</td><td>9 คำนาม พหูพจน์ a an the, 10 กลุ่มคำนามและคำหลัก, 11 คำเหมือน การถอดความ และตระกูลคำ, 12 Matching headings</td><td>Reading 1 บทความ ไม่จับเวลา</td></tr>
+<tr><td>4</td><td>13 ประโยคซับซ้อน, 14 relative clause และคำอ้างอิง, 15 Multiple choice และ matching information, 16 Matching features sentence endings และ short answer</td><td>Reading 1 บทความ จับเวลา 20 นาที เป้าถูก 15 จาก 40 เมื่อเทียบเต็มชุด</td></tr>
+<tr><td>5</td><td>17 Passive voice, 18 Listening ภาพรวมและการเดาคำตอบล่วงหน้า, 19 Part 1 ฟอร์ม ตัวเลข การสะกด, 20 Part 2 แผนที่ แผนผัง ตัวเลือก</td><td>Listening Part 1 ถึง 2 และ Reading 1 บทความจับเวลา</td></tr>
+<tr><td>6</td><td>21 การเปรียบเทียบ, 22 ทบทวนด้วยบทพูดและตัวหลอก, 23 Part 3 สนทนากลุ่ม, 24 การแก้คำพูดและกับดักใน Part 3</td><td>Listening Part 3 และ Reading 1 บทความจับเวลา</td></tr>
+<tr><td>7</td><td>25 Preposition เวลา สถานที่ แนวโน้ม, 26 Part 4 เติมโน้ตจากการบรรยาย, 27 แบ่งเวลา Reading 3 บทความใน 60 นาที, 28 Yes No Not Given</td><td>Reading เต็ม 60 นาที และ Listening เต็มชุด เป้าถูก 19 จาก 40</td></tr>
+<tr><td>8</td><td>29 คำบอกแนวโน้มและ tense ใน Task 1, 30 โครงบล็อกของ Task 1, 31 Task 1 เปรียบเทียบข้อมูล, 32 Task 1 กระบวนการและแผนที่</td><td>Task 1 จับเวลา 20 นาที และ Reading 1 บทความ</td></tr>
+<tr><td>9</td><td>33 คำเชื่อม, 34 ชนิดโจทย์ Task 2 และโครง 4 ย่อหน้า, 35 วางแผน 5 นาที, 36 ประโยคซับซ้อนในงานเขียน</td><td>Task 2 ไม่จับเวลา และ Reading 1 บทความ</td></tr>
+<tr><td>10</td><td>37 Conditionals, 38 Modal และการพูดแบบไม่ฟันธง, 39 รายการตรวจข้อผิดของตัวเอง, 40 คำศัพท์ตามหัวข้อที่ออกบ่อย</td><td>Task 2 จับเวลา 40 นาที และ Reading 1 บทความ</td></tr>
+<tr><td>11</td><td>41 Speaking ภาพรวมและเกณฑ์ 4 ข้อ, 42 Part 1 ขยายคำตอบ, 43 Part 2 พูด 2 นาทีจากการ์ด, 44 Part 3 ความเห็น เหตุผล ตัวอย่าง</td><td>อัดเสียงพูด Part 2 แล้วฟังตรวจ และ Reading 1 บทความ</td></tr>
+<tr><td>12</td><td>45 ประโยคซับซ้อนในคำพูดและข้อผิดที่เจอบ่อย, 46 กิจวัตรวันสอบ</td><td>ซ้อมเต็มชุด 2 ครั้ง คนละวัน เป้าถูก 23 จาก 40</td></tr>
+</tbody></table></div>
+
+<!-- ============ 2 diagrams ============ -->
+<h2 id="diagrams">3. ระบบตอนนี้ เทียบกับที่เสนอ</h2>
+<div class="legend"><span><i style="background:var(--new)"></i>ของใหม่</span><span><i style="background:var(--chg)"></i>ของเดิมที่ถูกแก้</span><span><i style="background:var(--del)"></i>ถูกเอาออก</span><span><i style="background:var(--paper)"></i>ไม่เปลี่ยน</span></div>
+<div class="two">
+<div><h3>ตอนนี้</h3>
+<pre class="mermaid">
+flowchart TB
+  S["video/lesson-01/script.json<br/>บทพูด"] --> B["video/build.mjs<br/>สร้างเสียงและคลิป"]
+  C["video/lesson-01/index.html<br/>ฉากของคลิป"] --> B
+  B --> M["site/media/lesson-01.mp4<br/>และ cues.js"]
+  M --> P["site/lessons/01-word-types.html<br/>หน้าเรียนทีละขั้น เขียนด้วยมือ"]
+  M --> F["01-word-types-full.html<br/>หน้าเดียวฉบับเต็ม"]
+  P --> J["flow.js และ app.js"]
+  J --> L[("localStorage<br/>lesson flow player")]
+  H["site/index.html<br/>รายการบทเขียนตายตัว"] --> P
+  X["คลิปรุ่นทดลองและหน้าเทียบแบบ"]
+</pre></div>
+<div><h3>ที่เสนอ</h3>
+<pre class="mermaid">
+flowchart TB
+  S["video/lesson-NN/script.json<br/>บทพูด"] --> B["video/build.mjs<br/>เพิ่มโหมดร่าง รายงาน และหยุดเมื่อเสียงมีปัญหา"]:::chg
+  C["video/lesson-NN/index.html<br/>ฉากของคลิป"] --> B
+  B --> M["site/media/lesson-NN.mp4<br/>และ cues.js"]
+  B --> R["lesson-NN.report.json<br/>แฮชต้นฉบับ ตัวเสียง ความยาว คำเตือน"]:::new
+  M --> P["site/lessons/NN-slug.html<br/>หน้าเรียนทีละขั้น เขียนด้วยมือตามแบบบทที่ 1"]
+  M --> F["01-word-types-full.html<br/>คงไว้เฉพาะบทที่ 1"]
+  P --> J["flow.js และ app.js<br/>รหัสจอคงที่ บทฝึกไม่มีคลิป คำตอบหลายแบบ"]:::chg
+  J --> L[("localStorage<br/>เพิ่ม mocks และจำนวนครั้งที่ลอง")]:::chg
+  CO["site/assets/course.js<br/>รายการบทและงานฝึก"]:::new --> H["site/index.html<br/>รายการจากข้อมูล บันทึกคะแนน สำรองข้อมูล"]:::chg
+  H --> P
+  K["video/check.mjs<br/>ตรวจทุกบทและทดสอบหน้าเว็บ"]:::new --> P
+  K --> R
+  V["ผู้ตรวจตอบโจทย์โดยไม่เห็นเฉลย"]:::new --> P
+  X["คลิปรุ่นทดลองและหน้าเทียบแบบ"]:::del
+  classDef new fill:#BFEBC6,stroke:#17693A,color:#14213D
+  classDef chg fill:#FFE7A3,stroke:#8A6A00,color:#14213D
+  classDef del fill:#FFC9C2,stroke:#A8261B,color:#14213D,stroke-dasharray:5 4
+</pre></div>
+</div>
+
+<!-- ============ 3 before/after ============ -->
+<h2 id="compare">4. ก่อนและหลัง</h2>
+<div class="tw"><table>
+<thead><tr><th>เรื่อง</th><th>ก่อน</th><th>หลัง</th></tr></thead>
+<tbody>
+<tr><td>จำนวนบท</td><td>1 บท</td><td>4 บทหลังชุดแรก ครบ 46 บทเมื่อจบทุกชุด</td></tr>
+<tr><td>หน้าแรก</td><td>รายการสัปดาห์ที่ 1 เขียนตายตัวในไฟล์</td><td>รายการ 12 สัปดาห์จาก <code>course.js</code> มีงานฝึกรายสัปดาห์ ปุ่มเรียนต่อ ตารางคะแนน ปุ่มสำรองและกู้ข้อมูล</td></tr>
+<tr><td>วัดความคืบหน้า</td><td>จำนวนข้อที่ถูกในแบบฝึกของบท</td><td>คะแนนดิบจากข้อสอบจริง เทียบเป้า 15, 19, 23 จาก 40</td></tr>
+<tr><td>ชนิดโจทย์</td><td>ปุ่ม 4 ชนิดของคำ กับเติม 1 คำ ตรวจคำตอบแบบตรงตัวเดียว</td><td>ตัวเลือกกี่ข้อก็ได้ เติมคำที่รับได้หลายแบบและไม่สนตัวพิมพ์ใหญ่เล็ก เก็บจำนวนครั้งที่ลอง</td></tr>
+<tr><td>จำตำแหน่ง</td><td>จำตามลำดับจอ ถ้าเพิ่มหรือลบจอในบท ตำแหน่งจะเพี้ยน</td><td>จำตามรหัสของจอ แก้บทแล้วตำแหน่งยังถูก (ต้องให้คุณตกลง ดูข้อ 9)</td></tr>
+<tr><td>บทที่ไม่มีคลิป</td><td>หน้าเรียนพังถ้าไม่มีคลิป</td><td>มีบท 2 แบบ คือบทสอน (มีคลิป) กับงานฝึก (จับเวลา กรอกคำตอบ เก็บคะแนน)</td></tr>
+<tr><td>เอกสารของบท</td><td>หน้าเดียวฉบับเต็มแยกอีกไฟล์ ซึ่งคุณบอกว่าใช้ยาก</td><td>บทที่ 2 เป็นต้นไปมี "สรุปของบท" ในจอสุดท้าย รวมใจความทุกช่วง ข้อยกเว้น และคำศัพท์ บทที่ 1 คงหน้าเต็มไว้</td></tr>
+<tr><td>เสียงพากย์</td><td>ใช้ Paxa ถ้ามีคีย์ ถ้าเครดิตหมดกลางทางระบบล้ม และการเรนเดอร์ภาพนิ่งก็เสียเครดิต</td><td>โหมดร่างใช้เสียงฟรีสำหรับตรวจภาพและเนื้อหา จ่ายเครดิตครั้งเดียวหลังเนื้อหานิ่ง หยุดพร้อมบอกเหตุผลเมื่อเสียงมีปัญหา</td></tr>
+<tr><td>ตรวจความถูกต้อง</td><td>ผมดูภาพนิ่งและรันทดสอบเฉพาะกิจ</td><td>คำสั่งเดียว <code>node video/check.mjs</code> ตรวจทุกบท และผู้ตรวจอีกตัวตอบโจทย์แบบไม่เห็นเฉลย</td></tr>
+<tr><td>กันงานหาย</td><td>ไม่มีสำเนา ไม่มี git</td><td>สำเนาลงวันที่ก่อนเริ่ม และ git ในเครื่องถ้าคุณตกลง</td></tr>
+</tbody></table></div>
+
+<!-- ============ 4 impact ============ -->
+<h2 id="impact">5. ผลกระทบ</h2>
+<h3>ไฟล์และโมดูล</h3>
+<ul>
+  <li>แก้: <code>site/assets/flow.js</code>, <code>site/assets/app.js</code>, <code>site/assets/style.css</code>, <code>site/index.html</code>, <code>site/lessons/01-word-types.html</code> (ใส่รหัสจอ และย้ายบล็อกเครื่องเล่นไปสร้างตอนเปิดหน้า), <code>video/build.mjs</code>, <code>video/package.json</code></li>
+  <li>ใหม่: <code>video/check.mjs</code>, <code>video/test/</code>, <code>site/assets/course.js</code>, <code>site/assets/home.js</code>, <code>site/lessons/02-…04-….html</code>, <code>video/lesson-02</code> ถึง <code>lesson-04</code>, <code>site/media/lesson-NN.report.json</code>, <code>backup/2026-11-30-pilot/</code></li>
+  <li>ไม่ย้ายไฟล์ของบทที่ 1 และชื่อไฟล์สื่อยังเป็น <code>lesson-NN.*</code> ตามเดิม</li>
+</ul>
+<h3>ข้อมูลที่เก็บในเบราว์เซอร์</h3>
+<ul>
+  <li><code>ielts.lesson.NN</code>: เพิ่มช่อง <code>tries</code> ต่อข้อ ของเดิมอ่านได้เหมือนเดิม</li>
+  <li><code>ielts.flow.NN</code>: เปลี่ยนจากจำตามลำดับจอเป็นจำตามรหัสจอ พร้อมแปลงข้อมูลบทที่ 1 ที่มีอยู่ให้ครั้งเดียว นี่คือการเปลี่ยนรูปแบบข้อมูล จึงขอให้คุณตกลงก่อน</li>
+  <li>ใหม่ <code>ielts.mocks</code>: รายการคะแนนซ้อม</li>
+  <li>ไม่เปลี่ยน: <code>ielts.player</code>, <code>ielts.clip.*</code></li>
+  <li>ไฟล์สำรองมีเลขรุ่น ตอนกู้จะตรวจรูปแบบทุกช่องก่อนเขียน และถามก่อนทับข้อมูลที่ใหม่กว่า</li>
+</ul>
+<h3>ผู้ใช้</h3>
+<p>หน้าบทเรียนหน้าตาและการใช้งานเหมือนเดิม ที่เพิ่มคือหน้าแรกแบบใหม่ จอสุดท้ายของบทมีสรุปและปุ่มลองข้อที่พลาดอีกครั้ง และมีงานฝึกแบบจับเวลา ทุกอย่างต้องทำงานเมื่อเปิดไฟล์ตรง ๆ จาก Chrome เหมือนที่คุณใช้ จึงใช้สคริปต์ธรรมดาเท่านั้น ไม่ดึงไฟล์ข้อมูลผ่านเครือข่าย</p>
+<h3>ประสิทธิภาพและพื้นที่</h3>
+<p>คลิปหนึ่งราว 14 MB รวม 46 บทราว 650 MB เรนเดอร์คลิปหนึ่งราว 2 ถึง 3 นาที สร้างเสียงครั้งแรกราว 8 นาทีต่อบทที่อัตราฟรี 10 คำขอต่อนาที และเร็วขึ้นถ้าซื้อแพ็กเกจ</p>
+<h3>ความเสี่ยง</h3>
+<ul>
+  <li><strong>สอนผิดหรือเฉลยกำกวม:</strong> ผู้ตรวจตอบแบบไม่เห็นเฉลย คำอธิบายทุกข้อต้องยกประโยคหลักฐานซึ่งตรวจได้ว่าอยู่ในบทความจริง และคุณแจ้งข้อที่สงสัยได้</li>
+  <li><strong>ผมฟังเสียงไม่ได้:</strong> คำที่อ่านผิดต้องให้คุณแจ้ง แล้วผมสะกดคำอ่านใหม่โดยไม่เปลี่ยนคำบรรยาย</li>
+  <li><strong>แผนสัปดาห์ 2 ถึง 12 ตั้งบนสมมติฐาน:</strong> จึงผลิตทีละชุด และวางแผนชุดถัดไปหลังรู้คำตอบกับคะแนน</li>
+  <li><strong>ข้อมูลอยู่ในเบราว์เซอร์ตัวเดียว:</strong> ปุ่มสำรองและกู้ข้อมูล และบอกในหน้าว่าให้เปิดด้วยวิธีเดียวตลอด</li>
+</ul>
+<h3>ย้อนกลับ</h3>
+<p>ก่อนเริ่มจะคัดลอก <code>site/</code> กับ <code>video/lesson-01/</code> ไว้ที่ <code>backup/2026-11-30-pilot/</code> ถ้าขั้นไหนทำให้บทที่ 1 เสีย คัดลอกกลับได้ทันที ถ้าใช้ git ย้อนได้ทีละขั้น</p>
+
+<!-- ============ 5 mockup ============ -->
+<h2 id="mockup">6. ภาพจำลองที่กดได้</h2>
+<p>ของใหม่ที่ตามองเห็นมี 3 จุด ลองกดได้ ข้อมูลในภาพจำลองไม่ถูกบันทึก</p>
+<div class="mock">
+  <div class="mock-tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-pane="m-home">หน้าแรก</button>
+    <button role="tab" aria-selected="false" data-pane="m-done">จอสุดท้ายของบท</button>
+    <button role="tab" aria-selected="false" data-pane="m-prac">งานฝึกจับเวลา</button>
+  </div>
+
+  <div class="mock-pane" id="m-home">
+    <div class="row" style="justify-content:space-between"><strong>ถึงสัปดาห์ที่ 1 บทที่ 2</strong><button class="btn" type="button">เรียนต่อ บทที่ 2</button></div>
+    <div class="weeks" style="margin-top:.75rem">
+      <details open><summary>สัปดาห์ที่ 1 <span class="st">เสร็จ 1 จาก 5</span></summary><ol><li>ชนิดของคำ <span class="st">เรียนจบแล้ว ถูก 14 จาก 16</span></li><li>โครงประโยค ประธาน กริยา กรรม <span class="st">ยังไม่เริ่ม</span></li><li>อ่านเร็วและหาคำสำคัญ <span class="st">ยังไม่เริ่ม</span></li><li>ข้อเติมคำ ONE WORD ONLY <span class="st">ยังไม่เริ่ม</span></li><li>งานฝึก: Reading 1 บทความจากข้อสอบจริง <span class="st">ยังไม่ทำ</span></li></ol></details>
+      <details><summary>สัปดาห์ที่ 2 <span class="st">ยังไม่เปิด</span></summary><ol start="5"><li>present และ past simple</li><li>present perfect continuous และ future</li><li>ประธานกับกริยาสอดคล้อง</li><li>True False Not Given</li></ol></details>
+    </div>
+    <h3>คะแนนซ้อมจากข้อสอบจริง</h3>
+    <div class="row">
+      <label class="field">ข้อสอบ<input id="mk-name" type="text" placeholder="เช่น ตัวอย่างทางการ ชุด 1"></label>
+      <label class="field">Reading ถูก (จาก 40)<input id="mk-r" type="number" min="0" max="40" inputmode="numeric"></label>
+      <label class="field">Listening ถูก (จาก 40)<input id="mk-l" type="number" min="0" max="40" inputmode="numeric"></label>
+      <button class="btn" type="button" id="mk-add">บันทึกคะแนน</button>
+    </div>
+    <p class="msg" id="mk-msg" role="status"></p>
+    <div id="mk-empty" class="empty">ยังไม่มีคะแนน เริ่มจากข้อสอบตัวอย่าง 1 ชุดในสัปดาห์ 0</div>
+    <div class="tw" id="mk-table" hidden><table><thead><tr><th>ข้อสอบ</th><th>Reading</th><th>Listening</th><th>เทียบเป้า</th></tr></thead><tbody></tbody></table></div>
+    <h3>สำรองข้อมูล</h3>
+    <div class="row"><button class="btn quiet" type="button" id="bk-save">บันทึกไฟล์สำรอง</button><button class="btn quiet" type="button" id="bk-good">กู้จากไฟล์ (ตัวอย่างไฟล์ดี)</button><button class="btn quiet" type="button" id="bk-bad">กู้จากไฟล์ (ตัวอย่างไฟล์เสีย)</button></div>
+    <p class="msg" id="bk-msg" role="status"></p>
+  </div>
+
+  <div class="mock-pane" id="m-done" hidden>
+    <h3 style="margin-top:0">จบบทที่ 2 แล้ว</h3>
+    <p>แบบฝึกถูก <strong id="dn-score">13 จาก 16</strong></p>
+    <div class="box"><strong>ข้อที่พลาด</strong>
+      <ul id="dn-list" style="list-style:none;padding:0;margin:.5rem 0 0">
+        <li class="row" style="justify-content:space-between;padding:.4rem 0"><span>ข้อ 4 Many students ____ late.</span><button class="btn quiet" type="button">ลองใหม่</button></li>
+        <li class="row" style="justify-content:space-between;padding:.4rem 0"><span>ข้อ 9 The results of the test ____ clear.</span><button class="btn quiet" type="button">ลองใหม่</button></li>
+        <li class="row" style="justify-content:space-between;padding:.4rem 0"><span>ข้อ 15 เติมคำจากบทความ</span><button class="btn quiet" type="button">ลองใหม่</button></li>
+      </ul>
+      <p class="msg good" id="dn-msg" role="status"></p>
+    </div>
+    <details class="box"><summary><strong>สรุปของบท</strong> รวมใจความทุกช่วง ข้อยกเว้น และคำศัพท์ พิมพ์ได้</summary><ul style="margin-top:.6rem"><li>ทุกประโยคต้องมีประธานและกริยา</li><li>หากริยาก่อน แล้วถามว่าใครทำ จะได้ประธาน</li><li>กลุ่มคำหลังบุพบทไม่ใช่ประธาน</li></ul></details>
+    <p><strong>งานของวันนี้จากข้อสอบจริง:</strong> Reading บทความที่ 1 ของชุดที่คุณมี ไม่จับเวลา แล้วกลับมากรอกคะแนนที่หน้าแรก</p>
+  </div>
+
+  <div class="mock-pane" id="m-prac" hidden>
+    <p>เปิดข้อสอบจริงจากหนังสือหรือไฟล์ของคุณ แล้วใช้หน้านี้จับเวลาและกรอกคำตอบ</p>
+    <div class="row"><span class="clock" id="pr-clock" aria-live="off">20:00</span><button class="btn" type="button" id="pr-go">เริ่มจับเวลา</button><button class="btn quiet" type="button" id="pr-reset">ตั้งใหม่</button></div>
+    <div class="sheet" id="pr-sheet"></div>
+    <div class="row"><label class="field">ถูกกี่ข้อ หลังตรวจกับเฉลยท้ายเล่ม<input id="pr-right" type="number" min="0" max="13" inputmode="numeric"></label><button class="btn" type="button" id="pr-save">เก็บคะแนน</button></div>
+    <p class="msg" id="pr-msg" role="status"></p>
+  </div>
+</div>
+
+<!-- ============ 6 limits ============ -->
+<h2 id="limits">7. สิ่งที่ตั้งใจไม่ทำ</h2>
+<ul>
+  <li><strong>ไม่ทำตัวสร้างหน้าจากไฟล์ข้อมูลในชุดนี้</strong> รูปแบบยังมาจากบทเดียว รอให้มี 4 บทก่อน</li>
+  <li><strong>ไม่แต่งข้อสอบเต็มรูปแบบเอง</strong> บทความที่แต่งเองมีแค่บทความสั้นสำหรับสอนเทคนิค งานซ้อมใช้ข้อสอบตัวอย่างฟรีของทางการ หรือหนังสือ Cambridge ของคุณ</li>
+  <li><strong>ไม่มีหน้าเดียวฉบับเต็มสำหรับบทที่ 2 เป็นต้นไป</strong> ใช้สรุปของบทในจอสุดท้ายแทน</li>
+  <li><strong>ไม่มีหน้ารวมข้อผิดข้ามบท ไม่มีกราฟแนวโน้ม ไม่มีระบบทบทวนคำศัพท์แบบเว้นระยะ</strong></li>
+  <li><strong>ไม่ตรวจงานเขียนหรือการพูดในเว็บ</strong> ส่งมาให้ผมตรวจในแชตแทน</li>
+  <li><strong>ไม่มีเซิร์ฟเวอร์ บัญชี การซิงก์ข้ามเครื่อง แอปมือถือ หรือการนำเว็บขึ้นออนไลน์</strong></li>
+  <li><strong>ไม่ลอกเสียงของคนจริงหรือของผู้ให้บริการ</strong> ใช้เสียงที่มีสิทธิ์ใช้เท่านั้น</li>
+  <li><strong>ไม่ออกแบบรายละเอียดของบท Listening Writing Speaking ในแผนนี้</strong> แต่ละชุดมีรอบวางแผนของตัวเอง</li>
+</ul>
+<p><strong>กติกาแยกของจำเป็นออกจากของอยากได้:</strong> ถ้าไม่มีสิ่งนั้นแล้วบทที่ 2 ถึง 4 ปล่อยไม่ได้ ผู้เรียนเรียนไม่จบ ข้อมูลหาย หรือเฉลยผิด ถือเป็นของจำเป็นและทำในชุดนี้ นอกนั้นจดไว้ในหัวข้อ "ชุดถัดไป" และไม่ทำตอนนี้</p>
+
+<!-- ============ 7 review log ============ -->
+<h2 id="review">8. บันทึกการตรวจ</h2>
+<p>ผู้ตรวจ ก หาช่องโหว่เชิงความถูกต้อง ผู้ตรวจ ข ตั้งคำถามว่าแต่ละส่วนจำเป็นไหม ทั้งคู่อ่านร่างแรกเทียบกับโค้ดจริง ผมตรวจข้อที่อ้างบรรทัดในโค้ดซ้ำก่อนรับ</p>
+<div class="tw"><table>
+<thead><tr><th>ผู้ตรวจ</th><th>ข้อที่พบ</th><th>ผล</th><th>แผนเปลี่ยนอย่างไร</th></tr></thead>
+<tbody>
+<tr><td>ก และ ข</td><td>ร่างบอกว่าเครดิตหมดแล้วสลับไปเสียงฟรีอัตโนมัติ แต่โค้ดจริงล้ม (<code>build.mjs:86</code>) ชุดแรกใช้เครดิตเกินที่เหลือ และการเรนเดอร์ภาพนิ่งก็เสียเครดิต</td><td><span class="tag fix">แก้แล้ว</span></td><td>ซื้อเครดิตเป็นเงื่อนไขก่อนเริ่มชุดแรก เพิ่มโหมดร่างที่ใช้เสียงฟรี ระบบหยุดพร้อมบอกเหตุผล และบันทึกตัวเสียงลงรายงาน</td></tr>
+<tr><td>ก</td><td>ร่างจะสร้างหน้าบทที่ 1 ทับของที่อนุมัติแล้ว ทั้งที่ไม่มีสำเนาและไม่มี git</td><td><span class="tag fix">แก้แล้ว</span></td><td>ขั้นแรกคือคัดลอกสำรอง และไม่สร้างหน้าบทที่ 1 ทับ</td></tr>
+<tr><td>ข</td><td>วาง 48 บทก่อนรู้วันสอบ ชนิดข้อสอบ เวลาเรียน และคะแนนตั้งต้น และวัดผลด้วยจำนวนหน้า</td><td><span class="tag fix">แก้แล้ว</span></td><td>เพิ่มสัปดาห์ 0 ชุดหลังบทที่ 4 ขึ้นกับคำตอบ และใช้เป้า 15, 19, 23 จาก 40 เป็นตัววัด</td></tr>
+<tr><td>ข</td><td>ตัวสร้างหน้าอัตโนมัติยังไม่คุ้ม เพราะยังต้องดูแล 3 ไฟล์ให้ตรงกันอยู่ดี และรูปแบบมาจากบทเดียว</td><td><span class="tag fix">แก้แล้ว</span></td><td>เลื่อนออกไป บทที่ 2 ถึง 4 เขียนด้วยมือ บล็อกเครื่องเล่นถูกสร้างตอนเปิดหน้าเพื่อไม่ต้องคัดลอกซ้ำ</td></tr>
+<tr><td>ข</td><td>การตรวจที่มีอยู่ไม่ได้พิสูจน์ว่าเฉลยถูก</td><td><span class="tag fix">แก้แล้ว</span></td><td>ผู้ตรวจตอบแบบไม่เห็นเฉลย และคำอธิบายต้องยกประโยคหลักฐาน</td></tr>
+<tr><td>ข</td><td>แต่งบทความเต็มและข้อสอบฟังเอง ขัดกับวิธีของพี่ภูผาที่ให้ใช้ข้อสอบของผู้ออกข้อสอบ</td><td><span class="tag fix">แก้แล้ว</span></td><td>งานซ้อมใช้ข้อสอบจริง เว็บจับเวลาและเก็บคะแนน และทุกชุดมีขั้นหาคลิปฟรีของเขาที่ตรงหัวข้อ</td></tr>
+<tr><td>ก และ ข</td><td>รหัสบท รหัสข้อ และชื่อไฟล์สื่อไม่ถูกตรึง ความคืบหน้าบทที่ 1 อาจหลุด</td><td><span class="tag fix">แก้แล้ว</span></td><td>รหัสบทคือเลขสองหลัก ชื่อสื่อคง <code>lesson-NN</code> ไม่ย้ายไฟล์ และการทดสอบใส่ข้อมูลเดิมแล้วตรวจว่ายังอยู่</td></tr>
+<tr><td>ก</td><td>บทที่ 2 และ 3 ถามด้วยปุ่ม 4 ชนิดของคำไม่ได้ และข้อความตอนตอบผิดเป็นของบทที่ 1</td><td><span class="tag fix">แก้แล้ว</span></td><td>ตัวเลือกเขียนในหน้าได้อิสระ และข้อความตอนตอบผิดกำหนดได้รายข้อ</td></tr>
+<tr><td>ก และ ข</td><td>ตัวตรวจคำตอบรับได้แบบเดียว และกฎตรวจจะทำให้บทที่ 1 ตก (Pedals กับ pedals)</td><td><span class="tag fix">แก้แล้ว</span></td><td>มีรายการคำตอบที่รับได้ เทียบโดยไม่สนตัวพิมพ์ทั้งสองฝั่ง กฎตรวจใช้การเทียบทั้งคำ</td></tr>
+<tr><td>ก</td><td>กฎตรวจบางข้อมองไม่เห็นสิ่งที่ต้องตรวจ เช่นคำเตือนล้นจอ และคลิปเก่าค้าง</td><td><span class="tag fix">แก้แล้ว</span></td><td>ตัวสร้างคลิปเขียนรายงาน ตัวตรวจเทียบแฮชต้นฉบับ คำเตือน และความยาวจริง</td></tr>
+<tr><td>ก</td><td>การทดสอบหน้าเว็บในร่างผ่านได้แม้บทพัง และไม่ได้พิสูจน์การจำตำแหน่ง</td><td><span class="tag fix">แก้แล้ว</span></td><td>กำหนดสิ่งที่ต้องยืนยันทีละข้อในขั้น S2</td></tr>
+<tr><td>ก และ ข</td><td>บันทึกคะแนนถูกวางไว้ท้ายสุดทั้งที่ต้องใช้ตั้งแต่สัปดาห์ 0 และสมุดข้อผิดสร้างจากข้อมูลปัจจุบันไม่ได้</td><td><span class="tag fix">แก้แล้ว</span></td><td>บันทึกคะแนนย้ายมาอยู่หน้าแรกในชุดนี้ สมุดข้อผิดข้ามบทถูกแทนด้วยปุ่มลองใหม่ในจอสุดท้ายของบท</td></tr>
+<tr><td>ก</td><td>การกู้ไฟล์สำรองไม่มีการตรวจ และข้อมูลเสียทำให้หน้าบทเรียนค้าง</td><td><span class="tag fix">แก้แล้ว</span></td><td>ไฟล์มีเลขรุ่น ตรวจรูปแบบก่อนเขียน และตัวอ่านข้อมูลทนข้อมูลเสีย</td></tr>
+<tr><td>ข</td><td>บางบทเป็นงานฝึก ไม่ควรถูกบังคับให้มีคลิป และหน้าเรียนพังถ้าไม่มีคลิป (<code>flow.js:12</code>)</td><td><span class="tag fix">แก้แล้ว</span></td><td>มีบท 2 แบบ และหน้าเรียนทำงานได้โดยไม่มีคลิป</td></tr>
+<tr><td>ก</td><td>ทักษะที่อ่อนที่สุดได้ฝึกน้อยกว่าแผนเดิม ขาดชนิดโจทย์ 3 แบบและตระกูลคำ การเดาคำตอบล่วงหน้ามาช้าไป</td><td><span class="tag fix">แก้แล้ว</span></td><td>มี Reading จากข้อสอบจริงทุกสัปดาห์ถึงสัปดาห์ 12 เพิ่มบทที่ 16 และ 28 ย้ายการเดาคำตอบไปบทที่ 18 ซ้อมเต็มชุดแยกวัน</td></tr>
+<tr><td>ข</td><td>ความคืบหน้าจำตามลำดับจอ แก้บทแล้วตำแหน่งเพี้ยน</td><td><span class="tag ask">รอคุณตัดสิน</span></td><td>เสนอจำตามรหัสจอพร้อมแปลงข้อมูลเดิม เป็นการเปลี่ยนรูปแบบข้อมูล ดูข้อ 9.6</td></tr>
+<tr><td>ก</td><td>เอกสารการสอนต้องมีที่อยู่ในต้นฉบับของบท</td><td><span class="tag rej">ไม่รับตามที่เสนอ</span></td><td>ผู้ตรวจเสนอไฟล์เอกสารแยกต่อบท ซึ่งคือรูปแบบที่คุณบอกว่าใช้ยาก ผมใช้ "สรุปของบท" ในจอสุดท้ายแทน และให้คุณยับยั้งได้ในข้อ 9.9</td></tr>
+<tr><td>ก และ ข</td><td>จอจับเวลา ฟัง และเขียน ยังไม่มีที่เก็บงานค้าง และแนวทางบทฟังควรใช้คลิปเดิมแทนการสร้างระบบเสียงชุดที่สอง</td><td><span class="tag min">จดไว้สำหรับชุดถัดไป</span></td><td>เป็นข้อกำหนดของรอบวางแผนชุด Listening และ Writing</td></tr>
+<tr><td>ก และ ข</td><td>ข้อย่อย: ลำดับฉากต้องเรียงและไม่ซ้ำ ช่องคำอ่านกระทบจุดยึดภาพ เลขขั้นแบบนับตำแหน่ง ที่เก็บเสียงอยู่ในโฟลเดอร์ที่ถูกล้างได้ ตัวทดสอบต้องอยู่ที่มีไลบรารี ลำดับคำสั่ง</td><td><span class="tag min">ข้อย่อย</span></td><td>ที่ทำให้คำสั่งทดสอบรันได้จริงถูกใส่ในขั้น S2 และ S4 แล้ว ที่เหลือจดไว้</td></tr>
+</tbody></table></div>
+
+<!-- ============ 8 decisions ============ -->
+<h2 id="decisions">9. สิ่งที่ต้องให้คุณตัดสิน</h2>
+<ol>
+  <li><strong>วันสอบ</strong> หรือจำนวนสัปดาห์ที่มีจริง</li>
+  <li><strong>Academic หรือ General Training</strong> ถ้าเป็น General Training บทที่ 29 ถึง 32 จะเปลี่ยนเป็นการเขียนจดหมาย</li>
+  <li><strong>เวลาเรียนต่อวัน</strong></li>
+  <li><strong>มีหนังสือ Cambridge IELTS ไหม เล่มไหน</strong> ถ้าไม่มี งานฝึกจะใช้ข้อสอบตัวอย่างฟรีของทางการ ซึ่งมีจำนวนจำกัด</li>
+  <li><strong>เสียงพากย์และเครดิต</strong> เลือกเสียงจาก <a href="../../site/mockups/voices.html">หน้าฟังเสียง</a> แล้วซื้อเครดิต 1 ชุด (10,000 เครดิต ราคา 329 บาทตามหน้าราคาของ Paxa เมื่อ 30 พ.ย. 2026) ถ้าเปลี่ยนเสียง บทที่ 1 ต้องสร้างเสียงใหม่ราว 38 เครดิต ถ้าไม่ซื้อ ทางเลือกคือใช้เสียงฟรีทั้งบท</li>
+  <li><strong>ยอมให้เปลี่ยนรูปแบบข้อมูลความคืบหน้า</strong> เป็นจำตามรหัสจอ พร้อมแปลงข้อมูลบทที่ 1 ให้ ถ้าไม่ยอม ทุกครั้งที่แก้จำนวนจอของบทที่ปล่อยแล้ว ตำแหน่งที่จำไว้ของบทนั้นจะเพี้ยน</li>
+  <li><strong>เริ่ม git ในเครื่อง</strong> (ไม่ส่งขึ้นที่ไหน) เพื่อย้อนงานได้ทีละขั้น</li>
+  <li><strong>ลบไฟล์ทดลอง</strong> คือคลิปรุ่นแรก คลิปเสียงเดิม หน้าเทียบโครง และหน้าฟังเสียง หลังเลือกเสร็จ</li>
+  <li><strong>เอกสารของบท</strong> ผมเลือกใช้ "สรุปของบท" ในจอสุดท้ายแทนหน้าเดียวฉบับเต็ม ถ้าอยากได้หน้าฉบับเต็มทุกบท บอกได้ งานเขียนต่อบทจะเพิ่มขึ้น</li>
+</ol>
+
+<!-- ============ next batches ============ -->
+<h2 id="later">10. ชุดถัดไป (โครง ยังไม่ใช่แผนละเอียด)</h2>
+<ul>
+  <li><strong>ชุด 2 สัปดาห์ 2 ถึง 4:</strong> ตัดสินเรื่องตัวสร้างหน้า และเพิ่มการจับคู่หัวข้อ</li>
+  <li><strong>ชุด 3 สัปดาห์ 5 ถึง 7:</strong> บทฟัง แนวทางที่จะพิจารณาก่อนคือใช้คลิปช่วงเดิมโดยซ่อนบทพูด แล้วเปิดบทพูดตอนทบทวน</li>
+  <li><strong>ชุด 4 สัปดาห์ 8 ถึง 10:</strong> จอเขียนที่บันทึกข้อความทุกครั้งที่พิมพ์ ตัวจับเวลาที่จำเวลาที่เหลือ และฉากกราฟในคลิป</li>
+  <li><strong>ชุด 5 สัปดาห์ 11 ถึง 12:</strong> การ์ดหัวข้อและตัวจับเวลา อัดเสียงด้วยแอปของเครื่อง และซ้อมเต็มชุด 2 ครั้ง</li>
+</ul>
+
+<!-- ============ PART 2 ============ -->
+<section id="execution-plan">
+<h2>ส่วนที่ 2 สำหรับ AI: แผนลงมือทำ</h2>
+<p>Scope of this plan: foundation plus lessons 2 to 4. Run from <code>E:\ielts</code>. Write the failing test before each change (node:test under <code>video/test/</code>, Playwright through <code>playwright-core</code> with <code>channel: 'msedge'</code>, which is installed only in <code>video/node_modules</code>). Page tests must open pages by <code>file://</code> URL, because that is how the user opens the site. Never read or print <code>video/.env</code>.</p>
+<ol>
+  <li><strong>S0 gate (user).</strong> Answers to decisions 1 to 5; baseline sample test entered as the first score once S6 exists. S1 to S6 do not wait for S0. S7 needs decision 5 (voice, credits).</li>
+  <li><strong>S1 snapshot.</strong> Copy <code>site/</code> and <code>video/lesson-01/</code> to <code>backup/2026-11-30-pilot/</code>. If decision 7 is yes: <code>git init</code>, ignore <code>video/node_modules</code>, <code>video/.venv</code>, <code>video/out</code>, <code>video/.env</code>, <code>site/media/*.mp4</code>.</li>
+  <li><strong>S2 baseline test for lesson 1</strong> (<code>video/check.mjs</code> + <code>video/test/lesson-page.test.mjs</code>), green on today's files before any change: 25 <code>.screen</code>, 16 <code>.q</code>, unique <code>data-id</code>; <code>video.error</code> is null and <code>currentTime</code> advances after play; each watch screen's range equals the range derived from <code>window.CLIP_SCENES</code>; every question marks right with its keyed answer and wrong with another; seek 5 s or more into a section, reload, position is about left minus 2; seeded <code>ielts.lesson.01</code> and <code>ielts.flow.01</code> values still restore; normalised text snapshot of <code>.flow</code>.</li>
+  <li><strong>S3 site scripts.</strong> flow.js: tolerate a page with no clip (practice shape); stable screen ids via <code>data-screen</code> for <code>times</code>/<code>watched</code>/resume with a one-time migration of the index-keyed object (only if decision 6 is yes); a <code>?step=</code> visit must not overwrite the saved resume point; build the player block at load from one template so lesson pages do not repeat it. app.js: harden readers against <code>null</code>, <code>{}</code> or malformed records; gap answers take <code>data-accept</code> (list) and compare case-insensitively on both sides; per-question retry and wrong-answer text instead of lesson-1 wording; store <code>tries</code>; done screen lists missed questions with a retry that unlocks the question. Update <code>site/lessons/01-word-types.html</code> to the shared player and screen ids; S2 must stay green.</li>
+  <li><strong>S4 clip build.</strong> build.mjs: <code>--draft</code> forces edge-tts for Thai (no credits) and marks the output as draft; a Paxa error stops the build with a message naming the status (no provider switch inside a lesson); write <code>site/media/lesson-NN.report.json</code> {sourceHash of script.json + index.html, voice provider and id, duration, warnings, scene ids in order}; write all three published files then the report last; move the audio cache to <code>video/audio-cache/</code> (kept, not under <code>out/</code>), copying existing cache files.</li>
+  <li><strong>S5 lints in check.mjs</strong> (per lesson page, read from the hand-written HTML): watch screens name existing scene ids that partition the timeline in order without gaps or repeats; question ids unique; choice answer is among its options; gap answer or one of <code>data-accept</code> is a case-insensitive whole word in its passage; every explanation that cites a passage quotes text present in that passage; teach lessons have a clip of 4 to 6.5 minutes, practice lessons have none; report hash matches sources, report has no warnings, <code>video.duration</code> matches <code>CLIP_DURATION</code>; a released lesson's Thai voice is the chosen provider.</li>
+  <li><strong>S6 home.</strong> <code>site/assets/course.js</code> (classic script, <code>window.COURSE</code>: weeks, lessons with id/slug/title/released, practice items); <code>site/index.html</code> + <code>site/assets/home.js</code> render it with per-lesson state and one continue button; score log form and table in <code>ielts.mocks</code> with targets 15/19/23; export all <code>ielts.*</code> keys to a versioned JSON file and import with shape validation and a confirm before replacing newer data. States to implement: empty log, invalid score, bad file, storage unavailable.</li>
+  <li><strong>S7 lessons 2 to 4</strong> (teach shape), one at a time: research note on พี่ภูผา's free clip for the topic appended to <code>research/02-phupha-method.md</code>; write <code>video/lesson-NN/script.json</code>, <code>video/lesson-NN/index.html</code>, <code>site/lessons/NN-slug.html</code> by following lesson 1; <code>node video/build.mjs lesson-NN --draft --no-video --stills=…</code> and read the stills; blind review: a second agent answers every question from the passage without the key or explanations, any disagreement means rewrite or drop; then the paid build; then <code>node video/check.mjs</code>; set <code>released: true</code> in course.js.</li>
+  <li><strong>S8 stop.</strong> Hand lessons 2 to 4 to the user. Do not start week 2. The next batch gets its own plan after S0 answers and the first scores.</li>
+</ol>
+<script type="application/json" id="plan-json">
+{
+  "goal": "Add the foundation needed to produce lessons safely (tests, lints, hardened lesson scripts, build report, data-driven home with score log and backup) and release lessons 2 to 4 of the IELTS study site in the approved guided format, without breaking lesson 1 or its stored progress.",
+  "acceptance": [
+    "node video/check.mjs exits 0 with lessons 01 to 04 present, run against file:// URLs",
+    "Lesson 1 baseline test written in S2 is still green after S3 (25 screens, 16 questions, section ranges, answers, resume at about left minus 2, seeded progress restored)",
+    "Lessons 02, 03, 04 each have a clip of 4 to 6.5 minutes, a report whose source hash matches, no build warnings, and every question answered identically by the blind reviewer",
+    "Home page lists 12 weeks from site/assets/course.js, shows lesson state and a continue button, and stores a score entry in ielts.mocks",
+    "Export then clear storage then import restores lesson, flow, player and mocks data; a malformed file is refused with a message and changes nothing",
+    "A lesson page with a malformed ielts.lesson.NN or ielts.flow.NN record still opens and can be reset",
+    "A Paxa error during a build stops it with a message; no published clip mixes voice providers"
+  ],
+  "test_command": "node video/check.mjs",
+  "build_command": "node video/build.mjs lesson-NN",
+  "out_of_scope": [
+    "Page generator from lesson data files",
+    "Lessons 5 to 46 and the listen, write, speak and timed-marking designs",
+    "Invented full-length test passages or listening tests",
+    "A one-page full version for lessons 2 onward",
+    "Cross-lesson error page, trend chart, spaced-repetition vocabulary",
+    "In-site marking of writing or speaking",
+    "Server, accounts, sync, hosting, phone app",
+    "Local voice cloning; cloning any real person's or provider's voice",
+    "Moving or renaming lesson 1 files or media",
+    "Deleting pilot files before the user agrees (decision 8)"
+  ],
+  "steps": [
+    { "id": "S1", "title": "Snapshot the approved pilot; optional local git", "files": [], "new_files": ["backup/2026-11-30-pilot/", ".gitignore"], "depends_on": [], "test": "backup folder contains site/ and video/lesson-01/ with the same file count as the originals", "notes": "git init only if the user approved decision 7. Never copy video/.env." },
+    { "id": "S2", "title": "Baseline page test for lesson 1", "files": ["video/package.json"], "new_files": ["video/check.mjs", "video/test/lesson-page.test.mjs", "video/test/fixtures/lesson-01-flow.txt"], "depends_on": ["S1"], "test": "node video/check.mjs is green on the unmodified site", "notes": "Use playwright-core from video/node_modules with channel msedge; open pages by file:// URL; mute video before play." },
+    { "id": "S3", "title": "Harden and extend lesson scripts", "files": ["site/assets/flow.js", "site/assets/app.js", "site/assets/style.css", "site/lessons/01-word-types.html"], "new_files": ["video/test/storage.test.mjs", "video/test/answers.test.mjs"], "depends_on": ["S2"], "test": "new tests fail first, then pass; S2 baseline stays green", "notes": "Screen-id keyed progress and its migration only if decision 6 is yes; otherwise keep index keys and skip that part. Keep classic scripts, no fetch." },
+    { "id": "S4", "title": "Clip build: draft voice, stop on voice error, report, kept audio cache", "files": ["video/build.mjs", "video/.gitignore"], "new_files": ["video/test/build-report.test.mjs", "video/audio-cache/", "site/media/lesson-01.report.json"], "depends_on": ["S2"], "test": "draft build of lesson-01 with --no-video makes no Paxa request and writes a draft-marked report; a forced 402 from a stubbed fetch stops the build with a non-zero exit", "notes": "Do not re-buy lesson 1 narration: copy the existing cache from video/out/audio-cache." },
+    { "id": "S5", "title": "Lesson lints", "files": ["video/check.mjs"], "new_files": ["video/test/lint.test.mjs", "video/test/fixtures/bad-lessons/"], "depends_on": ["S3", "S4"], "test": "each lint has a failing fixture and lesson 1 passes all of them", "notes": "Gap rule is a case-insensitive whole-word match (lesson 1 has Pedals in the passage and pedals as the key)." },
+    { "id": "S6", "title": "Data-driven home with score log and backup", "files": ["site/index.html", "site/assets/style.css", "site/assets/app.js"], "new_files": ["site/assets/course.js", "site/assets/home.js", "video/test/home.test.mjs"], "depends_on": ["S3"], "test": "home test covers list rendering, continue target, score validation, export, import of good and malformed files", "notes": "Targets 15, 19, 23 of 40 come from research/03-study-plan-draft.md. Practice items are non-lesson entries in course.js." },
+    { "id": "S7", "title": "Lessons 2, 3 and 4", "files": ["site/assets/course.js", "research/02-phupha-method.md", "video/video.css"], "new_files": ["site/lessons/02-sentence-skeleton.html", "site/lessons/03-skim-scan-keywords.html", "site/lessons/04-gap-fill.html", "video/lesson-02/script.json", "video/lesson-02/index.html", "video/lesson-03/script.json", "video/lesson-03/index.html", "video/lesson-04/script.json", "video/lesson-04/index.html", "site/media/lesson-02.mp4", "site/media/lesson-03.mp4", "site/media/lesson-04.mp4"], "depends_on": ["S5", "S6"], "test": "node video/check.mjs green for each lesson; blind reviewer agrees with every key", "notes": "Needs decision 5 (voice and credits) before the paid builds. Draft builds and review come first. Add a scene class to video/video.css only when no existing class fits." },
+    { "id": "S8", "title": "Stop for user feedback", "files": [], "new_files": [], "depends_on": ["S7"], "test": "none", "notes": "Report credits used, clip lengths and anything not verified (audio quality cannot be checked by the agent). Do not start lesson 5." }
+  ]
+}
+</script>
+</section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>
+if (window.mermaid) mermaid.initialize({ startOnLoad: true, securityLevel: 'strict', theme: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'neutral' });
+
+// ---- clickable mockup (nothing is stored) ----
+(function () {
+  const $ = (id) => document.getElementById(id);
+  document.querySelectorAll('.mock-tabs button').forEach((tab) => tab.addEventListener('click', () => {
+    document.querySelectorAll('.mock-tabs button').forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+    document.querySelectorAll('.mock-pane').forEach((p) => { p.hidden = p.id !== tab.dataset.pane; });
+  }));
+
+  const say = (el, text, kind) => { el.textContent = text; el.className = 'msg ' + (kind || ''); };
+  const target = (n) => (n >= 23 ? 'ถึงเป้า 6.0' : n >= 19 ? 'ถึงเป้า 5.5' : n >= 15 ? 'ถึงเป้าสัปดาห์ 4' : 'ต่ำกว่าเป้าแรก');
+  $('mk-add').addEventListener('click', () => {
+    const name = $('mk-name').value.trim(), r = $('mk-r').value, l = $('mk-l').value;
+    const bad = (v) => v === '' || +v < 0 || +v > 40 || !Number.isInteger(+v);
+    if (!name) return say($('mk-msg'), 'ใส่ชื่อข้อสอบก่อน', 'err');
+    if (bad(r) || bad(l)) return say($('mk-msg'), 'คะแนนต้องเป็นจำนวนเต็ม 0 ถึง 40', 'err');
+    const row = document.createElement('tr');
+    [name, r + ' / 40', l + ' / 40', 'Reading: ' + target(+r)].forEach((t) => { const td = document.createElement('td'); td.textContent = t; row.append(td); });
+    $('mk-table').querySelector('tbody').append(row);
+    $('mk-table').hidden = false; $('mk-empty').hidden = true;
+    say($('mk-msg'), 'บันทึกแล้ว', 'good');
+    $('mk-name').value = $('mk-r').value = $('mk-l').value = '';
+  });
+
+  const busy = (text, then) => { say($('bk-msg'), text); setTimeout(then, 900); };
+  $('bk-save').addEventListener('click', () => busy('กำลังเตรียมไฟล์…', () => say($('bk-msg'), 'บันทึกไฟล์ ielts-backup-2026-11-30.json แล้ว', 'good')));
+  $('bk-good').addEventListener('click', () => busy('กำลังอ่านไฟล์…', () => say($('bk-msg'), 'ไฟล์นี้เก่ากว่าข้อมูลในเครื่อง 2 วัน ยืนยันก่อนจึงจะทับ', '')));
+  $('bk-bad').addEventListener('click', () => busy('กำลังอ่านไฟล์…', () => say($('bk-msg'), 'กู้ไม่ได้: ไฟล์นี้ไม่ใช่ไฟล์สำรองของสมุดติว IELTS ข้อมูลในเครื่องไม่ถูกเปลี่ยน', 'err')));
+
+  $('dn-list').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    b.closest('li').remove();
+    const left = $('dn-list').children.length;
+    $('dn-score').textContent = (16 - left) + ' จาก 16';
+    say($('dn-msg'), left ? 'เปิดข้อนั้นให้ลองใหม่ แล้วกลับมาที่นี่' : 'ไม่มีข้อที่พลาดค้างอยู่แล้ว', 'good');
+  });
+
+  const sheet = $('pr-sheet');
+  for (let i = 1; i <= 13; i++) { const l = document.createElement('label'); l.textContent = i + ' '; const inp = document.createElement('input'); inp.type = 'text'; inp.setAttribute('aria-label', 'คำตอบข้อ ' + i); l.append(inp); sheet.append(l); }
+  let left = 1200, timer = 0;
+  const paint = () => { $('pr-clock').textContent = String(Math.floor(left / 60)).padStart(2, '0') + ':' + String(left % 60).padStart(2, '0'); };
+  $('pr-go').addEventListener('click', () => {
+    if (timer) { clearInterval(timer); timer = 0; $('pr-go').textContent = 'เล่นต่อ'; return; }
+    $('pr-go').textContent = 'หยุดชั่วคราว';
+    timer = setInterval(() => { left = Math.max(0, left - 1); paint(); if (!left) { clearInterval(timer); timer = 0; say($('pr-msg'), 'หมดเวลา วางปากกา แล้วตรวจกับเฉลย', 'err'); } }, 1000);
+  });
+  $('pr-reset').addEventListener('click', () => { clearInterval(timer); timer = 0; left = 1200; paint(); $('pr-go').textContent = 'เริ่มจับเวลา'; say($('pr-msg'), ''); });
+  $('pr-save').addEventListener('click', () => {
+    const v = $('pr-right').value;
+    if (v === '' || +v < 0 || +v > 13 || !Number.isInteger(+v)) return say($('pr-msg'), 'ใส่จำนวนข้อที่ถูก 0 ถึง 13', 'err');
+    say($('pr-msg'), 'เก็บคะแนน ' + v + ' จาก 13 แล้ว จะไปขึ้นที่หน้าแรก', 'good');
+  });
+})();
+</script>
+</body>
+</html>

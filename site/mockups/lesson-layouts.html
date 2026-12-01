@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>โครงหน้าบทเรียน 4 แบบ | สมุดติว IELTS</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+/* ---- the comparison page itself ---- */
+.mk{max-width:78rem;margin:0 auto;padding:0 1.25rem 5rem}
+.mk-intro{padding:2.5rem 0 1.75rem}
+.mk-intro h1{font-weight:700;font-size:clamp(1.9rem,4.4vw,3rem);letter-spacing:-.015em;margin-bottom:.8rem}
+.mk-intro p{max-width:46rem;font-size:1.1rem}
+.jump{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin-top:.5rem}
+.option{padding:2.25rem 0 1rem;border-top:2px solid var(--ink)}
+.option > h2{font-weight:700;font-size:1.9rem;margin-bottom:.4rem}
+.option .concept{font-size:1.1rem;max-width:46rem}
+.shots{display:grid;gap:1.25rem;margin:1.5rem 0 1.25rem;align-items:start}
+@media (min-width:64rem){.shots{grid-template-columns:minmax(0,1fr) 21.5rem}}
+.shot{margin:0;background:#DDE3EE;border-radius:.75rem;padding:.75rem}
+.shot figcaption{font-size:.92rem;color:var(--ink-soft);padding:.6rem .25rem 0}
+.shot > img{border-radius:.5rem;border:1px solid var(--line);width:100%}
+.shot.phone > img,.shot.phone .fit{max-width:320px;margin:0 auto}
+.fit{position:relative;overflow:hidden;border-radius:.5rem;border:1px solid var(--line);background:var(--page)}
+.fit > div{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;background:var(--page);font-size:16px;line-height:1.6;color:var(--ink)}
+.screen-d{width:1120px;height:720px}
+.screen-m{width:320px;height:640px}
+.verdict{display:grid;gap:1rem 2rem}
+@media (min-width:48rem){.verdict{grid-template-columns:1fr 1fr}}
+.verdict h3{font-size:1.1rem;margin-bottom:.4rem}
+.verdict ul{margin:0;padding-left:1.3rem}
+.pick{background:var(--paper);border:2px solid var(--ink);border-radius:.75rem;padding:1.25rem 1.5rem;margin-top:1.5rem;max-width:50rem}
+.pick h3{font-size:1.25rem;margin-bottom:.5rem}
+.pick p:last-child{margin-bottom:0}
+
+/* ---- pieces shared by the mock screens (sizes are in px: the screens are scaled as a whole) ---- */
+.m-top{height:56px;display:flex;align-items:center;gap:18px;padding:0 28px;border-bottom:2px solid var(--ink);font-family:var(--head);font-weight:600;white-space:nowrap}
+.m-top .sp{margin-left:auto;font-family:var(--sans);font-weight:400;color:var(--ink-soft);font-size:14px}
+.screen-m .m-top{height:46px;padding:0 14px;font-size:14px;gap:10px}
+.m-bar{display:inline-block;width:150px;height:8px;border-radius:4px;background:#D5DDEA;overflow:hidden}
+.m-bar i{display:block;height:100%;background:var(--pen)}
+.vid{position:relative;background:#0B1324;border-radius:10px;overflow:hidden;aspect-ratio:16/9}
+.vid img{width:100%;height:100%;object-fit:cover;display:block}
+.vid .play{position:absolute;inset:0;margin:auto;width:60px;height:60px;border-radius:50%;background:rgba(20,33,61,.85)}
+.vid .play::before{content:'';position:absolute;left:24px;top:18px;border-style:solid;border-width:12px 0 12px 19px;border-color:transparent transparent transparent #fff}
+.m-cap{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0 0;font-size:16px}
+.m-cap .dim{color:#667189}
+.m-cap .now{background:var(--adv)}
+.m-rules{list-style:none;margin:0;padding:0}
+.m-rules li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.m-rules li:last-child{border-bottom:0}
+.m-rules .mark{font-family:var(--serif);font-weight:600;margin-right:8px}
+.m-btn{display:inline-block;font-family:var(--head);font-weight:600;font-size:15px;line-height:1.3;border-radius:8px;padding:10px 18px;background:var(--pen);color:#fff;border:2px solid var(--pen)}
+.m-btn.quiet{background:transparent;color:var(--pen)}
+.m-chip{display:inline-block;font-family:var(--serif);font-weight:600;font-size:15px;line-height:1.3;border:2px solid var(--ink);border-radius:7px;padding:8px 14px;background:var(--paper)}
+.m-chip.sel{background:var(--ok);border-color:var(--ok);color:#fff}
+.m-h{font-family:var(--head);font-weight:700;margin:0}
+
+/* ---- A: clip room ---- */
+.a-body{display:grid;grid-template-columns:640px 1fr;gap:30px;padding:16px 28px}
+.a-line{display:flex;gap:4px;margin:12px 0 0}
+.a-line i{display:block;height:8px;border-radius:4px;background:#D5DDEA}
+.a-line i.done{background:var(--ink)}
+.a-line i.now{background:linear-gradient(90deg,var(--pen) 45%,#D5DDEA 45%)}
+.a-tabs{display:flex;gap:4px;margin:12px 0 2px;border-bottom:2px solid var(--line)}
+.a-tabs span{font-family:var(--head);font-weight:600;font-size:15px;padding:8px 14px;color:var(--ink-soft)}
+.a-tabs .on{color:var(--ink);box-shadow:0 2px 0 var(--ink)}
+.a-chap .m-h4{font-family:var(--head);font-weight:700;font-size:16px;margin:0 0 8px}
+.a-chap ol{list-style:none;margin:0;padding:0}
+.a-chap li{display:grid;grid-template-columns:26px 1fr auto;column-gap:8px;align-items:baseline;padding:8px 10px;border:2px solid transparent;border-radius:8px;font-size:15px}
+.a-chap .n{font-family:var(--serif);font-weight:600;color:var(--ink-soft)}
+.a-chap .t{font-family:var(--serif);font-size:14px;color:var(--ink-soft)}
+.a-chap small{grid-column:2;font-size:13px;color:var(--ink-soft);font-weight:400}
+.a-chap .done .n{color:var(--ok)}
+.a-chap .now{background:var(--paper);border-color:var(--ink);font-weight:600}
+.screen-m .a-pad{padding:12px 14px}
+.a-dots{display:flex;gap:6px;align-items:center;margin:10px 0 2px;font-size:13px}
+.a-dots b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#D5DDEA;font-family:var(--serif);font-size:13px}
+.a-dots b.done{background:var(--ink);color:#fff}
+.a-dots b.now{background:var(--pen);color:#fff}
+
+/* ---- B: lesson map ---- */
+.b-body{display:grid;grid-template-columns:260px 1fr;gap:40px;padding:26px 28px}
+.b-rail .m-h3{font-family:var(--head);font-weight:700;font-size:22px;line-height:1.3;margin:0 0 16px;color:var(--ink)}
+.b-rail .big{font-family:var(--serif);font-weight:600;font-size:46px;line-height:1.1}
+.b-rail p{font-size:14px;color:var(--ink-soft);margin:6px 0 14px}
+.b-path{list-style:none;margin:0;padding:0;position:relative}
+.b-path::before{content:'';position:absolute;left:19px;top:20px;bottom:30px;width:2px;background:var(--line)}
+.b-st{position:relative;padding:0 0 16px 58px}
+.b-st .node{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--paper);border:2px solid var(--line);display:grid;place-items:center;font-family:var(--serif);font-weight:600}
+.b-st.done .node{background:var(--ink);border-color:var(--ink);color:#fff}
+.b-st.now .node{border-color:var(--pen);color:var(--pen)}
+.b-st .head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding-top:7px}
+.b-st .head b{font-family:var(--head);font-size:17px}
+.b-st .head span{font-size:13px;color:var(--ink-soft);white-space:nowrap}
+.b-open{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:10px;display:grid;grid-template-columns:280px 1fr;gap:18px}
+.b-open .row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;font-size:14px}
+.screen-m .b-pad{padding:14px}
+.screen-m .b-st{padding-left:46px}
+.screen-m .b-st .node{width:32px;height:32px;font-size:14px}
+.screen-m .b-path::before{left:15px}
+.screen-m .b-st .head b{font-size:15px}
+.screen-m .b-open{display:block;padding:10px}
+
+/* ---- C: chat with a teacher ---- */
+.c-body{display:grid;grid-template-columns:1fr 290px;gap:28px;padding:18px 28px}
+.c-thread{display:flex;flex-direction:column;gap:10px;width:100%;max-width:640px;margin:0 auto}
+.c-b{align-self:flex-start;max-width:84%;padding:10px 14px;border-radius:14px;font-size:15px;background:var(--paper);border:1px solid var(--line)}
+.c-b.me{align-self:flex-end;background:var(--ink);border-color:var(--ink);color:#fff;font-family:var(--serif);font-weight:600}
+.c-b .en{display:block;font-size:19px;margin-top:4px}
+.c-b small{display:block;color:var(--ink-soft);font-size:13px;margin-top:4px}
+.c-clip{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center}
+.c-clip .vid .play{width:40px;height:40px}
+.c-clip .vid .play::before{left:16px;top:12px;border-width:8px 0 8px 13px}
+.c-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.c-notes{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;align-self:start}
+.c-notes .m-h4{font-family:var(--head);font-weight:700;font-size:16px;margin:0 0 4px;color:var(--ink)}
+.c-notes p{font-size:13px;color:var(--ink-soft);margin:0 0 8px}
+.c-notes .todo{color:#667189;font-style:italic}
+.screen-m .c-pad{padding:12px 12px 0}
+.screen-m .c-b{font-size:14px;max-width:90%}
+.screen-m .c-b .en{font-size:17px}
+.screen-m .c-clip{grid-template-columns:110px 1fr}
+.c-foot{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--line);background:var(--page);font-size:13px}
+</style>
+</head>
+<body>
+<div class="mk">
+  <header class="topbar">
+    <a class="site" href="../index.html">สมุดติว IELTS</a>
+    <nav><a href="../lessons/01-word-types.html">กลับไปบทที่ 1</a></nav>
+  </header>
+
+  <div class="mk-intro">
+    <h1>โครงหน้าบทเรียน 4 แบบ ให้เลือก</h1>
+    <p>ทุกแบบใช้เนื้อหาบทที่ 1 ชุดเดียวกัน คือคลิป 8 ช่วง ใจความ และโจทย์ 16 ข้อ ต่างกันที่วิธีจัดวางและวิธีพาไปต่อ ภาพด้านล่างเป็นภาพจำลอง กดไม่ได้ ยกเว้นแบบปัจจุบันซึ่งใช้งานได้จริงแล้ว</p>
+    <div class="jump"><a href="#now">แบบปัจจุบัน ทีละขั้น</a><a href="#a">ก ห้องดูคลิป</a><a href="#b">ข แผนที่บท</a><a href="#c">ค แชตกับครู</a><a href="#compare">ตารางเทียบและข้อเสนอ</a></div>
+  </div>
+
+  <!-- ================= current ================= -->
+  <section class="option" id="now">
+    <h2>แบบปัจจุบัน ทีละขั้น</h2>
+    <p class="concept">จอละเรื่องเดียว กดถัดไปอย่างเดียว เหมือนมีคนจูงมือไปทีละก้าว</p>
+    <div class="shots">
+      <figure class="shot"><img src="current-wide.png" alt="หน้าบทเรียนแบบทีละขั้นบนจอกว้าง คลิปอยู่ซ้าย ใจความอยู่ขวา ปุ่มถัดไปอยู่ล่าง"><figcaption>จอกว้าง</figcaption></figure>
+      <figure class="shot phone"><img src="current-narrow.png" alt="หน้าบทเรียนแบบทีละขั้นบนจอแคบ"><figcaption>จอแคบ</figcaption></figure>
+    </div>
+    <div class="verdict">
+      <div><h3>ได้อะไร</h3><ul><li>ไม่ต้องคิดว่าจะไปไหนต่อ</li><li>แต่ละจอสั้น ไม่ต้องเลื่อน</li></ul></div>
+      <div><h3>เสียอะไร</h3><ul><li>ไม่เห็นภาพรวมของทั้งบท รู้แค่ว่าอยู่ขั้นที่ 10 จาก 25</li><li>อยากย้อนไปดูเรื่องเดียวต้องกดย้อนหลายครั้ง</li></ul></div>
+    </div>
+  </section>
+
+  <!-- ================= A ================= -->
+  <section class="option" id="a">
+    <h2>แบบ ก ห้องดูคลิป</h2>
+    <p class="concept">คลิปเป็นตัวเอก อยู่กับที่ตลอด ด้านข้างเป็นสารบัญช่วงของคลิป ใต้คลิปสลับดูใจความ โจทย์ของช่วงนั้น หรือบทพูดได้ คล้ายหน้าเรียนคอร์สออนไลน์</p>
+    <div class="shots">
+      <figure class="shot">
+        <div class="fit" aria-hidden="true" data-w="1120" data-h="720"><div class="screen-d">
+          <div class="m-top"><span>สมุดติว IELTS</span><span class="sp">บทที่ 1 ชนิดของคำ</span><span class="m-bar"><i style="width:44%"></i></span><span class="sp" style="margin-left:0">ช่วงที่ 4 จาก 8</span></div>
+          <div class="a-body">
+            <div>
+              <div class="vid"><img src="../media/lesson-01.jpg" alt=""><span class="play"></span></div>
+              <p class="m-cap">ถ้าข้างหน้าเป็น the, a หรือ <span class="now">their</span> <span class="dim">และข้างหลังไม่มี noun ตามมา ช่องว่างคือ noun</span></p>
+              <div class="a-line"><i class="done" style="flex:37"></i><i class="done" style="flex:55"></i><i class="done" style="flex:28"></i><i class="now" style="flex:59"></i><i style="flex:26"></i><i style="flex:75"></i><i style="flex:56"></i><i style="flex:28"></i></div>
+              <div class="a-tabs"><span class="on">ใจความ</span><span>โจทย์ของช่วงนี้ 5 ข้อ</span><span>บทพูด</span></div>
+              <ul class="m-rules">
+                <li><span class="mark noun">noun</span>หลัง the, a, their และไม่มี noun ตามหลัง</li>
+                <li><span class="mark verb">verb</span>หลังประธาน และประโยคยังไม่มีกริยา</li>
+                <li><span class="mark adj">adjective</span>หน้า noun หรือหลัง is, was, were</li>
+              </ul>
+            </div>
+            <aside class="a-chap">
+              <p class="m-h4">ช่วงของคลิป</p>
+              <ol>
+                <li class="done"><span class="n">1</span><span>ทำไมต้องรู้ชนิดของคำ</span><span class="t">0:37</span></li>
+                <li class="done"><span class="n">2</span><span>คำหลัก 4 ชนิด</span><span class="t">0:55</span><small>โจทย์ 3 ข้อ ทำแล้ว</small></li>
+                <li class="done"><span class="n">3</span><span>ลองแยกชนิดคำเอง</span><span class="t">0:28</span><small>โจทย์ 3 ข้อ ทำแล้ว</small></li>
+                <li class="now"><span class="n">4</span><span>เบาะแสที่ 1 คำข้างช่องว่าง</span><span class="t">0:59</span><small>โจทย์ 5 ข้อ</small></li>
+                <li><span class="n">5</span><span>เบาะแสที่ 2 ท้ายคำ</span><span class="t">0:26</span></li>
+                <li><span class="n">6</span><span>ใช้กับโจทย์จริง 3 ข้อ</span><span class="t">1:15</span></li>
+                <li><span class="n">7</span><span>สองข้อที่คนมักพลาด</span><span class="t">0:56</span><small>โจทย์ 5 ข้อ</small></li>
+                <li><span class="n">8</span><span>สรุป 3 ขั้น</span><span class="t">0:28</span></li>
+              </ol>
+            </aside>
+          </div>
+        </div></div>
+        <figcaption>จอกว้าง: คลิปซ้าย สารบัญช่วงขวา แถบใต้คลิปแบ่งเป็น 8 ท่อนตามช่วง</figcaption>
+      </figure>
+      <figure class="shot phone">
+        <div class="fit" aria-hidden="true" data-w="320" data-h="640"><div class="screen-m">
+          <div class="m-top"><span>บทที่ 1</span><span class="sp">ช่วงที่ 4 จาก 8</span></div>
+          <div class="vid" style="border-radius:0"><img src="../media/lesson-01.jpg" alt=""><span class="play"></span></div>
+          <div class="a-pad">
+            <p class="m-cap" style="margin:0;font-size:14px">ถ้าข้างหน้าเป็น the, a หรือ <span class="now">their</span></p>
+            <div class="a-dots"><b class="done">1</b><b class="done">2</b><b class="done">3</b><b class="now">4</b><b>5</b><b>6</b><b>7</b><b>8</b></div>
+            <p class="m-h" style="font-size:16px;margin:6px 0 0">เบาะแสที่ 1 คำข้างช่องว่าง</p>
+            <div class="a-tabs"><span class="on">ใจความ</span><span>โจทย์ 5 ข้อ</span><span>บทพูด</span></div>
+            <ul class="m-rules">
+              <li><span class="mark noun">noun</span>หลัง the, a, their</li>
+              <li><span class="mark verb">verb</span>หลังประธาน ยังไม่มีกริยา</li>
+              <li><span class="mark adj">adjective</span>หน้า noun หรือหลัง is, was</li>
+              <li><span class="mark adv">adverb</span>ติดกับ verb</li>
+            </ul>
+          </div>
+        </div></div>
+        <figcaption>จอแคบ: คลิปติดด้านบน ช่วงเป็นจุดเลข 1 ถึง 8</figcaption>
+      </figure>
+    </div>
+    <div class="verdict">
+      <div><h3>ได้อะไร</h3><ul><li>เห็นทั้งบทในจอเดียว กระโดดไปช่วงไหนก็ได้</li><li>เหมาะกับการกลับมาทบทวนเฉพาะเรื่อง</li><li>คุ้นตา เหมือนดูคอร์สออนไลน์ทั่วไป</li></ul></div>
+      <div><h3>เสียอะไร</h3><ul><li>ของบนจอเยอะกว่าแบบปัจจุบัน ต้องเลือกเองว่าจะกดอะไร</li><li>ข้ามโจทย์ได้ง่าย เพราะโจทย์อยู่ในแท็บ ไม่ได้ขึ้นมาบังคับ</li><li>บนจอแคบพื้นที่ใต้คลิปเหลือน้อย</li></ul></div>
+    </div>
+  </section>
+
+  <!-- ================= B ================= -->
+  <section class="option" id="b">
+    <h2>แบบ ข แผนที่บท</h2>
+    <p class="concept">เปิดมาเห็นทั้งบทเป็นเส้นทาง 5 ด่าน แต่ละด่านบอกว่าทำอะไร ใช้กี่นาที ทำถึงไหนแล้ว กดด่านไหนด่านนั้นกางออกให้เรียนตรงนั้น ทำทีละด่านแล้วพักได้</p>
+    <div class="shots">
+      <figure class="shot">
+        <div class="fit" aria-hidden="true" data-w="1120" data-h="720"><div class="screen-d">
+          <div class="m-top"><span>สมุดติว IELTS</span><span class="sp">สัปดาห์ที่ 1 บทที่ 1</span></div>
+          <div class="b-body">
+            <div class="b-rail">
+              <p class="m-h3">บทที่ 1 ชนิดของคำ</p>
+              <div class="big">2 / 5</div>
+              <p>ด่านที่ทำถึง</p>
+              <span class="m-bar" style="width:100%"><i style="width:34%"></i></span>
+              <p>เหลือประมาณ 12 นาที แบบฝึกถูก 5 จาก 6</p>
+              <span class="m-btn">เรียนต่อด่านที่ 2</span>
+            </div>
+            <ol class="b-path">
+              <li class="b-st done"><span class="node">1</span><div class="head"><b>รู้จักคำ 4 ชนิด</b><span>คลิป 3 ช่วง โจทย์ 6 ข้อ ถูก 5</span></div></li>
+              <li class="b-st now"><span class="node">2</span><div class="head"><b>เบาะแสที่ 1 ดูคำข้าง ๆ ช่องว่าง</b><span>ประมาณ 4 นาที</span></div>
+                <div class="b-open">
+                  <div class="vid"><img src="../media/lesson-01.jpg" alt=""><span class="play"></span></div>
+                  <div>
+                    <ul class="m-rules">
+                      <li><span class="mark noun">noun</span>หลัง the, a, their</li>
+                      <li><span class="mark verb">verb</span>หลังประธาน ยังไม่มีกริยา</li>
+                      <li><span class="mark adj">adjective</span>หน้า noun หรือหลัง is, was, were</li>
+                    </ul>
+                    <div class="row"><span>โจทย์ของด่านนี้ ทำแล้ว 2 จาก 5</span><span class="m-btn">ทำโจทย์ต่อ</span></div>
+                  </div>
+                </div>
+              </li>
+              <li class="b-st"><span class="node">3</span><div class="head"><b>เบาะแสที่ 2 ดูท้ายคำ</b><span>คลิป 1 ช่วง ประมาณ 1 นาที</span></div></li>
+              <li class="b-st"><span class="node">4</span><div class="head"><b>ใช้กับโจทย์จริง</b><span>คลิป 2 ช่วง โจทย์ 5 ข้อ ประมาณ 6 นาที</span></div></li>
+              <li class="b-st"><span class="node">5</span><div class="head"><b>สรุป 3 ขั้น และดูคะแนน</b><span>ประมาณ 1 นาที</span></div></li>
+            </ol>
+          </div>
+        </div></div>
+        <figcaption>จอกว้าง: ซ้ายบอกว่าทำถึงไหน ขวาเป็นเส้นทาง 5 ด่าน ด่านที่กำลังเรียนกางออก</figcaption>
+      </figure>
+      <figure class="shot phone">
+        <div class="fit" aria-hidden="true" data-w="320" data-h="640"><div class="screen-m">
+          <div class="m-top"><span>บทที่ 1 ชนิดของคำ</span><span class="sp">2 / 5</span></div>
+          <div class="b-pad">
+            <span class="m-bar" style="width:100%;margin-bottom:14px"><i style="width:34%"></i></span>
+            <ol class="b-path">
+              <li class="b-st done"><span class="node">1</span><div class="head"><b>รู้จักคำ 4 ชนิด</b></div></li>
+              <li class="b-st now"><span class="node">2</span><div class="head"><b>เบาะแสที่ 1</b><span>4 นาที</span></div>
+                <div class="b-open">
+                  <div class="vid"><img src="../media/lesson-01.jpg" alt=""><span class="play"></span></div>
+                  <ul class="m-rules">
+                    <li><span class="mark noun">noun</span>หลัง the, a, their</li>
+                    <li><span class="mark verb">verb</span>หลังประธาน</li>
+                  </ul>
+                  <span class="m-btn" style="margin-top:6px">ทำโจทย์ต่อ 2 จาก 5</span>
+                </div>
+              </li>
+              <li class="b-st"><span class="node">3</span><div class="head"><b>เบาะแสที่ 2</b><span>1 นาที</span></div></li>
+              <li class="b-st"><span class="node">4</span><div class="head"><b>ใช้กับโจทย์จริง</b><span>6 นาที</span></div></li>
+              <li class="b-st"><span class="node">5</span><div class="head"><b>สรุปและคะแนน</b></div></li>
+            </ol>
+          </div>
+        </div></div>
+        <figcaption>จอแคบ: เส้นทางเดียวกัน เรียงลงมา</figcaption>
+      </figure>
+    </div>
+    <div class="verdict">
+      <div><h3>ได้อะไร</h3><ul><li>รู้ตลอดว่าบทนี้มีอะไรบ้าง ทำไปแล้วเท่าไร เหลืออีกกี่นาที</li><li>แบ่งเรียนเป็นรอบสั้นได้ วันนี้ 2 ด่าน พรุ่งนี้อีก 3 ด่าน</li><li>ย้อนไปด่านเก่าได้ในคลิกเดียว</li></ul></div>
+      <div><h3>เสียอะไร</h3><ul><li>ถ้ากางทุกด่านพร้อมกันจะกลับไปเป็นหน้ายาว จึงต้องให้กางได้ทีละด่าน</li><li>ในด่านยังต้องมีวิธีเดินต่อ เช่นใช้แบบทีละขั้นข้างใน</li></ul></div>
+    </div>
+  </section>
+
+  <!-- ================= C ================= -->
+  <section class="option" id="c">
+    <h2>แบบ ค แชตกับครู</h2>
+    <p class="concept">บทเรียนไหลลงมาเป็นข้อความสั้น ๆ ทีละก้อน เหมือนครูพิมพ์คุยด้วย มีคลิปสั้นกับโจทย์แทรกในบทสนทนา ตอบด้วยการกดตัวเลือก ใจความที่เรียนแล้วถูกเก็บลงสมุดจดด้านข้างให้เอง</p>
+    <div class="shots">
+      <figure class="shot">
+        <div class="fit" aria-hidden="true" data-w="1120" data-h="720"><div class="screen-d">
+          <div class="m-top"><span>สมุดติว IELTS</span><span class="sp">บทที่ 1 ชนิดของคำ</span><span class="m-bar"><i style="width:40%"></i></span></div>
+          <div class="c-body">
+            <div class="c-thread">
+              <div class="c-b">ดูประโยคนี้ก่อน มีช่องว่างหนึ่งช่อง<span class="en">Cycling <span class="gap"></span> became popular with ordinary people.</span></div>
+              <div class="c-b"><div class="c-clip"><div class="vid"><img src="../media/lesson-01.jpg" alt=""><span class="play"></span></div><span>ดูคลิปช่วงนี้ก่อน<small>คำหลัก 4 ชนิด 55 วินาที</small></span></div></div>
+              <div class="c-b">ช่องว่างในประโยคข้างบน ต้องเป็นคำชนิดไหน<div class="c-chips"><span class="m-chip">noun</span><span class="m-chip">verb</span><span class="m-chip">adjective</span><span class="m-chip sel">adverb</span></div></div>
+              <div class="c-b me">adverb</div>
+              <div class="c-b">ถูก ช่องว่างอยู่ระหว่างประธานกับ verb คือ became จึงเป็น adverb<small>เก็บลงสมุดจดแล้ว</small></div>
+              <div class="c-b">ข้อต่อไป<span class="en">The road was <span class="gap"></span>.</span><div class="c-chips"><span class="m-chip">noun</span><span class="m-chip">verb</span><span class="m-chip">adjective</span><span class="m-chip">adverb</span></div></div>
+            </div>
+            <aside class="c-notes">
+              <p class="m-h4">สมุดจดของบทนี้</p>
+              <p>เพิ่มเองเมื่อเรียนถึง</p>
+              <ul class="m-rules">
+                <li><span class="mark noun">noun</span>ชื่อคน สิ่งของ สถานที่</li>
+                <li><span class="mark verb">verb</span>ทำอะไร เป็นอะไร</li>
+                <li><span class="mark adj">adjective</span>ลักษณะของคำนาม</li>
+                <li><span class="mark adv">adverb</span>ทำอย่างไร ติดกับ verb</li>
+                <li class="todo">เบาะแสที่ 1 ยังเรียนไม่ถึง</li>
+                <li class="todo">เบาะแสที่ 2 ยังเรียนไม่ถึง</li>
+              </ul>
+            </aside>
+          </div>
+        </div></div>
+        <figcaption>จอกว้าง: บทสนทนาอยู่กลาง สมุดจดอยู่ขวา</figcaption>
+      </figure>
+      <figure class="shot phone">
+        <div class="fit" aria-hidden="true" data-w="320" data-h="640"><div class="screen-m">
+          <div class="m-top"><span>บทที่ 1</span><span class="m-bar" style="width:90px;margin-left:auto"><i style="width:40%"></i></span></div>
+          <div class="c-pad"><div class="c-thread">
+            <div class="c-b"><div class="c-clip"><div class="vid"><img src="../media/lesson-01.jpg" alt=""><span class="play"></span></div><span>ดูคลิปช่วงนี้<small>55 วินาที</small></span></div></div>
+            <div class="c-b">ช่องว่างนี้ต้องเป็นคำชนิดไหน<span class="en">Cycling <span class="gap"></span> became popular.</span></div>
+            <div class="c-b me">adverb</div>
+            <div class="c-b">ถูก อยู่ระหว่างประธานกับ verb<small>เก็บลงสมุดจดแล้ว</small></div>
+            <div class="c-b">ข้อต่อไป<span class="en">The road was <span class="gap"></span>.</span><div class="c-chips"><span class="m-chip">noun</span><span class="m-chip">verb</span><span class="m-chip">adjective</span><span class="m-chip">adverb</span></div></div>
+          </div></div>
+          <div class="c-foot"><span>ตอบโดยกดตัวเลือก</span><span class="m-btn quiet" style="font-size:13px;padding:8px 12px">สมุดจด 4</span></div>
+        </div></div>
+        <figcaption>จอแคบ: พอดีจอที่สุดใน 4 แบบ สมุดจดซ่อนอยู่หลังปุ่ม</figcaption>
+      </figure>
+    </div>
+    <div class="verdict">
+      <div><h3>ได้อะไร</h3><ul><li>ไหลตามง่ายที่สุด อ่านทีละนิด ตอบทีละข้อ</li><li>เหมาะกับจอแคบและมือถือ</li><li>สมุดจดสร้างตัวเอง ได้สรุปของบทโดยไม่ต้องจดเอง</li></ul></div>
+      <div><h3>เสียอะไร</h3><ul><li>ย้อนหาจุดเดิมยาก ต้องเลื่อนบทสนทนาขึ้นไป</li><li>ไม่เห็นว่าทั้งบทมีอะไรบ้าง</li><li>เป็นงานสร้างมากที่สุด ทุกบทต้องเขียนเป็นบทสนทนาใหม่</li></ul></div>
+    </div>
+  </section>
+
+  <!-- ================= compare ================= -->
+  <section class="option" id="compare">
+    <h2>เทียบกันตรง ๆ</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>เรื่อง</th><th>ปัจจุบัน ทีละขั้น</th><th>ก ห้องดูคลิป</th><th>ข แผนที่บท</th><th>ค แชตกับครู</th></tr></thead>
+      <tbody>
+        <tr><td>ตามได้โดยไม่ต้องคิดว่าไปไหนต่อ</td><td>ดีมาก</td><td>พอใช้</td><td>ดี</td><td>ดีมาก</td></tr>
+        <tr><td>เห็นภาพรวมของทั้งบท</td><td>น้อย</td><td>ดี</td><td>ดีมาก</td><td>น้อย</td></tr>
+        <tr><td>กลับมาทบทวนเฉพาะเรื่อง</td><td>พอใช้</td><td>ดีมาก</td><td>ดี</td><td>น้อย</td></tr>
+        <tr><td>ใช้บนจอแคบ</td><td>ดี</td><td>พอใช้</td><td>ดี</td><td>ดีมาก</td></tr>
+        <tr><td>งานที่ต้องทำเพิ่มจากตอนนี้</td><td>ไม่มี</td><td>ปานกลาง</td><td>น้อย</td><td>มาก</td></tr>
+      </tbody>
+    </table></div>
+    <div class="pick">
+      <h3>ข้อเสนอของ Claude: ใช้แบบ ข ครอบแบบปัจจุบัน</h3>
+      <p>เปิดบทมาเจอแผนที่ 5 ด่านก่อน จะรู้ว่าบทนี้มีอะไร ใช้กี่นาที ทำถึงไหน พอกดเข้าด่าน ข้างในเดินแบบทีละขั้นที่คุณบอกว่าโอเคแล้ว จบด่านก็กลับมาที่แผนที่</p>
+      <p>แบบนี้แก้จุดอ่อนข้อเดียวของแบบปัจจุบัน คือมองไม่เห็นภาพรวม โดยแทบไม่ต้องทำใหม่ ส่วนแบบ ก ผมจะเก็บไว้เป็นหน้าทบทวน และแบบ ค ถ้าชอบ ค่อยลองกับบทสั้น ๆ สักบท</p>
+    </div>
+  </section>
+</div>
+
+<script>
+// Each mock screen is drawn at a fixed design size and scaled as a whole to fit its frame.
+(function () {
+  const fit = () => document.querySelectorAll('.fit').forEach((box) => {
+    const w = +box.dataset.w, h = +box.dataset.h;
+    const k = Math.min(1, box.clientWidth / w);
+    box.firstElementChild.style.transform = 'scale(' + k + ')';
+    box.style.height = Math.round(h * k) + 'px';
+  });
+  fit();
+  addEventListener('resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+})();
+</script>
+</body>
+</html>

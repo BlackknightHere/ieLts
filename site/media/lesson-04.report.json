@@ -1,0 +1,34 @@
+{
+  "lesson": "lesson-04",
+  "draft": false,
+  "sourceHash": "8b4d23a5b155d9c6a12d635d093ab121b8dd6a47f81262514cd1008f874bd213",
+  "sharedHash": "63a6cb8a0eca265a4989d9183a81c8cce8d7cfad4989e00160f1ba592c7a719b",
+  "voices": {
+    "th": {
+      "provider": "paxa",
+      "name": "voice_e515f5c4c8044bb9b17618976c47efc6"
+    },
+    "en": {
+      "provider": "edge",
+      "name": "en-GB-SoniaNeural"
+    }
+  },
+  "duration": 383.44,
+  "scenes": [
+    "title",
+    "hook",
+    "limits",
+    "order",
+    "predict",
+    "find",
+    "same",
+    "helpers",
+    "trap",
+    "check",
+    "summary"
+  ],
+  "warnings": [],
+  "newSentences": 68,
+  "creditsCharged": 48.56,
+  "builtAt": "2026-12-01T13:04:04.824Z"
+}

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>คลิปบทที่ 3 อ่านเร็ว skim กับ scan</title>
+<link rel="stylesheet" href="../../site/assets/fonts.css">
+<link rel="stylesheet" href="../video.css">
+<style>
+/* Looks that only lesson 3 needs. The highlighter colours are not used here: they mean word
+   types. A word to search for gets a box in the pen colour, other words get the ink underline. */
+.kw{white-space:nowrap;border-radius:.14em;padding:0 .12em;margin:0 .18em;box-shadow:0 0 0 4px var(--pen)}
+/* a box that is drawn later takes no room of its own, so the text does not give the word away before */
+[data-fx="box"]{white-space:nowrap;border-radius:.14em;padding:0 .05em;margin:0 -.05em;box-shadow:0 0 0 .08em rgba(31,79,216,var(--p))}
+/* text the eyes pass over while scanning: it fades, and comes back (data-out) when it is read */
+[data-fx="fade"]{opacity:calc(1 - var(--p) * .84 * (1 - var(--q)))}
+.pl{font-family:var(--head);font-weight:700;color:var(--pen);margin-right:.4em}
+.ans{display:inline-block;font-family:var(--serif);font-weight:600;color:var(--pen);border-bottom:5px solid var(--pen);line-height:1.15;margin-left:.5em}
+
+#title .mega{font-size:150px;margin:14px 0 18px}
+#title .legend b{color:var(--pen)}
+
+/* the whole passage on one screen, two columns (hook and scan) */
+.sc-pass{padding-top:66px}
+.sc-pass .h{font-size:52px;margin-bottom:14px}
+.sc-pass .ask{font-size:46px;line-height:1.45;height:67px;margin-bottom:22px}
+.sc-pass .ask .lab{font-family:var(--head);font-weight:600;font-size:40px;color:var(--ink-soft);margin-right:.6em}
+.pass{display:grid;grid-template-columns:1fr 1fr;column-gap:52px;background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:26px 40px;font-size:31px;line-height:1.5}
+.pass p + p{margin-top:16px}
+.sc-pass .foot{margin-top:auto;display:flex;gap:80px;align-items:baseline;font-family:var(--head);font-weight:600;font-size:46px;color:var(--ink-soft)}
+.sc-pass .foot b{font-weight:700;color:var(--ink);margin-left:.3em}
+.sc-pass .foot .pen,.sc-pass .foot .pen b{color:var(--pen)}
+.sc-pass .note{margin-top:auto;font-size:46px}
+.sc-pass .think,.sc-skim .think{position:absolute;left:132px;bottom:66px}
+
+/* the ranking of search words */
+.ranks{display:grid;row-gap:30px}
+.rank{display:grid;grid-template-columns:128px 1fr;align-items:start;padding-bottom:30px;border-bottom:2px solid var(--line)}
+.rank > b{font-family:var(--serif);font-weight:600;font-size:124px;line-height:1.05;color:var(--pen)}
+.rank .name{font-family:var(--head);font-weight:700;font-size:58px;line-height:1.3}
+.rank .name small{font-weight:400;font-size:42px;color:var(--ink-soft);margin-left:.6em}
+.rank .ex{font-size:62px;display:flex;gap:60px;margin:12px 0 10px 8px}
+.rank .why{font-size:42px;color:var(--ink-soft)}
+.rank .swap{display:grid;grid-template-columns:270px 340px 340px;align-items:baseline;row-gap:2px;margin:12px 0 10px;font-family:var(--serif);font-size:58px;line-height:1.4}
+.rank .swap i{font-family:var(--head);font-style:normal;font-weight:600;font-size:38px;color:var(--ink-soft)}
+.sc-ranks .note{margin-top:auto}
+
+/* try it: a whole question on one line, and the ranking as a reminder */
+#try1 .big{font-size:64px;line-height:1.4}
+#read .big{font-size:56px;line-height:1.4}
+#try1 .item{margin-bottom:36px}
+.ladder{margin-top:auto;display:flex;gap:48px;list-style:none;font-size:40px;color:var(--ink-soft)}
+.ladder b{font-family:var(--serif);font-weight:600;color:var(--pen);margin-right:.4em}
+
+/* read one sentence, then the question again */
+#read .pair{display:grid;grid-template-columns:180px 1fr;column-gap:20px;row-gap:30px;align-items:start}
+#read .lab{font-family:var(--head);font-weight:600;font-size:40px;color:var(--ink-soft);padding-top:18px}
+#read .sent{font-family:var(--serif);font-size:60px;line-height:1.5;background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:22px 40px 30px}
+#read .slot{margin-left:200px;height:118px}
+#read .note{margin-top:auto}
+
+/* worked example: the three moves on the left, two paragraphs on the right */
+#work .wq{font-size:52px;margin:14px 0 26px}
+#work .ans{display:block;width:max-content;margin:8px 0 0}
+#work .passage{font-size:32px;line-height:1.6}
+#work .passage p + p{margin-top:16px}
+.moves{list-style:none;display:grid;row-gap:22px}
+.moves li{display:grid;grid-template-columns:76px 1fr;align-items:baseline;font-size:38px;line-height:1.4}
+.moves li > b{font-family:var(--serif);font-weight:600;font-size:66px;line-height:1;color:var(--pen)}
+.moves small{display:block;font-size:34px;color:var(--ink-soft)}
+.prev{background:linear-gradient(var(--pen),var(--pen)) no-repeat 0 100%/100% 4px;padding-bottom:4px}
+#work .got{font-family:var(--head);font-weight:600;font-size:44px;margin-top:30px}
+
+/* skim: only the first sentence of each paragraph is read */
+.sc-skim .h{margin-bottom:24px}
+.sc-skim .ask{font-size:54px;line-height:1.45;margin-bottom:30px}
+.firsts{display:grid;row-gap:22px}
+.first{display:grid;grid-template-columns:70px 1fr;align-items:baseline;font-size:38px}
+.first .pl{font-size:42px}
+.first .under{display:grid;margin-top:10px}
+.first .under > *{grid-area:1/1}
+.first .rest{display:flex;gap:14px}
+.first .rest i{display:block;height:20px;border-radius:10px;background:var(--line)}
+.first .more{color:var(--ink)}
+
+/* summary: a second line under a step */
+.steps small{display:block;font-size:42px;color:var(--ink-soft)}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+
+  <!-- title -->
+  <section class="scene sc-title" id="title">
+    <p class="lesson-no">บทที่ 3</p>
+    <h1 class="mega">อ่านเร็ว skim กับ scan</h1>
+    <p class="sub">หาคำตอบได้ โดยไม่ต้องอ่านทุกคำ</p>
+    <ul class="legend">
+      <li data-step="1" data-delay="300"><b>1</b>เลือกคำจากคำถาม</li>
+      <li data-step="1" data-delay="700"><b>2</b>scan กวาดตาหา</li>
+      <li data-step="1" data-delay="1100"><b>3</b>อ่านประโยคเดียว</li>
+    </ul>
+  </section>
+
+  <!-- why it matters: about 190 words against one sentence of 8 -->
+  <section class="scene sc-pass" id="hook">
+    <h2 class="h">อ่านทุกคำ หรือไปที่คำถามก่อน</h2>
+    <p class="en ask"><span data-step="1" data-word="คำถาม">What happened to the market in <span data-fx="box" data-step="4">1911</span><span data-fx="fade" data-step="4">?</span></span></p>
+    <div class="en pass" data-step="0" data-word="บทความ">
+      <div>
+        <p><b class="pl">A</b><span data-fx="fade" data-step="4">Wexley Market began in 1842 as a small weekly sale of fish and vegetables. A fishmonger named Edwin Marsh set up the first stall on Bridge Street, next to the River Tane. Ten years later, 14 families were selling food there every Saturday.</span></p>
+        <p><b class="pl">B</b><span data-fx="fade" data-step="4">The first market building was a long iron hall. It was designed by Clara Voss, an engineer from the city of Dorran, and it opened in 1867. The hall was 60 metres long and had a glass roof, so traders could work in daylight even when it rained.</span></p>
+      </div>
+      <div>
+        <p><b class="pl">C</b>A fire almost ended the market in <span data-fx="box" data-step="4">1911</span><span data-fx="fade" data-step="4">. It started in a bakery at night and destroyed half of the hall. Nobody was hurt, but the repairs cost 800 pounds and took two years. During that time, traders sold their goods from wheelbarrows in Harbour Square.</span></p>
+        <p><b class="pl">D</b><span data-fx="fade" data-step="4">Today the market is the busiest place in Wexley. It has 120 stalls and is open four days a week. About 9,000 people visit every week, and many of them come by train from other towns. Since 1998, a night market with lanterns and live music has also been held every Friday in summer.</span></p>
+      </div>
+    </div>
+    <div class="foot">
+      <span data-step="3" data-word="อ่านทุกคำ">อ่านทุกคำ<b>ราว 190 คำ</b></span>
+      <span class="pen" data-step="4" data-word="แปด">อ่านแค่ประโยคนี้<b>8 คำ</b></span>
+    </div>
+  </section>
+
+  <!-- move 1, ranks 1 and 2 -->
+  <section class="scene sc-ranks" id="rank1">
+    <h2 class="h">ขั้นที่ 1 อ่านคำถาม แล้วเลือกคำที่จะหา</h2>
+    <div class="ranks">
+      <div class="rank" data-step="2"><b>1</b><div>
+        <p class="name">ขึ้นต้นด้วยตัวพิมพ์ใหญ่<small>ชื่อคน ชื่อสถานที่</small></p>
+        <p class="en ex"><span data-fx="box" data-step="2" data-word="clara">Clara Voss</span><span data-fx="box" data-step="2" data-word="harbour">Harbour Square</span></p>
+        <p class="why" data-step="3">ไม่มีใครเปลี่ยนชื่อเป็นคำอื่นได้ ในบทความเขียนเหมือนในโจทย์ทุกตัว</p>
+      </div></div>
+      <div class="rank" data-step="4"><b>2</b><div>
+        <p class="name">ตัวเลข และปี</p>
+        <p class="en ex"><span data-fx="box" data-step="4" data-word="1911">1911</span><span data-fx="box" data-step="4" data-word="60">60 metres</span></p>
+        <p class="why" data-step="5">สะดุดตา แต่บางครั้งบทความเขียนเป็นคำ เช่น <span class="en">two years</span></p>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- move 1, ranks 3 and 4 -->
+  <section class="scene sc-ranks" id="rank2">
+    <h2 class="h">เลือกคำ อันดับ 3 และ 4</h2>
+    <div class="ranks">
+      <div class="rank"><b>3</b><div>
+        <p class="name">คำนามแปลก<small>ที่เราไม่รู้ความหมาย</small></p>
+        <p class="en ex"><span data-fx="box" data-step="0" data-word="wheelbarrows">wheelbarrows</span></p>
+        <p class="why" data-step="1">ไม่รู้คำแปลกลับเป็นข้อดี มักไม่มีคำอื่นมาแทน</p>
+      </div></div>
+      <div class="rank" data-step="2"><b>4</b><div>
+        <p class="name">คำนามธรรมดา<small>หายากที่สุด</small></p>
+        <p class="swap"><i>โจทย์เขียน</i><span>customers</span><span data-step="5" data-word="building">building</span><i data-step="4" data-word="บทความ">บทความเขียน</i><span data-step="4" data-word="people">people</span><span data-step="5" data-word="hall">hall</span></p>
+        <p class="why" data-step="3">บทความมักใช้คำอื่น ที่ความหมายเหมือนกัน</p>
+      </div></div>
+    </div>
+    <p class="note" data-step="6">ใช้คำธรรมดาเมื่อไร เผื่อใจว่าอาจเจอเป็นคำอื่น</p>
+  </section>
+
+  <!-- learner picks the search word of two questions -->
+  <section class="scene sc-check" id="try1">
+    <h2 class="h">ลองเลือกคำที่จะเอาไปหา</h2>
+    <div class="item">
+      <p class="en big" data-step="0" data-word="ข้อนี้">When did the <span data-fx="ul" data-step="3" data-word="hall">hall</span> designed by <span data-fx="box" data-step="3">Clara Voss</span> open?</p>
+      <div class="slot">
+        <span class="think" data-step="2" data-out="3">คิดก่อน<i class="track"><i class="bar" data-fx="bar" data-step="2" data-dur="step"></i></i></span>
+        <span class="verdict" data-step="3"><b>Clara Voss</b>ตัวพิมพ์ใหญ่ อันดับ 1</span>
+      </div>
+    </div>
+    <div class="item" data-step="4">
+      <p class="en big">Why did traders use <span data-fx="box" data-step="7" data-word="wheelbarrows">wheelbarrows</span> to sell their goods?</p>
+      <div class="slot">
+        <span class="think" data-step="6" data-out="7">คิดก่อน<i class="track"><i class="bar" data-fx="bar" data-step="6" data-dur="step"></i></i></span>
+        <span class="verdict" data-step="7" data-word="wheelbarrows"><b>wheelbarrows</b>คำแปลก อันดับ 3</span>
+      </div>
+    </div>
+    <ul class="ladder">
+      <li><b>1</b>ตัวพิมพ์ใหญ่</li><li><b>2</b>ตัวเลข</li><li><b>3</b>คำนามแปลก</li><li><b>4</b>คำนามธรรมดา</li>
+    </ul>
+  </section>
+
+  <!-- move 2: scan for the word, do not read -->
+  <section class="scene sc-pass" id="scan">
+    <h2 class="h">ขั้นที่ 2 scan กวาดตาหาคำ ไม่ใช่อ่าน</h2>
+    <p class="ask"><span data-step="2" data-word="ตัวสะกด"><span class="lab">คำที่หา</span><span class="en kw">Clara Voss</span></span></p>
+    <div class="en pass">
+      <div>
+        <p><b class="pl">A</b><span data-fx="fade" data-step="5">Wexley Market began in 1842 as a small weekly sale of fish and vegetables. A fishmonger named Edwin Marsh set up the first stall on Bridge Street, next to the River Tane. Ten years later, 14 families were selling food there every Saturday.</span></p>
+        <p><b class="pl">B</b><span data-fx="fade" data-step="5">The first market building was a long iron hall. It was designed by </span><span data-fx="box" data-step="5">Clara Voss</span><span data-fx="fade" data-step="5">, an engineer from the city of Dorran, and it opened in 1867. The hall was 60 metres long and had a glass roof, so traders could work in daylight even when it rained.</span></p>
+      </div>
+      <div>
+        <p><b class="pl">C</b><span data-fx="fade" data-step="5" data-out="6">A fire almost ended the market in 1911. It started in a bakery at night and destroyed half of the hall. Nobody was hurt, but the repairs cost 800 pounds and took two years. During that time, traders sold their goods from wheelbarrows in Harbour Square.</span></p>
+        <p><b class="pl">D</b><span data-fx="fade" data-step="5" data-out="6">Today the market is the busiest place in Wexley. It has 120 stalls and is open four days a week. About 9,000 people visit every week, and many of them come by train from other towns. Since 1998, a night market with lanterns and live music has also been held every Friday in summer.</span></p>
+      </div>
+    </div>
+    <p class="note" data-step="6" data-word="จากจุดนี้">ข้อถัดไป กวาดต่อจากจุดนี้ลงไป</p>
+    <span class="think" data-step="4" data-out="5">กวาดตาหาในบทความ<i class="track"><i class="bar" data-fx="bar" data-step="4" data-dur="step"></i></i></span>
+  </section>
+
+  <!-- move 3: read the one sentence, then the question again -->
+  <section class="scene sc-check" id="read">
+    <h2 class="h">ขั้นที่ 3 อ่านประโยคเดียว แล้วกลับไปดูโจทย์</h2>
+    <div class="pair">
+      <p class="lab">โจทย์</p>
+      <p class="en big" data-fx="lit" data-step="2" data-word="โจทย์"><span data-fx="ul" data-step="3" data-word="when">When</span> did the hall designed by <span class="kw">Clara Voss</span> open?</p>
+      <p class="lab">บทความ</p>
+      <p class="sent" data-step="0" data-word="ประโยคเดียว">It was designed by <span class="kw">Clara Voss</span>, an engineer from the city of <span data-fx="ul" data-step="6" data-word="ชื่อเมือง">Dorran</span>, and it opened in <span data-fx="ul" data-step="5" data-word="1867">1867</span>.</p>
+    </div>
+    <div class="slot">
+      <span class="think" data-step="4" data-out="5">คิดก่อน<i class="track"><i class="bar" data-fx="bar" data-step="4" data-dur="step"></i></i></span>
+      <span class="verdict" data-step="5" data-word="1867"><b>1867</b>อยู่หลัง opened</span>
+    </div>
+    <p class="note" data-step="7">ยังไม่มีคำตอบ ค่อยขยายไปอีกหนึ่งประโยค</p>
+  </section>
+
+  <!-- worked example: all three moves, and one more sentence -->
+  <section class="scene sc-work" id="work">
+    <div class="cols">
+      <div>
+        <h2 class="h">ทำครบสามขั้นในข้อเดียว</h2>
+        <p class="en wq" data-step="1">Where did the <span data-fx="box" data-step="4" data-word="1911">1911</span> fire start?<span class="ans" data-fx="pop" data-step="11" data-word="bakery">bakery</span></p>
+        <ol class="moves">
+          <li data-step="4"><b>1</b><span>เลือกคำ <span class="en">1911</span><small>ตัวเลข อันดับ 2</small></span></li>
+          <li data-step="5"><b>2</b><span>scan ต่อจากคำตอบข้อที่แล้ว<small data-step="6">เจอในย่อหน้า C</small></span></li>
+          <li data-step="6" data-word="อ่าน"><b>3</b><span>อ่านประโยคเดียว แล้วดูโจทย์<small data-step="8">ยังไม่มีคำตอบ ขยายอีกหนึ่งประโยค</small></span></li>
+        </ol>
+      </div>
+
+      <div class="en passage" data-step="5">
+        <p><b class="pl">B</b><span data-fx="fade" data-step="5" data-word="ลงไป">The first market building was a long iron hall. It was designed by Clara Voss, an engineer from the city of Dorran, and it opened in </span><span class="prev">1867</span><span data-fx="fade" data-step="5" data-word="ลงไป">. The hall was 60 metres long and had a glass roof, so traders could work in daylight even when it rained.</span></p>
+        <p><b class="pl">C</b><span data-fx="fade" data-step="5" data-word="ลงไป" data-out="6">A fire almost ended the market in </span><span data-fx="box" data-step="5" data-word="1911">1911</span><span data-fx="fade" data-step="5" data-word="ลงไป">.</span> <span data-fx="fade" data-step="5" data-word="ลงไป" data-out="8">It started in a <span data-fx="ul" data-step="11" data-word="bakery">bakery</span> at night and destroyed half of the hall.</span> <span data-fx="fade" data-step="5" data-word="ลงไป">Nobody was hurt, but the repairs cost 800 pounds and took two years. During that time, traders sold their goods from wheelbarrows in Harbour Square.</span></p>
+      </div>
+    </div>
+    <span class="think" data-step="3" data-out="4">คิดก่อน<i class="track"><i class="bar" data-fx="bar" data-step="3" data-dur="step"></i></i></span>
+    <span class="think" data-step="9" data-out="10">ลองหาในบทความก่อน<i class="track"><i class="bar" data-fx="bar" data-step="9" data-dur="step"></i></i></span>
+  </section>
+
+  <!-- the helper: first sentences, for a question with no word that stands out -->
+  <section class="scene sc-skim" id="skim">
+    <h2 class="h">ตัวช่วย skim ประโยคแรกของย่อหน้า</h2>
+    <p class="en ask"><span data-step="0" data-delay="900">How do many <span data-fx="ul" data-step="2" data-word="customers">customers</span> travel to the <span data-fx="ul" data-step="2" data-word="market">market</span>?</span><span class="ans" data-fx="pop" data-step="10" data-word="train@2">train</span></p>
+    <div class="firsts" data-step="3" data-word="skim">
+      <div class="first" data-fx="fade" data-step="7"><b class="pl">A</b><div class="en">Wexley Market began in 1842 as a small weekly sale of fish and vegetables.<div class="under"><span class="rest"><i style="width:520px"></i><i style="width:300px"></i></span></div></div></div>
+      <div class="first" data-fx="fade" data-step="7"><b class="pl">B</b><div class="en">The first market building was a long iron hall.<div class="under"><span class="rest"><i style="width:430px"></i><i style="width:380px"></i></span></div></div></div>
+      <div class="first" data-fx="fade" data-step="7"><b class="pl">C</b><div class="en">A fire almost ended the market in 1911.<div class="under"><span class="rest"><i style="width:340px"></i><i style="width:470px"></i></span></div></div></div>
+      <div class="first"><b class="pl"><span data-fx="box" data-step="7" data-word="D">D</span></b><div class="en">Today the market is the <span data-fx="ul" data-step="7" data-word="busiest">busiest</span> place in Wexley.<div class="under"><span class="rest" data-step="3" data-word="skim" data-out="8"><i style="width:480px"></i><i style="width:330px"></i></span><span class="more" data-step="8">It has 120 stalls and is open four days a week. About 9,000 people visit every week, and many of them <span data-fx="ul" data-step="10" data-word="come">come by train</span> from other towns.</span></div></div></div>
+    </div>
+    <span class="think" data-step="6" data-out="7">คิดก่อน<i class="track"><i class="bar" data-fx="bar" data-step="6" data-dur="step"></i></i></span>
+    <span class="think" data-step="9" data-out="10">ลองหาในย่อหน้า D<i class="track"><i class="bar" data-fx="bar" data-step="9" data-dur="step"></i></i></span>
+  </section>
+
+  <!-- summary -->
+  <section class="scene sc-summary" id="summary">
+    <h2 class="h">เจอบทความ ทำ 3 ขั้นนี้ทุกข้อ</h2>
+    <ol class="steps">
+      <li data-step="1"><b>1</b><span>อ่านคำถาม เลือกคำที่จะหา<small>ตัวพิมพ์ใหญ่ ตัวเลข คำนามแปลก คำนามธรรมดา</small></span></li>
+      <li data-step="2"><b>2</b>scan กวาดตาหา ต่อจากข้อที่แล้ว</li>
+      <li data-step="3"><b>3</b>อ่านประโยคเดียว แล้วกลับไปอ่านโจทย์</li>
+    </ol>
+    <p class="also" data-step="4">ไม่มีคำเด่นให้หา ใช้ skim ประโยคแรกของย่อหน้าช่วย</p>
+    <p class="note" data-step="5">เจอบทความ ไปที่คำถามก่อนทุกครั้ง</p>
+  </section>
+
+</div>
+<script src="timeline.js"></script>
+<script src="../engine.js"></script>
+</body>
+</html>
