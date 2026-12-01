@@ -47,10 +47,22 @@
         practice('p-w1', 'Reading 1 บทความ ไม่จับเวลา'),
       ] },
       { n: 2, title: 'Reading และ Grammar', items: [
-        lesson('05', 'present และ past simple'),
-        lesson('06', 'present perfect continuous และ future'),
-        lesson('07', 'ประธานกับกริยาสอดคล้อง'),
-        lesson('08', 'True False Not Given'),
+        lesson('05', 'present และ past simple', {
+          slug: '05-present-past-simple', questions: 17,
+          note: 'เรียนทีละขั้น 26 ขั้น คลิปสั้น 8 ช่วงสลับกับแบบฝึก 17 ข้อ ใช้ราว 25 นาที',
+        }),
+        lesson('06', 'perfect, continuous และ future: ดูกริยาช่วยแล้วบอกเวลา', {
+          slug: '06-perfect-continuous-future', questions: 17,
+          note: 'เรียนทีละขั้น 26 ขั้น คลิปสั้น 8 ช่วงสลับกับแบบฝึก 17 ข้อ ใช้ราว 25 นาที',
+        }),
+        lesson('07', 'ประธานกับกริยาสอดคล้อง', {
+          slug: '07-subject-verb-agreement', questions: 17,
+          note: 'เรียนทีละขั้น 25 ขั้น คลิปสั้น 7 ช่วงสลับกับแบบฝึก 17 ข้อ ใช้ราว 25 นาที',
+        }),
+        lesson('08', 'True False Not Given', {
+          slug: '08-true-false-not-given', questions: 18,
+          note: 'เรียนทีละขั้น 26 ขั้น คลิปสั้น 7 ช่วงสลับกับแบบฝึก 18 ข้อ ใช้ราว 25 นาที',
+        }),
         practice('p-w2', 'Reading 1 บทความ ไม่จับเวลา'),
       ] },
       { n: 3, title: 'Reading และ Grammar', items: [

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>คลิปบทที่ 5 present กับ past simple</title>
+<link rel="stylesheet" href="../../site/assets/fonts.css">
+<link rel="stylesheet" href="../video.css">
+<style>
+/* Looks that only this lesson uses: video.css has no class for them.
+   The only highlighter used is the verb colour, on verbs. Time words and endings
+   are shown with underline or the pen colour, never with a highlighter. */
+
+/* title: the title is two lines, so it is smaller than the one-word titles */
+.sc-title .mega{font-size:170px}
+.sc-title .legend.times{gap:96px}
+.sc-title .legend.times li{display:flex;flex-direction:column;font-size:42px;color:var(--ink-soft)}
+.sc-title .legend.times b{margin:0;font-size:60px;color:var(--ink)}
+
+/* hook: question line and passage line, each with what its verb says about time */
+.sc-hook .h{margin-bottom:40px}
+.pair{display:grid;row-gap:30px}
+.row{display:grid;grid-template-columns:230px 1fr;align-items:baseline;column-gap:20px}
+.row .lab{font-family:var(--head);font-weight:600;font-size:40px;color:var(--ink-soft)}
+.row .en{font-size:64px}
+.row .tag{grid-column:2;font-family:var(--head);font-weight:600;font-size:42px;color:var(--pen)}
+.sc-hook .slot{margin-top:10px}
+.sc-hook .note{margin-top:auto;padding-top:0}
+.three{display:flex;gap:28px;margin-top:22px;list-style:none}
+.three li{font-family:var(--head);font-weight:600;font-size:44px;line-height:1.2;padding:14px 30px;border:3px solid var(--pen);border-radius:14px;color:var(--ink)}
+.three li b{color:var(--pen);margin-right:.4em}
+
+/* present / past: one sentence, what the tense is for, then its forms */
+.sc-tense .h{margin-bottom:34px}
+.sc-tense .big{font-size:76px;line-height:1.4}
+.end{text-decoration:underline;text-decoration-thickness:6px;text-underline-offset:10px;text-decoration-color:var(--pen)}
+.sc-tense .means{font-family:var(--head);font-weight:600;font-size:48px;color:var(--pen);margin:26px 0 40px}
+.forms{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;column-gap:32px}
+.forms.two{grid-template-columns:repeat(2,auto)}
+.form{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:24px 34px 28px}
+.form .fh{font-family:var(--head);font-weight:600;font-size:36px;color:var(--ink-soft);margin-bottom:6px}
+.form .fx{font-size:50px;line-height:1.35}
+.sc-tense .note{margin-top:auto}
+
+/* ten past forms: past form large, present form under it */
+.sc-ten .key{font-size:38px;color:var(--ink-soft);margin:-30px 0 30px}
+.pf-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
+.pf{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:22px 24px 24px;display:flex;flex-direction:column;gap:4px}
+.pf b{font-family:var(--serif);font-weight:600;font-size:52px;line-height:1.3}
+.pf small{font-family:var(--serif);font-size:31px;white-space:nowrap;color:var(--ink-soft)}
+.sc-ten .note{margin-top:auto}
+
+/* quick check: a long sentence, so smaller than the one-word checks */
+.sc-check .big{font-size:76px;line-height:1.5}
+.sc-check .note{margin-top:auto;font-size:44px}
+
+/* negative: two sentences, then the rule */
+.sc-neg .h{margin-bottom:40px}
+.sc-neg .row{grid-template-columns:1fr}
+.sc-neg .row .tag{grid-column:1}
+.sc-neg .row .en{font-size:68px}
+.sc-neg .rule{font-family:var(--head);font-weight:600;font-size:46px;line-height:1.45;margin-top:6px}
+.sc-neg .note{margin-top:auto;font-size:46px}
+
+/* time words: two lists, then one gap */
+.tws{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+.tw{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:22px 34px 26px}
+.tw .twh{font-family:var(--head);font-weight:600;font-size:40px;color:var(--pen);margin-bottom:4px}
+.tw .en{font-size:46px}
+.credit{font-size:38px;color:var(--ink-soft);margin:-34px 0 28px}
+.gapq{font-size:62px;margin-top:40px}
+.gapq .blank{min-width:3.4em;padding-bottom:10px}
+.opts{display:inline-block;font-family:var(--head);font-size:40px;color:var(--ink-soft);margin-left:30px}
+.sc-time .slot{height:90px}
+.sc-time .note{margin-top:auto;font-size:44px}
+
+/* worked item: options left, passage right */
+.sc-work .opt{display:grid;grid-template-columns:56px 1fr;font-size:40px;margin-bottom:18px}
+.sc-work .opt b{font-family:var(--head);color:var(--pen)}
+.sc-work .passage{font-size:38px}
+
+/* summary: three steps, the middle one with its forms under it */
+.sc-summary .h{margin-bottom:34px}
+.steps.three-steps{row-gap:22px}
+.steps.three-steps li{font-size:54px;grid-template-columns:120px 1fr}
+.steps.three-steps li b{font-size:96px}
+.steps .sub{display:block;font-size:34px;line-height:1.45;color:var(--ink-soft);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+
+  <!-- title -->
+  <section class="scene sc-title" id="title">
+    <p class="lesson-no">บทที่ 5</p>
+    <h1 class="mega">present กับ<br>past simple</h1>
+    <p class="sub">ดูกริยาแล้วบอกเวลา</p>
+    <ul class="legend times">
+      <li data-step="1" data-word="ตอนนี้"><b class="en">opens</b>ตอนนี้</li>
+      <li data-step="1" data-word="จบไปแล้ว"><b class="en">opened</b>จบไปแล้ว</li>
+    </ul>
+  </section>
+
+  <!-- hook: the same words, a different time -->
+  <section class="scene sc-hook" id="hook">
+    <h2 class="h">สองประโยคนี้ ความหมายเหมือนกันไหม</h2>
+    <div class="pair">
+      <p class="row" data-step="1"><span class="lab">โจทย์</span><span class="en">The factory <span class="mark verb" data-fx="hl" data-step="6" data-word="produces">produces</span> cars.</span><span class="tag" data-step="6" data-word="ทุกวันนี้">ทุกวันนี้ยังผลิตอยู่</span></p>
+      <p class="row" data-step="3"><span class="lab">บทความ</span><span class="en">The factory <span class="mark verb" data-fx="hl" data-step="7" data-word="produced">produced</span> cars <span data-fx="ul" data-step="7" data-word="until">until 1990</span>.</span><span class="tag" data-step="7" data-word="หยุดผลิต">หยุดไปแล้วตั้งแต่ปี 1990</span></p>
+    </div>
+    <div class="slot">
+      <span class="think" data-step="5" data-out="6">คิดก่อน<i class="track"><i class="bar" data-fx="bar" data-step="5" data-dur="step"></i></i></span>
+    </div>
+    <p class="note" data-step="8">คำครบทุกคำ แต่คนละเวลา ความหมายจึงไม่เหมือนกัน</p>
+    <ol class="three">
+      <li data-step="9" data-word="หากริยาหลัก"><b>1</b>หากริยาหลัก</li>
+      <li data-step="9" data-word="ดูรูป"><b>2</b>ดูรูปของมัน</li>
+      <li data-step="9" data-word="บอกเวลา"><b>3</b>บอกเวลา</li>
+    </ol>
+  </section>
+
+  <!-- present simple -->
+  <section class="scene sc-tense" id="present">
+    <h2 class="h">present simple ปัจจุบันแบบธรรมดา</h2>
+    <p class="en big" data-step="1">The company <span class="mark verb" data-fx="hl" data-step="2" data-word="opens">open<span class="end">s</span></span> a new shop every year.</p>
+    <p class="means" data-step="3" data-word="ความจริง">ความจริงตอนนี้ หรือสิ่งที่ทำเป็นประจำ</p>
+    <div class="forms">
+      <div class="form" data-step="4"><p class="fh">รูปธรรมดา ไม่เติมอะไร</p><p class="en fx">visitors <span class="mark verb">arrive</span></p></div>
+      <div class="form" data-step="5"><p class="fh">เติม s เมื่อประธานเป็นสิ่งเดียว</p><p class="en fx">the company <span class="mark verb">open<span class="end">s</span></span></p></div>
+      <div class="form" data-step="6"><p class="fh">คำเหล่านี้</p><p class="en fx">is, are, has, have, do, does</p></div>
+    </div>
+    <p class="note" data-step="7">เจอรูปพวกนี้ เป็นเรื่องตอนนี้</p>
+  </section>
+
+  <!-- past simple -->
+  <section class="scene sc-tense" id="past">
+    <h2 class="h">past simple อดีตแบบธรรมดา</h2>
+    <p class="en big" data-step="1">The company <span class="mark verb" data-fx="hl" data-step="2" data-word="opened">open<span class="end">ed</span></span> its first shop in 1985.</p>
+    <p class="means" data-step="3" data-word="เกิด">เรื่องที่เกิดและจบไปแล้ว ในเวลาหนึ่งในอดีต</p>
+    <div class="forms two">
+      <div class="form" data-step="4"><p class="fh">เติม ed ท้ายกริยา</p><p class="en fx">the company <span class="mark verb">open<span class="end">ed</span></span></p></div>
+      <div class="form" data-step="4" data-word="was"><p class="fh">คำเหล่านี้</p><p class="en fx">was, were, had, did</p></div>
+    </div>
+    <p class="note" data-step="5">opens กับ opened ต่างกันแค่ท้ายคำ อ่านกริยาให้ถึงตัวสุดท้าย</p>
+  </section>
+
+  <!-- ten past forms that do not end in -ed -->
+  <section class="scene sc-ten" id="ten">
+    <h2 class="h">10 คำ รูปอดีตที่ไม่ลงท้ายด้วย ed</h2>
+    <p class="key" data-step="1">ตัวใหญ่คือรูปอดีต ตัวเล็กข้างใต้คือรูปปัจจุบัน</p>
+    <div class="pf-grid">
+      <div class="pf" data-step="2" data-word="was"><b>was, were</b><small>is, are</small></div>
+      <div class="pf" data-step="2" data-word="had"><b>had</b><small>has, have</small></div>
+      <div class="pf" data-step="2" data-word="did"><b>did</b><small>do, does</small></div>
+      <div class="pf" data-step="3" data-word="went"><b>went</b><small>go, goes</small></div>
+      <div class="pf" data-step="3" data-word="came"><b>came</b><small>come, comes</small></div>
+      <div class="pf" data-step="3" data-word="made"><b>made</b><small>make, makes</small></div>
+      <div class="pf" data-step="4" data-word="built"><b>built</b><small>build, builds</small></div>
+      <div class="pf" data-step="4" data-word="found"><b>found</b><small>find, finds</small></div>
+      <div class="pf" data-step="4" data-word="became"><b>became</b><small>become, becomes</small></div>
+      <div class="pf" data-step="4" data-word="began"><b>began</b><small>begin, begins</small></div>
+    </div>
+    <p class="note" data-step="5">ไม่ต้องท่องไว้เขียน เห็นแล้วรู้ว่าเป็นอดีต 10 คำนี้พอแล้ว</p>
+  </section>
+
+  <!-- quick check: a past verb in the comma part, a present main verb -->
+  <section class="scene sc-check" id="check">
+    <h2 class="h">ลองเอง กริยาหลักบอกเวลาไหน</h2>
+    <p class="en big item" data-step="1">The town<span data-fx="dim" data-step="4" data-word="ข้าม">, which <span data-fx="ul" data-step="4" data-word="began">began</span> as a fishing village,</span> <span class="mark verb" data-fx="hl" data-step="5" data-word="has">has</span> two large ports.</p>
+    <div class="slot">
+      <span class="think" data-step="3" data-out="4">คิดก่อน<i class="track"><i class="bar" data-fx="bar" data-step="3" data-dur="step"></i></i></span>
+      <span class="verdict" data-step="5" data-word="has"><b class="en">has</b>กริยาหลัก เป็นเรื่องตอนนี้</span>
+    </div>
+    <p class="note" data-step="6">began อยู่ในส่วนที่ข้าม บอกแค่ว่าเมืองนี้เริ่มต้นมาอย่างไร</p>
+  </section>
+
+  <!-- negatives and questions: the time sits on do / does / did -->
+  <section class="scene sc-neg" id="negative">
+    <h2 class="h">ประโยคปฏิเสธ เวลาอยู่ตรงไหน</h2>
+    <div class="pair">
+      <p class="row" data-step="1"><span class="lab"></span><span class="en">The shop <span data-fx="ul" data-step="5" data-word="does">does</span> not <span data-fx="ul" data-step="3" data-word="open">open</span> on Sundays.</span><span class="tag" data-step="7" data-word="ตอนนี้">ตอนนี้</span></p>
+      <p class="row" data-step="2"><span class="lab"></span><span class="en">The shop <span data-fx="ul" data-step="5" data-word="did">did</span> not <span data-fx="ul" data-step="3" data-word="open" data-delay="300">open</span> on Sundays.</span><span class="tag" data-step="7" data-word="อดีต">อดีต</span></p>
+    </div>
+    <div class="slot">
+      <span class="think" data-step="4" data-out="5">คิดก่อน<i class="track"><i class="bar" data-fx="bar" data-step="4" data-dur="step"></i></i></span>
+    </div>
+    <p class="rule" data-step="6">ปฏิเสธและคำถาม: เวลาอยู่ที่ <span class="en">do, does, did</span><br>กริยาหลักกลับเป็นรูปธรรมดา</p>
+    <p class="note" data-step="8"><span class="en">Did the shop open on Sundays?</span> ถามเรื่องในอดีต</p>
+  </section>
+
+  <!-- time words: the second clue, and they agree with the verb -->
+  <section class="scene sc-time" id="timewords">
+    <h2 class="h">ตัวช่วยที่สอง คำบอกเวลา</h2>
+    <p class="credit" data-step="1">พี่ภูผาแนะนำว่า คำบอกเวลาเป็นตัวชี้ tense (รูปเวลาของกริยา)</p>
+    <div class="tws">
+      <div class="tw" data-step="2"><p class="twh">บอกอดีต</p><p class="en">in 1990, ago, last year, at that time</p></div>
+      <div class="tw" data-step="3"><p class="twh">บอกปัจจุบัน</p><p class="en">every year, usually, now, today</p></div>
+    </div>
+    <p class="en gapq" data-step="4">Ten years <span data-fx="ul" data-step="6" data-word="ago">ago</span>, the village <span class="blank"><span class="fill" data-fx="fill" data-step="6" data-word="had">had</span></span> no school.<span class="opts">has หรือ had</span></p>
+    <div class="slot">
+      <span class="think" data-step="5" data-out="6">คิดก่อน<i class="track"><i class="bar" data-fx="bar" data-step="5" data-dur="step"></i></i></span>
+    </div>
+    <p class="note" data-step="7">ใช้กริยาเป็นหลัก คำบอกเวลายืนยันอีกชั้น</p>
+  </section>
+
+  <!-- worked item: which is still true now? -->
+  <section class="scene sc-work" id="work">
+    <div class="cols">
+      <div>
+        <h2 class="h">ข้อไหนยังจริงอยู่ตอนนี้</h2>
+        <p class="en instr">Which of these is still true now?</p>
+        <p class="en q opt" data-step="1"><b>A</b><span data-fx="dim" data-step="5" data-word="ไม่จริง">A ferry carries people across the lake.</span></p>
+        <p class="en q opt" data-step="1" data-delay="400"><b>B</b><span><span data-fx="ul" data-step="6" data-word="B">A boat takes visitors around the lake in summer.</span></span></p>
+        <p class="note" data-step="6" data-word="คำตอบ">คำตอบคือ B</p>
+      </div>
+      <p class="en passage" data-fx="lit" data-step="2"><span data-fx="ul" data-step="4" data-word="until">Until 1960</span>, a small ferry <span class="mark verb" data-fx="hl" data-step="4" data-word="carried">carried</span> people across the lake. It had room for twenty passengers. Then the town built a bridge, and the ferry <span class="mark verb" data-fx="hl" data-step="5" data-word="stopped">stopped</span>. <span data-fx="ul" data-step="6" data-word="today">Today</span>, a boat <span class="mark verb" data-fx="hl" data-step="6" data-word="takes">takes</span> visitors around the lake in summer.</p>
+    </div>
+    <span class="think" data-step="3" data-out="4">คิดก่อน<i class="track"><i class="bar" data-fx="bar" data-step="3" data-dur="step"></i></i></span>
+  </section>
+
+  <!-- summary -->
+  <section class="scene sc-summary" id="summary">
+    <h2 class="h">เจอประโยคในบทความ ทำ 3 ขั้นนี้</h2>
+    <ol class="steps three-steps">
+      <li data-step="1"><b>1</b><span>หากริยาหลัก<span class="sub">ข้ามส่วนใน comma และวงเล็บกลุ่ม preposition ไว้ก่อน</span></span></li>
+      <li data-step="2"><b>2</b><span>ดูรูปของมัน<span class="sub">รูปธรรมดา เติม s, is, are, has, have, do, does: ปัจจุบัน<br>เติม ed, 10 คำ, was, were, had, did: อดีต<br>ปฏิเสธและคำถาม: ดูที่ do, does, did</span></span></li>
+      <li data-step="3"><b>3</b><span>บอกเวลา<span class="sub">แล้วใช้คำบอกเวลายืนยันอีกชั้น</span></span></li>
+    </ol>
+    <p class="note" data-step="4">เรื่องตอนนี้ หรือเรื่องที่จบไปแล้ว</p>
+  </section>
+
+</div>
+<script src="timeline.js"></script>
+<script src="../engine.js"></script>
+</body>
+</html>

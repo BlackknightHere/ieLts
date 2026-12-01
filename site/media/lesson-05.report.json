@@ -1,0 +1,33 @@
+{
+  "lesson": "lesson-05",
+  "draft": false,
+  "sourceHash": "ee64b3adf3cd82950b5d260f3b669ec528dae159c4d0e7757063432248b942e1",
+  "sharedHash": "63a6cb8a0eca265a4989d9183a81c8cce8d7cfad4989e00160f1ba592c7a719b",
+  "voices": {
+    "th": {
+      "provider": "paxa",
+      "name": "voice_e515f5c4c8044bb9b17618976c47efc6"
+    },
+    "en": {
+      "provider": "edge",
+      "name": "en-GB-SoniaNeural"
+    }
+  },
+  "duration": 343.316,
+  "scenes": [
+    "title",
+    "hook",
+    "present",
+    "past",
+    "ten",
+    "check",
+    "negative",
+    "timewords",
+    "work",
+    "summary"
+  ],
+  "warnings": [],
+  "newSentences": 56,
+  "creditsCharged": 40.53,
+  "builtAt": "2026-12-01T14:12:08.750Z"
+}

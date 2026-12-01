@@ -132,9 +132,21 @@ export const RULES = {
       const within = (text) => forms.some((f) => hasWord(text, f));
       if (!d.passages.length) out.push(`${name}: the page has no passage to find ${quoted(forms)} in`);
       else if (!d.passages.some(within)) out.push(`${name}: ${quoted(forms)} is not a whole word of the passage`);
+      if (!q.ref || q.ref.text == null) return; // a data-ref that is not in the passage is the evidence rule's problem
+      if (!within(q.ref.text)) out.push(`${name}: the data-ref element "${q.ref.id}" does not hold ${quoted(forms)}`);
+    });
+    return out;
+  },
+
+  // Evidence is the part of the passage that is underlined once a question is answered. A data-ref,
+  // on a choice question as much as on a gap, names an element inside the passage; app.js skips an
+  // id it cannot find, so a mistyped one would simply never show.
+  evidence(d) {
+    const out = [];
+    d.questions.forEach((q, i) => {
       if (!q.ref) return;
-      if (q.ref.text == null) out.push(`${name}: data-ref "${q.ref.id}" is not an element inside a passage`);
-      else if (!within(q.ref.text)) out.push(`${name}: the data-ref element "${q.ref.id}" does not hold ${quoted(forms)}`);
+      if (q.ref.text == null) out.push(`${questionName(q, i)}: data-ref "${q.ref.id}" is not an element inside a passage`);
+      else if (q.usesPassage === false) out.push(`${questionName(q, i)}: has evidence (data-ref "${q.ref.id}") but its screen does not show the passage (no data-use="passage")`);
     });
     return out;
   },
@@ -240,6 +252,7 @@ const READ_PAGE = (raw) => {
         ref: refId ? { id: refId, text: evidence && evidence.closest('[data-shared="passage"]') ? text(evidence) : null } : null,
         hasWhy: !!why,
         quotes: why ? [...why.querySelectorAll('q')].map(text) : [],
+        usesPassage: !!(q.closest('.screen') && q.closest('.screen').querySelector('[data-use="passage"]')),
       };
     }),
     passages: [...flow.querySelectorAll('[data-shared="passage"]')].map(text),
@@ -333,6 +346,19 @@ export function findLessonPages(lessonsDir) {
     .map((name) => path.join(lessonsDir, name));
 }
 
+// Every lesson that is released for good is narrated by one Thai voice. Given the pages lintSite
+// returns, this is null, or one message that names each voice and the pages that use it.
+export function voiceProblem(results) {
+  const voices = new Map();
+  for (const r of results) {
+    if (r.released === false || !r.clip || r.clip.draft) continue;
+    const voice = `${r.clip.voice} ${r.clip.name}`;
+    voices.set(voice, [...(voices.get(voice) || []), r.page]);
+  }
+  if (voices.size <= 1) return null;
+  return 'the released lessons do not share one Thai voice: ' + [...voices].map(([voice, pages]) => `${voice} (${pages.join(', ')})`).join('; ');
+}
+
 // What check.mjs prints for a lesson that is not released for good, so that a check without
 // problems does not read as "every lesson is finished". null for a released lesson.
 export function draftLine({ page, released, clip }) {
@@ -353,12 +379,18 @@ export async function lintSite({ root = ROOT, browser } = {}) {
     for (const file of findLessonPages(path.join(root, 'site', 'lessons'))) {
       const data = await gatherLesson(file, { root, browser: browser || own });
       const r = data.report;
+      const th = (r && r.voices && r.voices.th) || {};
       results.push({
         page: path.basename(file, '.html'),
         lesson: data.lesson,
         problems: lintLesson(data),
         released: data.released,
-        clip: r ? { draft: r.draft === true, voice: (r.voices && r.voices.th && r.voices.th.provider) || null, seconds: typeof r.duration === 'number' ? r.duration : null } : null,
+        clip: r ? {
+          draft: r.draft === true,
+          voice: th.provider || null,
+          name: th.name || null,
+          seconds: typeof r.duration === 'number' ? r.duration : null,
+        } : null,
       });
     }
     return results;

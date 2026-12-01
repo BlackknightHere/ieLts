@@ -1,14 +1,20 @@
-// Builds one lesson clip:  node build.mjs lesson-01 [--draft | --preview] [--stills=3,20,45] [--no-video]
+// Builds one lesson clip:  node build.mjs lesson-01 --draft | --preview | --final [--stills=auto | --stills=3,20,45] [--no-video]
 //   1. narration: one audio file per step with per-word timings, cached by text in video/audio-cache
 //   2. timeline:  step and word times come from the real audio, so visuals can follow single words
 //   3. frames:    the lesson page is drawn frame by frame in headless Edge
 //   4. encode:    frames + narration -> MP4, copied into the site with cues, a poster and a build report
 //
+// Every build says what kind it is; with none of the three the build stops and prints the usage line.
+//
+// --final   The finished clip: the paid voice, published into site/media. The only kind that spends credits.
 // --draft   Thai narration uses the free edge-tts voice even when a Paxa key is set, so no credits
 //           are spent. A draft is for checking pictures and timing: it never writes into site/media.
 // --preview A draft that is put into site/media, with a report that says it is a draft, so the page
 //           of a lesson that is not released yet can be tried with its clip. It never replaces a
 //           finished clip: the build stops if site/media already holds one for the lesson.
+//
+// --stills=auto  Stills for checking a clip without picking times by hand: one just before the end of every
+//           scene and one in the middle of every think beat, plus contact sheets (out/<lesson>/stills/sheet-N.jpg).
 //
 // Every run writes out/<lesson>/report.json: what was built, from which sources, with which voice.
 // A build that publishes its clip also publishes it as site/media/<lesson>.report.json.
@@ -48,6 +54,11 @@ const PAXA_KEY = process.env.PAXA_API_KEY || '';
 const PAXA_URL = process.env.PAXA_API_URL || 'https://api.paxalabs.com/v1/tts';
 const PAXA_MIN_INTERVAL_MS = Math.ceil(60000 / (+process.env.PAXA_RPM || 10)) + 500;
 
+const USAGE = 'usage: node build.mjs <lesson folder, such as lesson-02> --draft | --preview | --final [--stills=auto | --stills=3,20,45] [--no-video]';
+function stopWithUsage(why) {
+  console.error(`${USAGE}\n${why}`);
+  process.exit(1);
+}
 // The lesson is always named: a bare "node build.mjs" must not rebuild a finished lesson by default.
 const lesson = process.argv[2];
 const flags = process.argv.slice(3);
@@ -55,8 +66,15 @@ if (!lesson || lesson.startsWith('-') || !fs.existsSync(path.join(ROOT, lesson, 
   const why = !lesson ? 'No lesson was named.'
     : lesson.startsWith('-') ? `The lesson name comes first; "${lesson}" is an option.`
       : `video/${lesson}/script.json does not exist.`;
-  console.error(`usage: node build.mjs <lesson folder, such as lesson-02> [--draft | --preview] [--stills=3,20,45] [--no-video]\n${why}`);
-  process.exit(1);
+  stopWithUsage(why);
+}
+// The kind of build is always named too. --final spends credits and publishes a finished clip,
+// so it is never what happens when a flag is forgotten.
+const kinds = ['--draft', '--preview', '--final'].filter((f) => flags.includes(f));
+if (!kinds.length || (kinds.includes('--final') && kinds.length > 1)) {
+  const why = kinds.length ? '--final cannot be combined with --draft or --preview.'
+    : 'Say what kind of build: --draft (pictures and timing, free voice, nothing published), --preview (a draft put into the site) or --final (the finished clip, paid voice).';
+  stopWithUsage(why);
 }
 const stillsFlag = flags.find((f) => f.startsWith('--stills='));
 const noVideo = flags.includes('--no-video');
@@ -300,15 +318,49 @@ const overflow = await page.evaluate(([safeRight, safeBottom]) => [...document.q
 }), [SAFE_RIGHT, SAFE_BOTTOM]);
 overflow.forEach((line) => console.log('WARNING', line));
 
+// The times to take stills at, with a label each. "auto": just before the tail of every scene,
+// when all of it is on screen, and the middle of every think beat, when the answer must not be
+// showing yet. Think beats are the script's { think } steps; the timeline holds the same steps
+// in the same order.
+function pickStills(asked) {
+  if (asked !== 'auto') return asked.split(',').map((t) => ({ t: Number(t), label: '' }));
+  return timeline.scenes.flatMap((sc, i) => [
+    ...script.scenes[i].steps.flatMap((step, j) => (step.think ? [{ t: (sc.steps[j].start + sc.steps[j].end) / 2, label: `${sc.id} think` }] : [])),
+    { t: sc.end - TAIL - 0.1, label: `${sc.id} end` },
+  ]).map((p) => ({ ...p, t: +p.t.toFixed(1) }));
+}
+
+// Contact sheets: nine stills to an image, each with its time and what it shows, so a whole
+// clip can be looked over in two or three pictures. The full-size stills stay beside them.
+async function writeSheets(shots, dir) {
+  const sheet = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
+  for (let n = 0; n * 9 < shots.length; n++) {
+    const tiles = shots.slice(n * 9, n * 9 + 9)
+      .map((s) => `<figure><img src="data:image/jpeg;base64,${s.image.toString('base64')}"><figcaption>${s.t} s &nbsp; ${s.label}</figcaption></figure>`).join('');
+    await sheet.setContent(`<style>body{margin:0;background:#14213D;color:#fff;font:600 22px sans-serif;display:grid;grid-template-columns:repeat(3,640px)}figure{margin:0}img{display:block;width:640px;height:360px}figcaption{padding:4px 10px 8px}</style>${tiles}`);
+    const file = path.join(dir, `sheet-${n + 1}.jpg`);
+    await sheet.screenshot({ path: file, type: 'jpeg', quality: 82, fullPage: true });
+    console.log('sheet', file);
+  }
+  await sheet.close();
+}
+
 if (stillsFlag) {
   const dir = path.join(outDir, 'stills');
+  // Start empty: stills and sheets of an earlier run would pass for the current ones.
+  fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
-  for (const t of stillsFlag.split('=')[1].split(',').map(Number)) {
-    await page.evaluate((ms) => window.renderAt(ms), t * 1000);
-    const file = path.join(dir, `t${String(t).padStart(5, '0')}.jpg`);
-    await page.screenshot({ path: file, type: 'jpeg', quality: 80 });
-    console.log('still', file);
+  const asked = stillsFlag.split('=')[1];
+  const shots = [];
+  for (const pick of pickStills(asked)) {
+    if (shots.some((s) => s.t === pick.t)) continue;
+    await page.evaluate((ms) => window.renderAt(ms), pick.t * 1000);
+    const file = path.join(dir, `t${pick.t.toFixed(1).padStart(6, '0')}.jpg`); // t0012.0.jpg: a listing sorts by time
+    const image = await page.screenshot({ path: file, type: 'jpeg', quality: 80 });
+    shots.push({ ...pick, image });
+    console.log(('still ' + file + ' ' + pick.label).trim());
   }
+  if (asked === 'auto') await writeSheets(shots, dir);
 }
 
 let published = false;

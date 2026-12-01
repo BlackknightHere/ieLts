@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>คลิปบทที่ 7 ประธานกับกริยาสอดคล้อง</title>
+<link rel="stylesheet" href="../../site/assets/fonts.css">
+<link rel="stylesheet" href="../video.css">
+<style>
+/* Lesson 7 only (video.css has no look for these).
+   Colour: noun and verb highlighters mark the subject and its verb, because they are a noun and a verb.
+   Everything else is drawn with the pen colour, underline, brackets or grey.
+   - .role / .lab: a small Thai label (ประธาน, กริยา) under a word of an English sentence (as in lesson 2).
+   - data-fx="br": a preposition group goes in pen-coloured brackets and turns grey (as in lesson 2).
+   - data-fx="pen": a letter or word turns to the pen colour at its step (the s that decides).
+   - .tag: an outlined label; .verdict: a pen-coloured line in the slot. */
+.role{position:relative;display:inline-block;line-height:1.15}
+.role .lab{position:absolute;left:.02em;top:100%;font-family:var(--head);font-weight:600;font-size:36px;line-height:1.25;color:var(--pen);white-space:nowrap}
+.nb{white-space:nowrap}
+[data-fx="br"]{color:color-mix(in srgb,#A9B3C7 calc((var(--p) - var(--q)) * 100%),var(--ink))}
+[data-fx="br"]::before,[data-fx="br"]::after{color:var(--pen);font-weight:600;font-size:calc(var(--p) * 1em);line-height:0}
+[data-fx="br"]::before{content:"("}
+[data-fx="br"]::after{content:")"}
+[data-fx="pen"]{color:color-mix(in srgb,var(--pen) calc(var(--p) * 100%),var(--ink))}
+.s{font-weight:700}
+.verdict{font-family:var(--head);font-weight:600;font-size:46px;color:var(--pen);white-space:nowrap}
+.verdict .en,.note .en,.tag .en,.fact .en{font-weight:600}
+.tag{display:inline-block;justify-self:start;font-family:var(--head);font-weight:600;font-size:40px;line-height:1.25;color:var(--pen);
+  box-shadow:inset 0 0 0 3px var(--pen);border-radius:999px;padding:13px 30px 14px;white-space:nowrap}
+.fact{font-size:44px;line-height:1.4}
+.fact b{font-family:var(--head);font-weight:600}
+.opts{font-family:var(--head);font-weight:600;font-size:40px;color:var(--ink-soft);margin-left:36px;white-space:nowrap}
+.opts .en{font-weight:600;color:var(--ink)}
+
+/* title: one shop, many shops */
+.sc-title .mega{font-size:172px;margin:10px 0 14px}
+.sc-title .legend.pair{gap:96px}
+.sc-title .legend.pair li{display:flex;flex-direction:column;font-size:40px;color:var(--ink-soft)}
+.sc-title .legend.pair b{margin:0;font-size:56px;color:var(--ink);font-weight:400}
+
+/* hook */
+.sc-hook .h{margin-bottom:40px}
+.sc-hook .ask{font-size:74px;margin:0 0 30px}
+.sc-hook .slot{margin-top:10px}
+
+/* rule: the table of forms */
+.forms{display:grid;row-gap:0;margin-top:-6px}
+.forms .r{display:grid;grid-template-columns:470px repeat(4,1fr);align-items:center;column-gap:24px;padding:22px 0 26px;border-bottom:2px solid var(--line)}
+.forms .r:first-child{border-top:2px solid var(--line)}
+.forms .who{display:flex;flex-direction:column}
+.forms .who b{font-family:var(--head);font-weight:600;font-size:50px;line-height:1.3}
+.forms .who i{font-family:var(--serif);font-style:italic;font-size:40px;color:var(--ink-soft)}
+.forms .f{font-family:var(--serif);font-weight:600;font-size:72px;line-height:1.3}
+.sc-rule p.fact{margin-top:26px}
+.advice{margin-top:auto;display:grid;row-gap:8px}
+.advice .note{font-size:46px}
+.advice .fact{color:var(--ink-soft)}
+
+/* past and side: sentences beside a label */
+.pairs{display:grid;grid-template-columns:auto 1fr;column-gap:56px;row-gap:30px;align-items:center;margin-top:4px}
+.pairs .line{font-size:80px;line-height:1.4;white-space:nowrap}
+.sc-past .slot,.sc-side .slot{margin-top:18px}
+.sc-past .fact{margin-top:6px}
+.sc-past .note{margin-top:auto}
+.plain{display:flex;align-items:baseline;gap:30px;margin-top:34px;font-size:44px}
+.plain b{font-family:var(--serif);font-weight:600;font-size:56px}
+.try{font-size:64px;line-height:1.4;margin-top:24px}
+.sc-side .h{margin-bottom:40px}
+
+/* find and trap: sentences with labels under subject and verb */
+.sk{font-size:76px;line-height:2.1;white-space:nowrap}
+.sc-find .sk + .sk{margin-top:10px}
+.sc-find .note{margin-top:auto}
+.sc-trap .sk{font-size:84px;margin-top:10px}
+.sc-trap .slot{margin-top:40px}
+.sc-trap .note{margin-top:auto}
+
+/* every */
+.sc-every .big{font-size:96px;line-height:1.5;margin-top:10px}
+.sc-every .tag{align-self:flex-start;margin-bottom:10px}
+.sc-every .slot{margin-top:24px}
+.sc-every .note{margin-top:auto}
+
+/* back: the worked gap-fill */
+.sc-work .q{font-size:44px;margin-bottom:22px}
+.sc-work .rule1{font-family:var(--head);font-weight:600;font-size:38px;line-height:1.4;color:var(--pen);margin:8px 0 26px}
+.sc-work .passage{font-size:40px}
+.cand{font-family:var(--head);font-size:40px;line-height:1.45;margin-top:18px}
+.cand .en{font-weight:600}
+.cand small{font-family:var(--head);font-weight:600;font-size:36px;color:var(--pen);margin-left:24px}
+.blank{padding-bottom:12px}
+.blank .num{bottom:calc(.25em + 12px)}
+
+/* summary */
+.steps.five{row-gap:16px}
+.steps.five li{grid-template-columns:110px 1fr;font-size:48px;line-height:1.35}
+.steps.five li b{font-size:96px}
+.steps.five .en{font-weight:600}
+.sc-summary .h{margin-bottom:36px}
+.sc-summary .note{padding-top:20px}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+
+  <!-- title -->
+  <section class="scene sc-title" id="title">
+    <p class="lesson-no">บทที่ 7</p>
+    <h1 class="mega">ประธานกับกริยา</h1>
+    <p class="sub">ต้องไปด้วยกัน</p>
+    <ul class="legend pair">
+      <li data-step="1" data-delay="300"><b class="en">The shop open<span class="s">s</span>.</b>ร้านเดียว</li>
+      <li data-step="1" data-delay="800"><b class="en">The shop<span class="s">s</span> open.</b>หลายร้าน</li>
+    </ul>
+  </section>
+
+  <!-- hook: the noun next to the verb is not the subject -->
+  <section class="scene sc-hook" id="hook">
+    <h2 class="h">ช่องว่างนี้ <span class="en">has</span> หรือ <span class="en">have</span></h2>
+    <p class="en ask">The <span class="mark noun" data-fx="hl" data-step="4" data-word="price">price</span> of the <span data-fx="ul" data-step="1" data-word="houses">houses</span> <span class="blank"><span class="fill mark verb" data-fx="fill" data-step="4" data-word="has">has</span></span> risen.</p>
+    <div class="slot">
+      <span class="think" data-step="2" data-out="3">คิดก่อน<i class="track"><i class="bar" data-fx="bar" data-step="2" data-dur="step"></i></i></span>
+      <span class="verdict" data-step="3" data-out="4">ดูแค่ <span class="en">houses</span> ที่อยู่ติดกัน แล้วเลือก <span class="en">have</span> ผิด</span>
+      <span class="verdict" data-step="4" data-word="ราคา">สิ่งที่ขึ้นคือ <span class="en">price</span> ราคาเดียว จึงใช้ <span class="en">has</span></span>
+    </div>
+    <p class="note" data-step="5">กริยาไปกับประธาน ไม่ใช่กับ noun ที่อยู่ข้าง ๆ</p>
+  </section>
+
+  <!-- rule: which forms change with the subject -->
+  <section class="scene sc-rule" id="rule">
+    <h2 class="h">รูปที่เปลี่ยนตามประธาน</h2>
+    <div class="forms">
+      <div class="r" data-step="0">
+        <span class="who"><b>สิ่งเดียว คนเดียว</b><i>the shop</i></span>
+        <span class="f en" data-fx="pop" data-step="0" data-word="is">is</span>
+        <span class="f en" data-fx="pop" data-step="0" data-word="was">was</span>
+        <span class="f en" data-fx="pop" data-step="0" data-word="has">has</span>
+        <span class="f en" data-fx="pop" data-step="0" data-word="เติม">open<span data-fx="pen" data-step="0" data-word="เติม">s</span></span>
+      </div>
+      <div class="r" data-step="1">
+        <span class="who"><b>มากกว่าหนึ่ง</b><i>the shops</i></span>
+        <span class="f en" data-fx="pop" data-step="1" data-word="are">are</span>
+        <span class="f en" data-fx="pop" data-step="1" data-word="were">were</span>
+        <span class="f en" data-fx="pop" data-step="1" data-word="have">have</span>
+        <span class="f en" data-fx="pop" data-step="1" data-word="ธรรมดา">open</span>
+      </div>
+    </div>
+    <p class="fact" data-step="2">บทที่ 5: ประธานตัวเดียว กริยาเติม <span class="en">s</span> &nbsp;ตารางนี้คือภาพเต็ม</p>
+    <div class="advice">
+      <p class="note" data-step="3">พี่ภูผาแนะนำ: <span class="en">is, am, are</span> ความหมายเหมือนกัน ประธานข้างหน้าเป็นตัวเลือก</p>
+      <p class="fact" data-step="4"><span class="en">I am</span> &nbsp;·&nbsp; <span class="en">you are</span> &nbsp;·&nbsp; สิ่งเดียว <span class="en">is</span> &nbsp;·&nbsp; หลายสิ่ง <span class="en">are</span></p>
+    </div>
+  </section>
+
+  <!-- past: opened is the same for one or many -->
+  <section class="scene sc-past" id="past">
+    <h2 class="h">ในอดีต กริยาส่วนใหญ่ไม่เปลี่ยน</h2>
+    <div class="pairs">
+      <p class="en line" data-step="1">The shop <span data-fx="ul" data-step="5" data-word="opened">opened</span> in 1990.</p>
+      <span class="tag" data-step="3" data-word="ร้านเดียว">ร้านเดียว</span>
+      <p class="en line" data-step="2">The shop<span class="s" data-fx="pen" data-step="3" data-word="หลายร้าน">s</span> <span data-fx="ul" data-step="5" data-word="opened">opened</span> in 1990.</p>
+      <span class="tag" data-step="3" data-word="หลายร้าน">หลายร้าน</span>
+    </div>
+    <div class="slot">
+      <span class="think" data-step="4" data-out="5">กริยาต้องเปลี่ยนไหม<i class="track"><i class="bar" data-fx="bar" data-step="4" data-dur="step"></i></i></span>
+      <span class="verdict" data-step="5" data-word="ไม่เปลี่ยน"><span class="en">opened</span> ใช้ได้ทั้งร้านเดียว และหลายร้าน</span>
+    </div>
+    <p class="plain" data-step="6" data-word="was">ในอดีต ตัวที่เปลี่ยนตามประธาน มีแค่ <b class="en">was / were</b></p>
+    <p class="note" data-step="7">ดูประธาน เมื่อเจอ <span class="en">is / are, was / were, has / have</span> และกริยาปัจจุบัน</p>
+  </section>
+
+  <!-- side: the s sits on one side only -->
+  <section class="scene sc-side" id="side">
+    <h2 class="h">ในปัจจุบัน <span class="en">s</span> อยู่ข้างเดียว</h2>
+    <div class="pairs">
+      <p class="en line" data-step="1">The shop open<span class="s" data-fx="pen" data-step="3" data-word="กริยา">s</span>.</p>
+      <span class="tag" data-step="4" data-word="อันเดียว"><span class="en">s</span> ที่กริยา = ประธานอันเดียว</span>
+      <p class="en line" data-step="2">The shop<span class="s" data-fx="pen" data-step="3" data-word="noun">s</span> open.</p>
+      <span class="tag" data-step="4" data-word="หลายอัน"><span class="en">s</span> ที่ noun = หลายอัน</span>
+    </div>
+    <p class="plain" data-step="5"><b class="en">people</b><b class="en">children</b> หลายคน แต่ไม่มี <span class="en">s</span></p>
+    <p class="en try" data-step="6"><span data-fx="ul" data-step="8" data-word="people">People</span> <span class="blank"><span class="fill mark verb" data-fx="fill" data-step="8" data-word="come">come</span></span> here every summer.<span class="opts" data-step="6" data-word="comes"><span class="en">come</span> หรือ <span class="en">comes</span></span></p>
+    <div class="slot">
+      <span class="think" data-step="7" data-out="8">คิดก่อน<i class="track"><i class="bar" data-fx="bar" data-step="7" data-dur="step"></i></i></span>
+      <span class="verdict" data-step="8" data-word="หลายคน"><span class="en">people</span> คือหลายคน กริยาจึงไม่เติม <span class="en">s</span></span>
+    </div>
+  </section>
+
+  <!-- find: bracket the preposition groups, the subject is the main noun outside them -->
+  <section class="scene sc-find" id="find">
+    <h2 class="h">หาประธานจริงก่อน ด้วยวงเล็บ</h2>
+    <p class="en sk" data-step="1">The <span class="role"><span class="mark noun" data-fx="hl" data-step="3" data-word="price">price</span><small class="lab" data-step="3" data-word="price">ประธาน</small></span> <span data-fx="br" data-step="2" data-word="of">of the houses</span> <span class="role"><span class="mark verb" data-fx="hl" data-step="3" data-word="has">has risen</span><small class="lab" data-step="3" data-word="has">กริยา</small></span>.</p>
+    <p class="en sk" data-step="4">The <span class="role"><span class="mark noun" data-fx="hl" data-step="6" data-word="lights">lights</span><small class="lab" data-step="6" data-word="lights">ประธาน</small></span> <span data-fx="br" data-step="5" data-word="in">in the tunnel</span> <span class="role"><span class="mark verb" data-fx="hl" data-step="6" data-word="are">are</span><small class="lab" data-step="6" data-word="are">กริยา</small></span> old.</p>
+    <p class="note" data-step="7">กริยาไปกับ noun หลักนอกวงเล็บ ไม่ใช่ noun ที่อยู่ติดกริยา</p>
+  </section>
+
+  <!-- trap: the learner tries one -->
+  <section class="scene sc-trap" id="trap">
+    <h2 class="h">ลองเอง <span class="en">was</span> หรือ <span class="en">were</span></h2>
+    <p class="en sk" data-step="0">The <span class="role"><span class="mark noun" data-fx="hl" data-step="3" data-word="cost">cost</span><small class="lab" data-step="3" data-word="cost">ประธาน</small></span> <span data-fx="br" data-step="3" data-word="of">of the <span data-fx="ul" data-step="4" data-word="tickets">tickets</span></span> <span class="blank"><span class="fill mark verb" data-fx="fill" data-step="4" data-word="was">was</span></span> high.</p>
+    <div class="slot">
+      <span class="think" data-step="2" data-out="3">ใส่วงเล็บก่อน แล้วหาประธาน<i class="track"><i class="bar" data-fx="bar" data-step="2" data-dur="step"></i></i></span>
+      <span class="verdict" data-step="3" data-word="สิ่งเดียว"><span class="en">cost</span> เป็นสิ่งเดียว จึงใช้ <span class="en">was</span></span>
+    </div>
+    <p class="note" data-step="4" data-word="ติด"><span class="en">tickets</span> อยู่ติดกริยา แต่อยู่ในวงเล็บ จึงไม่ใช่ประธาน</p>
+  </section>
+
+  <!-- every: everybody and everyone count as one -->
+  <section class="scene sc-every" id="every">
+    <h2 class="h"><span class="en">everybody</span>, <span class="en">everyone</span> นับเป็นหนึ่ง</h2>
+    <span class="tag" data-step="1" data-word="แนะนำ">พี่ภูผาแนะนำ</span>
+    <p class="en big" data-step="2"><span class="mark noun">Everybody</span> <span data-fx="dim" data-step="4" data-word="has">have</span> a ticket.</p>
+    <p class="en big" data-step="4" data-word="has"><span class="mark noun">Everybody</span> <span class="mark verb">has</span> a ticket.</p>
+    <div class="slot">
+      <span class="think" data-step="3" data-out="4">ผิดตรงไหน<i class="track"><i class="bar" data-fx="bar" data-step="3" data-dur="step"></i></i></span>
+      <span class="verdict" data-step="4" data-word="นับเป็นหนึ่ง">ทุกคน แต่นับเป็นหนึ่ง จึงใช้ <span class="en">has</span></span>
+    </div>
+    <p class="note" data-step="5">ฟังเหมือนหลายคน แต่กริยาใช้แบบสิ่งเดียว</p>
+  </section>
+
+  <!-- back: the verb beside the gap tells one or many -->
+  <section class="scene sc-work" id="back">
+    <div class="cols">
+      <div>
+        <h2 class="h">ใช้ย้อนกลับ ในข้อเติมคำ</h2>
+        <p class="en instr">Choose ONE WORD ONLY from the passage.</p>
+        <p class="rule1" data-step="1">กริยาข้างช่องว่าง บอกว่า noun ที่หายไป มีอันเดียวหรือหลายอัน</p>
+        <p class="en q" data-step="2">The clay <span class="blank"><i class="num">1</i><span class="fill mark noun" data-fx="fill" data-step="5" data-word="cups">cups</span></span> <span data-fx="ul" data-step="5" data-word="were">were</span> near the river.</p>
+        <p class="en q" data-step="2">The clay <span class="blank"><i class="num">2</i><span class="fill mark noun" data-fx="fill" data-step="6" data-word="pot">pot</span></span> <span data-fx="ul" data-step="6" data-word="was">was</span> near the river.</p>
+        <p class="cand" data-step="7" data-word="cup">ข้อ 1 ตอบ <span class="en">cup</span><small>ความหมายถูก จำนวนผิด ไม่ได้คะแนน</small></p>
+      </div>
+      <p class="en passage" data-step="2">Near the river, the diggers found a clay <span data-fx="ul" data-step="3" data-word="pot">pot</span> and some clay <span data-fx="ul" data-step="3" data-word="cups">cups</span>. Further from the river, they found the walls of an old house.</p>
+    </div>
+    <span class="think" data-step="4" data-out="5">ดูกริยาข้างช่องว่าง<i class="track"><i class="bar" data-fx="bar" data-step="4" data-dur="step"></i></i></span>
+  </section>
+
+  <!-- summary -->
+  <section class="scene sc-summary" id="summary">
+    <h2 class="h">ประธานกับกริยา ต้องไปด้วยกัน</h2>
+    <ol class="steps five">
+      <li data-step="1"><b>1</b><span>สิ่งเดียว <span class="en">is, was, has</span>, กริยา + <span class="en">s</span><br>หลายสิ่ง <span class="en">are, were, have</span>, กริยารูปธรรมดา</span></li>
+      <li data-step="2"><b>2</b><span><span class="en">s</span> ที่ noun = หลายอัน &nbsp;<span class="en">s</span> ที่กริยา = ประธานอันเดียว</span></li>
+      <li data-step="3"><b>3</b>ใส่วงเล็บก่อน ประธานคือ noun หลักนอกวงเล็บ</li>
+      <li data-step="4"><b>4</b><span><span class="en">everybody, everyone</span> นับเป็นหนึ่ง</span></li>
+      <li data-step="5"><b>5</b>ข้อเติมคำ: ดูกริยาข้างช่องว่าง เลือก noun ให้ถูกจำนวน</li>
+    </ol>
+    <p class="note" data-step="6">เจอกริยา หาประธานจริงก่อน แล้วค่อยเลือกรูป</p>
+  </section>
+
+</div>
+<script src="timeline.js"></script>
+<script src="../engine.js"></script>
+</body>
+</html>

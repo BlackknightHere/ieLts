@@ -1,0 +1,33 @@
+{
+  "lesson": "lesson-07",
+  "draft": false,
+  "sourceHash": "dd27041f219fac54f10902a3e225aecc30823f5a2f3c86ebc3b27fec08c44e8f",
+  "sharedHash": "63a6cb8a0eca265a4989d9183a81c8cce8d7cfad4989e00160f1ba592c7a719b",
+  "voices": {
+    "th": {
+      "provider": "paxa",
+      "name": "voice_e515f5c4c8044bb9b17618976c47efc6"
+    },
+    "en": {
+      "provider": "edge",
+      "name": "en-GB-SoniaNeural"
+    }
+  },
+  "duration": 337.477,
+  "scenes": [
+    "title",
+    "hook",
+    "rule",
+    "past",
+    "side",
+    "find",
+    "trap",
+    "every",
+    "back",
+    "summary"
+  ],
+  "warnings": [],
+  "newSentences": 1,
+  "creditsCharged": 1.43,
+  "builtAt": "2026-12-01T17:20:15.119Z"
+}

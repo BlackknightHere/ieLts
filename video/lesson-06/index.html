@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>คลิปบทที่ 6 กริยาช่วยบอกเวลา</title>
+<link rel="stylesheet" href="../../site/assets/fonts.css">
+<link rel="stylesheet" href="../video.css">
+<style>
+/* Lesson 6 only (video.css has no look for these).
+   Colour: the verb highlighter marks a verb group, because it is a verb. Nothing else here uses a
+   highlighter colour. The helper word, the time line and the meanings are drawn in the pen colour.
+   - .hp: the helper word of a verb group, in the pen colour.
+   - data-fx="pen": a word turns to the pen colour at its step (a helper that is pointed out later).
+   - data-fx="soft": a word turns grey at its step and comes back at data-out (never a strike).
+   - .role / .lab: a small Thai label under a word of an English sentence (as in lesson 2).
+   - .tl: a time line. A dot is one finished moment, a solid bar runs from a past moment up to now,
+     a broken bar is something in progress, a ring is something that has not happened yet.
+   - .tag: an outlined label that names the time a verb group tells. */
+.hp{color:var(--pen);font-weight:600}
+[data-fx="pen"]{color:color-mix(in srgb,var(--pen) calc(var(--p) * 100%),var(--ink))}
+[data-fx="soft"]{color:color-mix(in srgb,#A9B3C7 calc((var(--p) - var(--q)) * 100%),var(--ink))}
+.role{position:relative;display:inline-block;line-height:1.15}
+.role .lab{position:absolute;left:.02em;top:100%;font-family:var(--head);font-weight:600;font-size:38px;line-height:1.3;color:var(--pen);white-space:nowrap}
+.verdict{font-family:var(--head);font-weight:600;font-size:46px;color:var(--pen);white-space:nowrap}
+.verdict .en,.note .en,.tag .en,.cap .en{font-weight:600}
+.tag{display:inline-block;justify-self:start;font-family:var(--head);font-weight:600;font-size:40px;line-height:1.25;color:var(--pen);
+  box-shadow:inset 0 0 0 3px var(--pen);border-radius:999px;padding:13px 30px 14px;white-space:nowrap}
+.fact{font-size:44px;line-height:1.4}
+.fact b{font-family:var(--head);font-weight:600}
+.keys b.th{font-family:var(--head);font-weight:600}
+.keys i{font-family:var(--serif);font-style:normal}
+
+.tl{position:relative;height:124px}
+.tl i{font-style:normal}
+.tl .axis{position:absolute;left:0;right:0;top:33px;height:6px;border-radius:3px;background:var(--line)}
+.tl .tick{position:absolute;top:8px;width:5px;height:56px;margin-left:-2px;border-radius:2px;background:var(--ink-soft)}
+.tl .tick b{position:absolute;top:62px;left:2px;transform:translateX(-50%);font-family:var(--head);font-weight:600;font-size:36px;line-height:1.3;color:var(--ink-soft);white-space:nowrap}
+.tl .tick b.en{font-family:var(--serif)}
+.tl .dot{position:absolute;top:15px;width:42px;height:42px;margin-left:-21px;border-radius:50%;background:var(--pen)}
+.tl .dot.open{background:var(--page);box-shadow:inset 0 0 0 8px var(--pen)}
+.tl .span{position:absolute;top:20px;height:32px;border-radius:16px;background:var(--pen)}
+.tl .span.going{top:25px;height:22px;border-radius:0;background:repeating-linear-gradient(90deg,var(--pen) 0 30px,transparent 30px 44px)}
+
+/* title */
+.sc-title .mega{font-size:172px;margin:10px 0 14px}
+.sc-title .legend.helpers{gap:76px}
+.sc-title .legend.helpers li{display:flex;flex-direction:column;font-size:40px;color:var(--ink-soft)}
+.sc-title .legend.helpers b{margin:0;font-size:52px;color:var(--ink)}
+.sc-title .legend.helpers b i{font-style:normal;color:var(--pen)}
+
+/* hook: two sentences with the same verb, each with what it says about now */
+.sc-hook .h{margin-bottom:34px}
+.pairs{display:grid;grid-template-columns:auto 1fr;column-gap:44px;row-gap:34px;align-items:center;margin-top:10px}
+.pairs .line{font-size:76px;line-height:1.5;white-space:nowrap}
+.pairs .tag{font-size:38px}
+.pairs .k[data-fx="ul"]{background-image:linear-gradient(var(--pen),var(--pen));background-size:calc(var(--p) * 100%) 6px}
+.sc-hook .slot{margin-top:40px}
+
+/* the parts of a verb group, one card a word */
+.parts{display:flex;gap:44px;align-items:flex-start}
+.part{min-width:400px}
+.part .w{font-size:150px;line-height:1.25}
+.part .w .mark{margin:0}
+.part .cap{font-size:40px;line-height:1.35;color:var(--ink-soft);margin-top:12px}
+.part .cap b{display:block;font-family:var(--head);font-weight:600;font-size:48px;color:var(--pen)}
+.proof{display:flex;align-items:baseline;gap:34px;margin-top:44px;font-size:68px;line-height:1.4}
+.proof i{font-style:normal;font-family:var(--head);font-size:44px;color:var(--ink-soft)}
+.proof .say{font-family:var(--head);font-weight:600;font-size:46px;color:var(--pen);margin-left:30px}
+.three{display:flex;align-items:center;gap:22px;margin-top:auto;font-size:44px}
+.three b{font-family:var(--serif);font-weight:600;font-size:52px;line-height:1.2;color:var(--pen);border:3px solid var(--pen);border-radius:14px;padding:12px 32px 14px}
+.three span{margin-right:14px}
+
+/* one sentence with a label under its verb group */
+.sc-sentence .sentence.sk{font-size:88px;line-height:1.95;margin-top:0}
+#will .sentence.sk{font-size:104px}
+#will .tl{width:1400px}
+#will p.fact{font-size:48px;margin-top:30px}
+#will .note{margin-top:auto}
+.sc-sentence .tl{width:1200px;margin-top:36px}
+.sc-sentence p.fact{margin-top:14px}
+.sc-sentence .note{margin-top:26px}
+
+/* two sentences, each beside its time line */
+.rows{display:grid;row-gap:38px;margin-top:6px}
+.row{display:grid;grid-template-columns:1010px 1fr;column-gap:56px;align-items:center}
+.row .s{font-size:72px;line-height:1.35;white-space:nowrap}
+.row .mean{font-family:var(--head);font-weight:600;font-size:44px;line-height:1.3;color:var(--pen);min-height:1.3em;margin-top:6px}
+.sc-rows .slot{margin-top:26px}
+.sc-rows .note{margin-top:auto}
+.sc-rows .keys{display:flex;gap:84px;margin-top:auto;font-size:44px}
+.sc-rows .keys span{display:flex;flex-direction:column;gap:6px}
+.sc-rows .keys b{font-family:var(--serif);font-weight:600;font-size:58px;color:var(--pen)}
+
+/* has been + -ing */
+.sc-combo .h{margin-bottom:30px}
+.sc-combo .s{font-size:68px;line-height:1.4;margin-bottom:34px}
+.sc-combo .part{min-width:0;width:520px}
+.sc-combo .part .w{font-size:124px}
+.sc-combo .part .cap{min-height:2.9em}
+.sc-combo .part .cap .en{line-height:inherit}
+.sc-combo .tl{width:1200px;margin-top:22px}
+.sc-combo .slot{margin-top:14px}
+
+/* three sentences to try */
+.trio{display:grid;grid-template-columns:auto 1fr;column-gap:44px;row-gap:40px;align-items:center;margin-top:8px}
+.trio .s{font-size:64px;line-height:1.4;white-space:nowrap}
+.sc-try .slot{margin-top:36px}
+.sc-try .note{margin-top:auto}
+
+/* summary: pattern, what it tells, an example */
+.sum{display:grid;row-gap:26px}
+.sum .r{display:grid;grid-template-columns:650px 1fr auto;align-items:baseline;column-gap:28px;padding-bottom:26px;border-bottom:2px solid var(--line)}
+.sum .pat{font-size:54px;line-height:1.3}
+.sum .pat .en{font-weight:600;color:var(--pen)}
+.sum .m{font-family:var(--head);font-weight:600;font-size:54px;line-height:1.3}
+.sum .ex{font-style:italic;font-size:46px;color:var(--ink-soft);text-align:right;white-space:nowrap}
+.sc-summary .h{margin-bottom:36px}
+.sc-summary .note{padding-top:20px}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+
+  <!-- title -->
+  <section class="scene sc-title" id="title">
+    <p class="lesson-no">บทที่ 6</p>
+    <h1 class="mega">กริยาช่วยบอกเวลา</h1>
+    <p class="sub">กริยาหลายคำ ดูคำแรก</p>
+    <ul class="legend helpers">
+      <li data-step="1" data-delay="300"><b class="en"><i>has</i> grown</b>จากอดีตถึงตอนนี้</li>
+      <li data-step="1" data-delay="700"><b class="en"><i>is</i> growing</b>กำลังเกิด</li>
+      <li data-step="1" data-delay="1100"><b class="en"><i>will</i> grow</b>ยังไม่เกิด</li>
+    </ul>
+  </section>
+
+  <!-- hook: the same verb, two times; the first word of the verb makes the difference -->
+  <section class="scene sc-hook" id="hook">
+    <h2 class="h">กริยาคำเดียวกัน แต่คนละเวลา</h2>
+    <div class="pairs">
+      <p class="en line" data-step="1">The town <span class="mark verb" data-fx="hl" data-step="1" data-word="has"><span data-fx="soft" data-step="3" data-word="คำสุดท้าย" data-out="4"><span class="k" data-fx="ul" data-step="9" data-word="has">has</span></span> built</span> a new hospital.</p>
+      <span class="tag" data-step="6" data-word="เสร็จ">ตอนนี้มีแล้ว</span>
+      <p class="en line" data-step="2">The town <span class="mark verb" data-fx="hl" data-step="2" data-word="will"><span data-fx="soft" data-step="3" data-word="คำสุดท้าย" data-out="4"><span class="k" data-fx="ul" data-step="9" data-word="will">will</span></span> build</span> a new hospital.</p>
+      <span class="tag" data-step="7" data-word="ยังไม่มี">ตอนนี้ยังไม่มี</span>
+    </div>
+    <div class="slot">
+      <span class="verdict" data-step="3" data-word="สร้าง" data-out="4">อ่านแค่คำสุดท้าย ได้ว่า สร้างโรงพยาบาล ทั้งสองประโยค</span>
+      <span class="think" data-step="4" data-out="6">ประโยคไหนบอกว่า ตอนนี้มีโรงพยาบาลใหม่แล้ว<i class="track"><i class="bar" data-fx="bar" data-step="5" data-dur="step"></i></i></span>
+      <span class="verdict" data-step="9">ตัวที่บอกเวลา คือคำแรก <span class="en">has</span> กับ <span class="en">will</span></span>
+    </div>
+    <p class="note" data-step="8">กริยาคำเดียวกัน บอกเวลาคนละอย่าง โจทย์ชอบถามตรงความต่างนี้</p>
+  </section>
+
+  <!-- the idea: a verb group, its last word and its first word -->
+  <section class="scene sc-group" id="group">
+    <h2 class="h">กริยาหลายคำ เรียกว่า กลุ่มกริยา</h2>
+    <div class="parts">
+      <div class="part">
+        <p class="en w"><span class="mark verb"><span data-fx="pen" data-step="2" data-word="คำแรก">has</span></span></p>
+        <p class="cap" data-step="2" data-word="กริยาช่วย"><b>คำแรก คือกริยาช่วย</b>บอกว่าเกิดเมื่อไหร่</p>
+      </div>
+      <div class="part">
+        <p class="en w"><span class="mark verb">built</span></p>
+        <p class="cap" data-step="1" data-word="ทำอะไร"><b>คำสุดท้าย</b>บอกว่าทำอะไร</p>
+      </div>
+    </div>
+    <p class="proof" data-step="3" data-word="is"><span class="en"><span class="hp">is</span> rising</span><i>กับ</i><span class="en"><span class="hp">was</span> rising</span><span class="say" data-step="4" data-word="คำที่เปลี่ยน">คำที่เปลี่ยนตามเวลา มีแค่คำแรก</span></p>
+    <div class="three" data-step="5"><span>กริยาช่วยที่ต้องรู้ 3 ตัว</span><b data-fx="pop" data-step="5" data-word="have">have / has</b><b data-fx="pop" data-step="5" data-word="be">be</b><b data-fx="pop" data-step="5" data-word="will">will</b></div>
+  </section>
+
+  <!-- helper 1: have / has + third form -->
+  <section class="scene sc-sentence" id="have">
+    <h2 class="h">ตัวที่ 1 <span class="en">have / has</span> + กริยาช่อง 3</h2>
+    <p class="en sentence sk" data-step="1">The town <span class="role"><span class="mark verb" data-fx="hl" data-step="2" data-word="has"><span class="hp">has</span> grown</span><small class="lab" data-step="2" data-word="ตั้งแต่">จากอดีตถึงตอนนี้</small></span> <span data-fx="ul" data-step="6" data-word="since">since 1990</span>.</p>
+    <div class="tl" data-step="2" data-word="ตั้งแต่">
+      <i class="axis"></i>
+      <i class="tick" style="left:18%"><b>1990</b></i>
+      <i class="tick" style="left:78%"><b>ตอนนี้</b></i>
+      <i class="span" style="left:18%;width:60%" data-fx="bar" data-step="2" data-word="ตั้งแต่" data-dur="900"></i>
+    </div>
+    <p class="fact" data-step="3" data-word="has"><span class="en hp">has</span> รูปปัจจุบัน + <b>ช่อง 3</b> เกิดไปแล้ว = เริ่มในอดีต ยังจริงหรือยังมีผลถึงตอนนี้</p>
+    <div class="keys">
+      <span data-step="4"><b class="th">ช่อง 3 ส่วนใหญ่</b><i>opened, changed, moved</i>เหมือนรูปอดีต ลงท้าย -ed</span>
+      <span data-step="5"><b class="th">ช่อง 3 ที่เปลี่ยนรูปเอง</b><i>been, risen, grown, become,</i><i>built, made, found, begun</i></span>
+      <span data-step="6"><b class="th">คำที่มักมาคู่กัน</b><i>since, for, already,</i><i>so far, recently</i></span>
+    </div>
+  </section>
+
+  <!-- one word against a group: finished, or up to now -->
+  <section class="scene sc-rows" id="contrast">
+    <h2 class="h">จบไปแล้ว หรือมาถึงตอนนี้</h2>
+    <div class="rows">
+      <div class="row" data-step="1">
+        <div>
+          <p class="en s">Prices <span class="mark verb">rose</span> <span data-fx="ul" data-step="6" data-word="in">in 1990</span>.</p>
+          <p class="mean"><span data-step="6" data-word="จบ">กริยาคำเดียว จบในปี 1990</span></p>
+        </div>
+        <div class="tl">
+          <i class="axis"></i>
+          <i class="tick" style="left:20%"><b>1990</b></i>
+          <i class="tick" style="left:80%"><b>ตอนนี้</b></i>
+          <i class="dot" style="left:20%" data-fx="pop" data-step="6" data-word="จบ"></i>
+        </div>
+      </div>
+      <div class="row" data-step="2">
+        <div>
+          <p class="en s">Prices <span class="mark verb"><span data-fx="pen" data-step="5" data-word="have">have</span> risen</span> <span data-fx="ul" data-step="5" data-word="ตั้งแต่">since 1990</span>.</p>
+          <p class="mean"><span data-step="5" data-word="ตั้งแต่">ขึ้นตั้งแต่ปี 1990 มาจนถึงตอนนี้</span></p>
+        </div>
+        <div class="tl">
+          <i class="axis"></i>
+          <i class="tick" style="left:20%"><b>1990</b></i>
+          <i class="tick" style="left:80%"><b>ตอนนี้</b></i>
+          <i class="span" style="left:20%;width:60%" data-fx="bar" data-step="5" data-word="ตั้งแต่" data-dur="900"></i>
+        </div>
+      </div>
+    </div>
+    <div class="slot">
+      <span class="think" data-step="3" data-out="5">ประโยคไหนพูดถึงตอนนี้ด้วย<i class="track"><i class="bar" data-fx="bar" data-step="4" data-dur="step"></i></i></span>
+    </div>
+    <p class="note" data-step="7"><span class="en">since</span> แปลว่า ตั้งแต่ ลากเวลามาถึงตอนนี้ จึงมาคู่กับ <span class="en">have / has</span></p>
+  </section>
+
+  <!-- helper 2: be + -ing -->
+  <section class="scene sc-rows" id="be">
+    <h2 class="h">ตัวที่ 2 <span class="en">be</span> + กริยา <span class="en">-ing</span></h2>
+    <div class="rows">
+      <div class="row" data-step="1">
+        <div>
+          <p class="en s">The river <span class="mark verb"><span class="hp">is</span> rising</span>.</p>
+          <p class="mean"><span data-step="2" data-word="กำลัง">กำลังขึ้นอยู่ ตอนนี้</span></p>
+        </div>
+        <div class="tl">
+          <i class="axis"></i>
+          <i class="tick" style="left:76%"><b>ตอนนี้</b></i>
+          <i class="span going" style="left:67%;width:18%" data-fx="bar" data-step="2" data-word="กำลัง" data-dur="700"></i>
+        </div>
+      </div>
+      <div class="row" data-step="3" data-word="was">
+        <div>
+          <p class="en s">The river <span class="mark verb"><span class="hp">was</span> rising</span>.</p>
+          <p class="mean"><span data-step="6" data-word="ตอนนั้น">กำลังขึ้นอยู่ ตอนนั้น</span></p>
+        </div>
+        <div class="tl">
+          <i class="axis"></i>
+          <i class="tick" style="left:24%" data-step="6" data-word="ตอนนั้น"><b>ตอนนั้น</b></i>
+          <i class="tick" style="left:76%"><b>ตอนนี้</b></i>
+          <i class="span going" style="left:15%;width:18%" data-fx="bar" data-step="6" data-word="ตอนนั้น" data-dur="700"></i>
+        </div>
+      </div>
+    </div>
+    <div class="slot">
+      <span class="think" data-step="5" data-out="6">เปลี่ยนคำแรกเป็น was แปลว่าอะไร<i class="track"><i class="bar" data-fx="bar" data-step="5" data-dur="step"></i></i></span>
+    </div>
+    <div class="keys">
+      <span data-step="7" data-word="rising"><b class="en">-ing</b>กำลังเกิด ยังไม่จบ</span>
+      <span data-step="7" data-word="is"><b class="en">is, are</b>ตอนนี้</span>
+      <span data-step="7" data-word="was"><b class="en">was, were</b>ตอนนั้น ในอดีต</span>
+    </div>
+  </section>
+
+  <!-- helper 3: will + plain verb -->
+  <section class="scene sc-sentence" id="will">
+    <h2 class="h">ตัวที่ 3 <span class="en">will</span> + กริยารูปธรรมดา</h2>
+    <p class="en sentence sk" data-step="1">The river <span class="role"><span class="mark verb" data-fx="hl" data-step="2" data-word="will"><span class="hp">will</span> rise</span><small class="lab" data-step="2" data-word="ยังไม่เกิด">ยังไม่เกิด</small></span> <span data-fx="ul" data-step="2" data-word="ยังไม่เกิด">next week</span>.</p>
+    <div class="tl" data-step="2" data-word="จะ">
+      <i class="axis"></i>
+      <i class="tick" style="left:40%"><b>ตอนนี้</b></i>
+      <i class="tick" style="left:78%"><b class="en">next week</b></i>
+      <i class="dot open" style="left:78%" data-fx="pop" data-step="2" data-word="ยังไม่เกิด"></i>
+    </div>
+    <p class="fact" data-step="0" data-word="ธรรมดา">หลัง <span class="en hp">will</span> เป็นกริยารูปธรรมดา: <span class="en">rise</span> ไม่เติม <span class="en">-s, -ed, -ing</span></p>
+    <p class="note" data-step="3">เห็น <span class="en">will</span> ในบทความ = ตอนที่เขียน เรื่องนั้นยังไม่เกิด</p>
+  </section>
+
+  <!-- the two together: has / have been + -ing -->
+  <section class="scene sc-combo" id="combo">
+    <h2 class="h"><span class="en">has / have been</span> + <span class="en">-ing</span> คือสองแบบรวมกัน</h2>
+    <p class="en s" data-step="1">The river <span class="mark verb">has been rising</span> <span data-fx="ul" data-step="6" data-word="ตั้งแต่">since Monday</span>.</p>
+    <div class="parts" data-step="2">
+      <div class="part">
+        <p class="en w"><span class="mark verb"><span data-fx="pen" data-step="2" data-word="has">has</span></span></p>
+        <p class="cap" data-step="5" data-word="จากอดีต"><b>จากอดีตถึงตอนนี้</b>แบบที่ 1</p>
+      </div>
+      <div class="part">
+        <p class="en w"><span class="mark verb">been</span></p>
+        <p class="cap" data-step="7" data-word="ช่องสาม"><b>ช่อง 3 ของ be</b>เชื่อมสองแบบ</p>
+      </div>
+      <div class="part">
+        <p class="en w"><span class="mark verb">rising</span></p>
+        <p class="cap" data-step="5" data-word="กำลังเกิด"><b>กำลังเกิด</b>แบบที่ 2</p>
+      </div>
+    </div>
+    <div class="tl">
+      <i class="axis"></i>
+      <i class="tick" style="left:18%"><b class="en">Monday</b></i>
+      <i class="tick" style="left:78%"><b>ตอนนี้</b></i>
+      <i class="span going" style="left:18%;width:64%" data-fx="bar" data-step="6" data-word="ตั้งแต่" data-dur="900"></i>
+    </div>
+    <div class="slot">
+      <span class="think" data-step="3" data-out="5"><span><span class="en">has</span> บอกอะไร <span class="en">rising</span> บอกอะไร</span><i class="track"><i class="bar" data-fx="bar" data-step="4" data-dur="step"></i></i></span>
+      <span class="verdict" data-step="6">ขึ้นมาตั้งแต่วันจันทร์ และตอนนี้ก็ยังขึ้นอยู่</span>
+    </div>
+  </section>
+
+  <!-- the learner tries three sentences -->
+  <section class="scene sc-try" id="try">
+    <h2 class="h">ลองเอง บอกเวลาของแต่ละกลุ่มกริยา</h2>
+    <div class="trio">
+      <p class="en s" data-step="1">Visitor numbers <span class="mark verb" data-fx="hl" data-step="5" data-word="have"><span data-fx="pen" data-step="5" data-word="have">have</span> grown</span> since 2015.</p>
+      <span class="tag" data-step="5" data-word="จาก">จากอดีตถึงตอนนี้</span>
+      <p class="en s" data-step="2">Workers <span class="mark verb" data-fx="hl" data-step="6" data-word="are"><span data-fx="pen" data-step="6" data-word="are">are</span> building</span> a second hall.</p>
+      <span class="tag" data-step="6" data-word="กำลัง">กำลังเกิดอยู่</span>
+      <p class="en s" data-step="3">It <span class="mark verb" data-fx="hl" data-step="7" data-word="will"><span data-fx="pen" data-step="7" data-word="will">will</span> open</span> next May.</p>
+      <span class="tag" data-step="7" data-word="ยัง">ยังไม่เกิด</span>
+    </div>
+    <div class="slot">
+      <span class="think" data-step="4" data-out="5">หากลุ่มกริยา แล้วดูคำแรก<i class="track"><i class="bar" data-fx="bar" data-step="4" data-dur="step"></i></i></span>
+    </div>
+    <p class="note" data-step="8">ดูแค่คำแรกของกลุ่ม ก็รู้เวลาแล้ว</p>
+  </section>
+
+  <!-- summary -->
+  <section class="scene sc-summary" id="summary">
+    <h2 class="h">เจอกริยาหลายคำ ดูคำแรก</h2>
+    <div class="sum">
+      <div class="r" data-step="1"><span class="pat"><span class="en">have / has</span> + ช่อง 3</span><span class="m">จากอดีตถึงตอนนี้</span><span class="en ex">has grown</span></div>
+      <div class="r" data-step="2"><span class="pat"><span class="en">be</span> + <span class="en">-ing</span></span><span class="m">กำลังเกิด</span><span class="en ex">is rising, was rising</span></div>
+      <div class="r" data-step="3"><span class="pat"><span class="en">will</span> + กริยารูปธรรมดา</span><span class="m">ยังไม่เกิด</span><span class="en ex">will rise</span></div>
+      <div class="r" data-step="4"><span class="pat"><span class="en">has / have been</span> + <span class="en">-ing</span></span><span class="m">กำลังเกิด ต่อเนื่อง<br>จากอดีตถึงตอนนี้</span><span class="en ex">has been rising</span></div>
+    </div>
+    <p class="note" data-step="5">เจอกริยาหลายคำเมื่อไหร่ ดูคำแรกก่อน มันบอกเวลา</p>
+  </section>
+
+</div>
+<script src="timeline.js"></script>
+<script src="../engine.js"></script>
+</body>
+</html>

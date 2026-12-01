@@ -193,7 +193,7 @@ describe('Paxa answers 402 during a paid build', () => {
     mediaBefore = listing(SITE_MEDIA);
     lesson = makeLesson('zz-buildtest-402', [{ say: text }]);
     stub = await startStub(() => ({ status: 402, body: { error: { code: 'insufficient_credits', message: 'Not enough credits' } } }));
-    run = await runBuild([lesson.name, '--no-video'], { PAXA_API_URL: stub.url });
+    run = await runBuild([lesson.name, '--final', '--no-video'], { PAXA_API_URL: stub.url });
   }, { timeout: 60000 });
 
   after(async () => {
@@ -237,7 +237,7 @@ describe('paid full build of a tiny lesson, with Paxa stubbed', () => {
       headers: { 'x-credits-charged': '2.5' },
       body: { audio: tone.stdout.toString('base64'), timing: { spans: [{ text: 'ประโยค', start: 0.05, end: 0.3 }] } },
     }));
-    run = await runBuild([lesson.name], { PAXA_API_URL: stub.url, SITE_MEDIA_DIR: lesson.media });
+    run = await runBuild([lesson.name, '--final'], { PAXA_API_URL: stub.url, SITE_MEDIA_DIR: lesson.media });
   }, { timeout: 180000 });
 
   after(async () => {
@@ -425,7 +425,7 @@ describe('a finished build without a Paxa key', () => {
     mediaBefore = listing(SITE_MEDIA);
     lesson = makeLesson('zz-buildtest-nokey', [{ think: 0.3 }]);
     // An empty variable counts as set, so the key in video/.env is not used.
-    run = await runBuild([lesson.name], { PAXA_API_KEY: '', SITE_MEDIA_DIR: lesson.media });
+    run = await runBuild([lesson.name, '--final'], { PAXA_API_KEY: '', SITE_MEDIA_DIR: lesson.media });
   }, { timeout: 180000 });
 
   after(() => lesson.remove());
@@ -466,7 +466,7 @@ describe('the voice service cannot be reached during a paid build', () => {
   before(async () => {
     lesson = makeLesson('zz-buildtest-offline', [{ say: text }]);
     // Nothing listens on port 1 of this machine, so the request fails at once.
-    run = await runBuild([lesson.name, '--no-video'], { PAXA_API_URL: 'http://127.0.0.1:1/v1/tts' });
+    run = await runBuild([lesson.name, '--final', '--no-video'], { PAXA_API_URL: 'http://127.0.0.1:1/v1/tts' });
   }, { timeout: 60000 });
 
   after(() => lesson.remove());
@@ -477,5 +477,103 @@ describe('the voice service cannot be reached during a paid build', () => {
     assert.match(run.output, /no clip was published/i);
     assert.doesNotMatch(run.output, /^\s+at .+:\d+:\d+\)?\s*$/m, 'a stack trace is not a clear message');
     for (const file of cachedFiles(paxaCacheKey(text))) assert.ok(!fs.existsSync(file), `${file} should not exist`);
+  });
+});
+
+// A finished build spends credits and publishes, so it is never the default.
+describe('a build that does not say what kind it is', () => {
+  let lesson, stub, run, mediaBefore;
+
+  before(async () => {
+    mediaBefore = listing(SITE_MEDIA);
+    lesson = makeLesson('zz-buildtest-nomode', [{ say: 'ประโยคทดสอบ ไม่ได้บอกชนิดของการสร้าง' }]);
+    stub = await startStub(() => ({ status: 500, body: { error: 'a build with no mode must not call the voice service' } }));
+    run = await runBuild([lesson.name], { PAXA_API_URL: stub.url, SITE_MEDIA_DIR: lesson.media });
+  }, { timeout: 60000 });
+
+  after(async () => {
+    lesson.remove();
+    await stub.close();
+  });
+
+  test('is refused with the usage line that names --draft, --preview and --final', () => {
+    assert.equal(run.code, 1, run.output);
+    assert.match(run.output, /usage: node build\.mjs/i);
+    for (const mode of ['--draft', '--preview', '--final']) assert.ok(run.output.includes(mode), mode + ' is not named');
+  });
+
+  test('asks the voice service for nothing and writes nothing', () => {
+    assert.equal(stub.requests.length, 0);
+    assert.ok(!fs.existsSync(path.join(lesson.out, 'report.json')), 'a report was written');
+    assert.ok(!fs.existsSync(lesson.media), 'something was published');
+    assert.deepEqual(listing(SITE_MEDIA), mediaBefore);
+  });
+
+  test('--final together with --draft is refused too', async () => {
+    const both = await runBuild([lesson.name, '--final', '--draft'], { PAXA_API_URL: stub.url, SITE_MEDIA_DIR: lesson.media });
+    assert.equal(both.code, 1, both.output);
+    assert.match(both.output, /usage: node build\.mjs/i);
+    assert.equal(stub.requests.length, 0);
+  });
+});
+
+// ---------- S3: --stills=auto ----------
+// Two scenes of think beats only: nothing is spoken, so no voice service and no network.
+const TWO_SCENES = `<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><title>build test</title></head>
+<body>
+<div class="stage" id="stage">
+  <section class="scene" id="one"><p data-step="0" style="position:absolute;left:0;top:0;margin:0;width:400px;height:40px">one</p></section>
+  <section class="scene" id="two"><p data-step="0" style="position:absolute;left:0;top:0;margin:0;width:400px;height:40px">two</p></section>
+</div>
+<script src="timeline.js"></script>
+<script src="../engine.js"></script>
+</body></html>
+`;
+
+describe('stills chosen by the build', () => {
+  let lesson, run, stills;
+
+  before(async () => {
+    lesson = makeLesson('zz-buildtest-stills', [{ think: 0.4 }]);
+    fs.writeFileSync(path.join(lesson.dir, 'script.json'), JSON.stringify({ id: lesson.name, title: 'build test', scenes: [
+      { id: 'one', steps: [{ think: 0.4 }] },
+      { id: 'two', steps: [{ think: 0.3 }, { think: 0.5 }] },
+    ] }));
+    fs.writeFileSync(path.join(lesson.dir, 'index.html'), TWO_SCENES);
+    run = await runBuild([lesson.name, '--draft', '--no-video', '--stills=auto'], { SITE_MEDIA_DIR: lesson.media });
+    stills = path.join(lesson.out, 'stills');
+  }, { timeout: 120000 });
+
+  after(() => lesson.remove());
+
+  test('--stills=auto takes one still at the end of every scene and one in every think beat', () => {
+    assert.equal(run.code, 0, run.output);
+    const files = fs.readdirSync(stills).filter((f) => /^t[\d.]+\.jpg$/.test(f));
+    assert.equal(files.length, 5, files.join(', ')); // 2 scene ends + 3 think beats
+    const printed = run.stdout.split(/\r?\n/).filter((l) => l.startsWith('still '));
+    assert.equal(printed.length, 5, run.stdout);
+    // LEAD 0.7, THINK_GAP 0.35, TAIL 0.6: the beat of scene one runs 0.7 to 1.1 and the scene ends at 2.05;
+    // the beats of scene two run 2.75 to 3.05 and 3.4 to 3.9, and it ends at 4.85.
+    const expected = [0.9, 1.35, 2.9, 3.65, 4.15]; // middle of each beat, and 0.7 s before each scene ends
+    const times = printed.map((l) => +/[\\/]t([\d.]+)\.jpg/.exec(l)[1]);
+    times.forEach((t, i) => assert.ok(Math.abs(t - expected[i]) <= 0.06, `still ${i + 1} was taken at ${t} s, expected about ${expected[i]} s`));
+    assert.equal(printed.filter((l) => / think$/.test(l)).length, 3, 'each think beat is named: ' + printed.join(' | '));
+    assert.ok(printed.some((l) => / one end$/.test(l)) && printed.some((l) => / two end$/.test(l)), 'each scene end is named: ' + printed.join(' | '));
+  });
+
+  test('and puts them on one contact sheet', () => {
+    const sheets = fs.readdirSync(stills).filter((f) => /^sheet-\d+\.jpg$/.test(f));
+    assert.deepEqual(sheets, ['sheet-1.jpg']);
+    assert.ok(fs.statSync(path.join(stills, 'sheet-1.jpg')).size > 5000, 'the sheet is an image');
+    assert.match(run.stdout, /^sheet .*sheet-1\.jpg/m);
+  });
+
+  test('a list of times still works, without a sheet, and replaces the stills of the run before', async () => {
+    // the stills and the sheet of the run before are still in the folder: a new run must clear them
+    assert.ok(fs.existsSync(path.join(stills, 'sheet-1.jpg')));
+    const listed = await runBuild([lesson.name, '--draft', '--no-video', '--stills=0.5,2'], { SITE_MEDIA_DIR: lesson.media });
+    assert.equal(listed.code, 0, listed.output);
+    assert.deepEqual(fs.readdirSync(stills).sort(), ['t0000.5.jpg', 't0002.0.jpg'], 'only the stills asked for, named so that they sort by time');
   });
 });

@@ -1,0 +1,33 @@
+{
+  "lesson": "lesson-06",
+  "draft": false,
+  "sourceHash": "74751d0f3a5298c01edeb8a8147a723b9b89f05c39229eb09d27f0ea782e10b4",
+  "sharedHash": "63a6cb8a0eca265a4989d9183a81c8cce8d7cfad4989e00160f1ba592c7a719b",
+  "voices": {
+    "th": {
+      "provider": "paxa",
+      "name": "voice_e515f5c4c8044bb9b17618976c47efc6"
+    },
+    "en": {
+      "provider": "edge",
+      "name": "en-GB-SoniaNeural"
+    }
+  },
+  "duration": 342.936,
+  "scenes": [
+    "title",
+    "hook",
+    "group",
+    "have",
+    "contrast",
+    "be",
+    "will",
+    "combo",
+    "try",
+    "summary"
+  ],
+  "warnings": [],
+  "newSentences": 51,
+  "creditsCharged": 39.32,
+  "builtAt": "2026-12-01T16:46:18.888Z"
+}

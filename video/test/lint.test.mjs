@@ -11,7 +11,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, FIXTURES, getBrowser, closeBrowser } from './helpers.mjs';
-import { RULES, lintLesson, gatherLesson, findLessonPages, lintSite, courseLessons, draftLine, RELEASE_THAI_PROVIDER } from '../lint.mjs';
+import { RULES, lintLesson, gatherLesson, findLessonPages, lintSite, courseLessons, draftLine, voiceProblem, RELEASE_THAI_PROVIDER } from '../lint.mjs';
 
 after(closeBrowser);
 
@@ -98,10 +98,13 @@ const BREAKS = [
   ['gap-key', 'the keyed word is not in the passage', (d) => { d.questions[1].answer = 'chain'; }, /g1.*chain/],
   ['gap-key', 'the keyed word is only part of a longer word in the passage', (d) => { d.questions[1].answer = 'pedal'; }, /g1.*pedal/],
   ['gap-key', 'a gap question has no data-answer', (d) => { d.questions[1].answer = ''; }, /g1/],
-  ['gap-key', 'data-ref names nothing inside a passage', (d) => { d.questions[1].ref = { id: 'ev-zz', text: null }; }, /ev-zz/],
   ['gap-key', 'the data-ref element does not hold the answer', (d) => { d.questions[1].ref.text = 'Riders pushed it along the ground'; }, /ev-g1/],
 
   ['quotes', 'an explanation quotes words the passage does not have', (d) => { d.questions[1].quotes = ['pedals were removed']; }, /g1.*pedals were removed/],
+
+  ['evidence', 'a choice question points at evidence that is not in the passage', (d) => { d.questions[0].ref = { id: 'ev-nope', text: null }; }, /question "a1".*ev-nope/],
+  ['evidence', 'a question has evidence, but its screen does not show the passage', (d) => { d.questions[1].usesPassage = false; }, /question "g1".*does not show the passage/],
+  ['evidence', 'a gap question points at evidence that is not in the passage', (d) => { d.questions[1].ref = { id: 'ev-out', text: null }; }, /question "g1".*ev-out/],
 
   ['shape', 'the clip is shorter than 4 minutes', (d) => setLength(d, 239), /239/],
   ['shape', 'the clip is longer than 6.5 minutes', (d) => setLength(d, 391), /391/],
@@ -143,6 +146,7 @@ describe('what the rules must allow', () => {
     ['gap-key: only a data-accept form is in the passage', (d) => { d.questions[1].answer = 'pedal'; d.questions[1].accept = ['treadle', 'Pedals']; }],
     ['gap-key: a two-word answer', (d) => { d.questions[1].answer = 'the  ground'; d.questions[1].ref = null; }],
     ['gap-key: a question without data-ref', (d) => { d.questions[1].ref = null; }],
+    ['evidence: a choice question whose evidence is in the passage', (d) => { d.questions[0].ref = { id: 'ev-a1', text: 'Riders pushed it along the ground' }; }],
     ['shape: a clip of exactly 4 minutes', (d) => setLength(d, 240)],
     ['shape: a clip of exactly 6.5 minutes', (d) => setLength(d, 390)],
     ['report: lengths that differ by less than the tolerance', (d) => { d.clipDuration = 300.15; d.videoDuration = 300.45; }],
@@ -298,6 +302,7 @@ describe('lesson 1 as published', () => {
     const c3 = data.questions.find((q) => q.id === 'c3');
     assert.deepEqual([c3.kind, c3.answer, c3.accept, c3.hasWhy], ['gap', 'pedals', [], true]);
     assert.deepEqual(c3.ref, { id: 'ev-c3', text: 'Pedals were added in the 1860s, which made the machine faster' });
+    assert.deepEqual([c3.usesPassage, a1.usesPassage], [true, false], 'whether the question\'s screen shows the passage');
     assert.equal(data.passages.length, 1);
     assert.match(data.passages[0], /^In the early 1800s, .* popular with ordinary people\.$/);
     assert.deepEqual([data.hasScoreNum, data.hasMarkDone, data.hasReset], [true, true, true]);
@@ -323,7 +328,7 @@ describe('a test page with mistakes in its screens and questions', () => {
   before(async () => { problems = lintLesson(await read(BROKEN, '91-broken-questions.html')); });
 
   test('fails the rules about the page, its screens and its questions, and no other', () => {
-    assert.deepEqual(failed(problems), ['choice-key', 'gap-key', 'page', 'question-ids', 'quotes', 'screens'], messages(problems));
+    assert.deepEqual(failed(problems), ['choice-key', 'evidence', 'gap-key', 'page', 'question-ids', 'quotes', 'screens'], messages(problems));
   });
 
   test('every mistake is reported, and nothing else', () => {
@@ -339,7 +344,8 @@ describe('a test page with mistakes in its screens and questions', () => {
       ['choice-key', /^question "a1": data-answer "ng" is not one of its buttons \("t", "f"\)$/],
       ['gap-key', /^question "g1": "pedal" is not a whole word of the passage$/],
       ['gap-key', /^question "g1": the data-ref element "ev-pedals" does not hold "pedal"$/],
-      ['gap-key', /^question "g2": data-ref "ev-outside" is not an element inside a passage$/],
+      ['evidence', /^question "g2": data-ref "ev-outside" is not an element inside a passage$/],
+      ['evidence', /^question "a1": data-ref "ev-nowhere" is not an element inside a passage$/],
       ['quotes', /^question "g2": the explanation quotes "the chain came first", which is not in a passage$/],
     ]);
   });
@@ -403,7 +409,7 @@ describe('the lesson pages of a project', () => {
 
   test('are linted one by one, in order', async () => {
     const results = await lintSite({ root: BROKEN, browser: await getBrowser() });
-    assert.deepEqual(results.map((r) => [r.page, r.lesson, r.problems.length]), [['91-broken-questions', '91', 13], ['92-broken-clip', '92', 12]]);
+    assert.deepEqual(results.map((r) => [r.page, r.lesson, r.problems.length]), [['91-broken-questions', '91', 14], ['92-broken-clip', '92', 12]]);
     assert.deepEqual(await lintSite({ root: CONTROL, browser: await getBrowser() }), [{ page: '90-control', lesson: '90', problems: [], released: true, clip: null }]);
   });
 });
@@ -430,8 +436,36 @@ describe('what check.mjs says about a lesson that is not released for good', () 
   test('the pages of a project carry what the line needs', async () => {
     const [lesson1] = (await lintSite({ root: ROOT, browser: await getBrowser() })).filter((r) => r.lesson === '01');
     assert.equal(lesson1.released, true);
-    assert.deepEqual(Object.keys(lesson1.clip), ['draft', 'voice', 'seconds']);
+    assert.deepEqual(Object.keys(lesson1.clip), ['draft', 'voice', 'name', 'seconds']);
     assert.equal(lesson1.clip.draft, false);
+  });
+});
+
+// Every released lesson is narrated by the same voice: check.mjs prints this as a problem of the site.
+describe('one Thai voice across the released lessons', () => {
+  const lesson = (page, name, extra = {}) => ({ page, released: true, clip: { draft: false, voice: 'paxa', name, seconds: 370 }, ...extra });
+
+  test('lessons that share a voice are no problem', () => {
+    assert.equal(voiceProblem([lesson('01-a', 'voice_1'), lesson('02-b', 'voice_1')]), null);
+  });
+
+  test('two voices are a problem that names each voice and its pages', () => {
+    const message = voiceProblem([lesson('01-a', 'voice_1'), lesson('02-b', 'voice_1'), lesson('03-c', 'thongek')]);
+    assert.match(message, /voice_1 \(01-a, 02-b\)/);
+    assert.match(message, /thongek \(03-c\)/);
+  });
+
+  test('a lesson that is not released, a draft clip and a practice lesson with no clip are left out', () => {
+    assert.equal(voiceProblem([
+      lesson('01-a', 'voice_1'),
+      lesson('05-e', 'th-TH-NiwatNeural', { released: false }),
+      { page: '06-f', released: true, clip: { draft: true, voice: 'edge', name: 'th-TH-NiwatNeural', seconds: 280 } },
+      { page: '90-p', released: true, clip: null },
+    ]), null);
+  });
+
+  test('the released lessons of the real site share one voice', async () => {
+    assert.equal(voiceProblem(await lintSite({ root: ROOT, browser: await getBrowser() })), null);
   });
 });
 
@@ -452,11 +486,11 @@ describe('node check.mjs --lint-only', () => {
   test('prints every problem as "LINT <page> <rule>: <message>" and exits 1', { skip: nested }, () => {
     const run = check('--root=' + BROKEN);
     assert.equal(run.status, 1, run.stdout + run.stderr);
-    assert.equal(run.lint.length, 25, run.stdout);
+    assert.equal(run.lint.length, 26, run.stdout);
     assert.ok(run.lint.includes('LINT 91-broken-questions screens: screen 3 has no data-screen'), run.stdout);
     assert.ok(run.lint.includes('LINT 92-broken-clip voice: the Thai voice is "edge"; a published lesson uses "paxa"'), run.stdout);
     for (const line of run.lint) assert.match(line, /^LINT 9[12]-broken-[a-z]+ [a-z-]+: \S/);
-    assert.match(run.stdout, /^lint: 25 problem\(s\) in 2 of 2 lesson page\(s\)$/m);
+    assert.match(run.stdout, /^lint: 26 problem\(s\) in 2 of 2 lesson page\(s\)$/m);
   });
 
   test('exits 0 and prints no LINT line when no page has a problem', { skip: nested }, () => {

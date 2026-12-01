@@ -88,7 +88,7 @@ test('course.js lists weeks 0 to 12 with 46 lessons, and every released lesson h
   assert.deepEqual(perWeek, [0, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 2]);
   assert.equal(new Set(practice).size, practice.length, 'practice ids are unique');
   for (const week of course.weeks) assert.ok(week.items.some((i) => i.type === 'practice'), `week ${week.n} has a practice task`);
-  assert.deepEqual(lessons.filter((l) => l.released).map((l) => l.id), ['01', '02', '03', '04']);
+  assert.deepEqual(lessons.filter((l) => l.released).map((l) => l.id), ['01', '02', '03', '04', '05', '06', '07', '08']);
   assert.deepEqual(lessons.filter((l) => l.draft).map((l) => l.id), [], 'no listed lesson is a draft: every clip has the final voice');
   for (const l of lessons) {
     assert.equal(typeof l.released, 'boolean', `lesson ${l.id}: released is true or false`);
@@ -122,10 +122,12 @@ test('the home page draws 13 week groups and 46 lessons, and links only the less
   assert.deepEqual(seen.weeks, ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']);
   assert.equal(seen.lessons.length, 46);
   assert.equal(new Set(seen.lessons).size, 46);
-  assert.deepEqual(seen.links, [LESSON_1, 'lessons/02-sentence-skeleton.html', 'lessons/03-skim-scan-keywords.html', 'lessons/04-gap-fill.html']);
-  assert.equal(seen.locked.length, 42);
+  assert.deepEqual(seen.links, [LESSON_1, 'lessons/02-sentence-skeleton.html', 'lessons/03-skim-scan-keywords.html', 'lessons/04-gap-fill.html',
+    'lessons/05-present-past-simple.html', 'lessons/06-perfect-continuous-future.html',
+    'lessons/07-subject-verb-agreement.html', 'lessons/08-true-false-not-given.html']);
+  assert.equal(seen.locked.length, 38);
   assert.ok(seen.locked.every((l) => l.state === 'ยังไม่เปิด' && !l.link), 'lessons not released say so and are not links');
-  assert.equal(seen.locked[0].title, 'present และ past simple');
+  assert.equal(seen.locked[0].title, 'คำนาม พหูพจน์ a an the');
   assert.equal(seen.practice, 13, 'one practice task with a checkbox in each week');
   assert.deepEqual(await openWeeks(page), ['1'], 'the week of the lesson to study next is the open one');
   assert.deepEqual(seen.scripts, ['assets/course.js|', 'assets/app.js|', 'assets/home.js|'], 'plain script tags, in this order');
