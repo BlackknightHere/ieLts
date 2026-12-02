@@ -1,11 +1,11 @@
-// The home page: the course list drawn from course.js with the state of each lesson, the one
-// continue button, the log of scores from real test papers, and the backup file.
-// No network calls: everything works when the files are opened straight from disk.
+// The home page: the course list drawn from course.js (the pretest, then four stages) with the
+// state of each lesson, the one continue button, the log of scores from real test papers, and
+// the backup file. No network calls: everything works when the files are opened straight from disk.
 (function () {
   const course = window.COURSE;
   const progress = window.IELTS; // readLesson and rightCount, from app.js
-  const weeksBox = document.getElementById('weeks');
-  if (!course || !Array.isArray(course.weeks) || !progress || !weeksBox) return;
+  const stagesBox = document.getElementById('stages');
+  if (!course || !Array.isArray(course.stages) || !progress || !stagesBox) return;
 
   const PREFIX = 'ielts.'; // every stored key of this site starts with this
   const plain = (o) => !!o && typeof o === 'object' && !Array.isArray(o);
@@ -60,7 +60,7 @@
 
   // ---- lessons, their state, and the lesson to study next ----
   const lessons = [];
-  course.weeks.forEach((week) => week.items.forEach((item) => { if (item.type === 'lesson') lessons.push({ item, week }); }));
+  course.stages.forEach((stage) => stage.items.forEach((item) => { if (item.type === 'lesson') lessons.push({ item, stage }); }));
   const numberOf = (item) => Number(item.id);
   const pageOf = (item) => 'lessons/' + item.slug + '.html';
   // The step-by-step page stores its position as soon as it is opened. Only the current shape
@@ -80,14 +80,17 @@
     const released = lessons.filter((l) => l.item.released);
     if (!released.length) return null;
     const next = released.find((l) => stateOf(l.item).kind !== 'done');
-    return { item: (next || released[0]).item, week: (next || released[0]).week, allDone: !next };
+    return { ...(next || released[0]), allDone: !next };
   };
   const ticks = () => { const stored = read(PREFIX + 'practice'); return plain(stored) ? stored : {}; };
-  const weekState = (week, ticked) => {
-    const inWeek = week.items.filter((i) => i.type === 'lesson');
-    if (inWeek.length && !inWeek.some((i) => i.released)) return 'ยังไม่เปิด';
-    const done = week.items.filter((i) => (i.type === 'lesson' ? stateOf(i).kind === 'done' : ticked[i.id] === true)).length;
-    return 'เสร็จ ' + done + ' จาก ' + week.items.length;
+  // "บทที่ 1 ถึง 16 เสร็จ 4 จาก 20": the stage's lessons, then how many of its lessons and practice tasks are done
+  const stageState = (stage, ticked) => {
+    const inStage = stage.items.filter((i) => i.type === 'lesson');
+    const first = inStage.length && numberOf(inStage[0]), last = inStage.length && numberOf(inStage[inStage.length - 1]);
+    const range = inStage.length ? 'บทที่ ' + first + (last === first ? '' : ' ถึง ' + last) + ' ' : '';
+    if (inStage.length && !inStage.some((i) => i.released)) return range + 'ยังไม่เปิด';
+    const done = stage.items.filter((i) => (i.type === 'lesson' ? stateOf(i).kind === 'done' : ticked[i.id] === true)).length;
+    return range + 'เสร็จ ' + done + ' จาก ' + stage.items.length;
   };
 
   const lessonRow = (item) => {
@@ -101,13 +104,16 @@
     // a draft: the page is written, the clip still has the trial voice
     if (item.draft) title.append(el('span', 'tag', 'ร่าง'), ' ');
     title.append(item.title);
+    if (item.kind) title.append(' ', el('span', 'kind', item.kind)); // Grammar, Reading, ...
     row.append(el('span', 'no', numberOf(item)), title, state);
+    if (item.gain) row.append(el('span', 'gain', item.gain)); // what the learner can do after the lesson
     if (item.note) row.append(el('span', 'meta', item.note));
     li.append(row);
     return li;
   };
   // A practice task is ticked by the learner; the tick is kept in ielts.practice.
-  const practiceRow = (item, week, ticked, weekLabel) => {
+  // changed(ticks) runs once a tick is stored, so the stage it belongs to can count it.
+  const practiceRow = (item, ticked, changed) => {
     const li = el('li', 'practice');
     const row = el('label', 'row');
     const box = el('input');
@@ -122,15 +128,26 @@
       if (box.checked) now[item.id] = true; else delete now[item.id];
       if (!write(PREFIX + 'practice', now)) { box.checked = !box.checked; $('storage-note').hidden = false; return; }
       state.textContent = box.checked ? 'ทำแล้ว' : 'ยังไม่ทำ';
-      weekLabel.textContent = weekState(week, now);
+      if (changed) changed(now);
     });
     const no = el('span', 'no');
     no.append(box);
-    const title = el('span', 'title');
-    title.append(el('span', 'tag', 'งานฝึก'), ' ', item.title);
-    row.append(no, title, state);
+    row.append(no, el('span', 'title', item.title), state);
     li.append(row);
     return li;
+  };
+  // The pretest, first on the path: a tick box like any practice task, and a link down to the
+  // score log for its score. The link sits outside the label, so following it does not tick the box.
+  const pretestRow = (item, ticked) => {
+    const li = practiceRow(item, ticked);
+    const gain = el('p', 'gain', item.gain ? item.gain + ' ' : '');
+    const link = el('a', 'to-scores', 'ใส่คะแนนในตารางคะแนนซ้อม');
+    link.setAttribute('href', '#scores');
+    gain.append(link);
+    li.append(gain);
+    const list = el('ol', 'lessons pretest');
+    list.append(li);
+    return list;
   };
 
   function drawCourse() {
@@ -143,22 +160,32 @@
       button.textContent = next.allDone ? 'ทบทวนบทที่ ' + no : kind === 'doing' ? 'เรียนต่อ บทที่ ' + no : 'เริ่มบทที่ ' + no;
       $('continue-where').textContent = next.allDone
         ? 'เรียนจบทุกบทที่เปิดแล้ว บทถัดไปยังไม่เปิด'
-        : 'ถึงสัปดาห์ที่ ' + next.week.n + ' บทที่ ' + no + ' ' + next.item.title;
+        : 'ถึงช่วงที่ ' + next.stage.n + ' บทที่ ' + no + ' ' + next.item.title;
     }
-    // Drawn again after a restore: the weeks the learner has open stay open.
-    const openNow = [...weeksBox.querySelectorAll('details.week[open]')].map((d) => d.dataset.week);
-    weeksBox.textContent = '';
-    course.weeks.forEach((week) => {
-      const group = el('details', 'week');
-      group.dataset.week = week.n;
-      group.open = openNow.includes(String(week.n)) || (!!next && next.week === week);
-      const weekLabel = el('span', 'wk-state', weekState(week, ticked));
+    // Drawn again after a restore: the stages the learner has open stay open.
+    const openNow = [...stagesBox.querySelectorAll('details.stage[open]')].map((d) => d.dataset.stage);
+    stagesBox.textContent = '';
+    if (course.pretest) stagesBox.append(pretestRow(course.pretest, ticked));
+    course.stages.forEach((stage) => {
+      const group = el('details', 'stage');
+      group.dataset.stage = stage.n;
+      group.open = openNow.includes(String(stage.n)) || (!!next && next.stage === stage);
+      const label = el('span', 'st-state', stageState(stage, ticked));
+      // the spaces between the parts are for the text read aloud; the layout spaces them itself.
+      // The name and the skills are one block, so on a narrow screen the skills wrap under the name.
+      const name = el('span', 'st-head');
+      name.append(el('span', 'st-name', 'ช่วงที่ ' + stage.n + ' ' + stage.title));
+      if (stage.skills) name.append(' ', el('span', 'st-skills', '(' + stage.skills + ')'));
       const head = el('summary');
-      head.append(el('span', 'wk-no', 'สัปดาห์ที่ ' + week.n), el('span', 'wk-title', week.title), weekLabel);
-      const list = el('ol', 'lessons');
-      week.items.forEach((item) => list.append(item.type === 'lesson' ? lessonRow(item) : practiceRow(item, week, ticked, weekLabel)));
-      group.append(head, list);
-      weeksBox.append(group);
+      head.append(name, ' ', label);
+      if (stage.goal) head.append(' ', el('span', 'st-goal', 'เป้า: ' + stage.goal));
+      const lessonList = el('ol', 'lessons');
+      const taskList = el('ol', 'lessons tasks');
+      const recount = (now) => { label.textContent = stageState(stage, now); };
+      stage.items.forEach((item) => (item.type === 'lesson' ? lessonList.append(lessonRow(item)) : taskList.append(practiceRow(item, ticked, recount))));
+      group.append(head, lessonList);
+      if (taskList.children.length) group.append(el('p', 'tasks-head', 'ฝึกกับข้อสอบจริง'), taskList);
+      stagesBox.append(group);
     });
   }
 
@@ -173,11 +200,11 @@
     .map((m) => ({ date: m.date, name: m.name, reading: m.reading, listening: m.listening }));
   const readMocks = () => cleanMocks(read(PREFIX + 'mocks'));
   const outOf40 = (n) => (n === null ? 'ไม่ได้กรอก' : n + ' จาก 40');
-  // Reading answers right out of 40: 15 is the week 4 target, 19 the band 5.5 target, 23 the band 6.0 target.
+  // Reading answers right out of 40: 15 is the target of stage 1, 19 the band 5.5 target, 23 the band 6.0 target.
   const targetNote = (reading) => {
     if (reading === null) return 'ไม่มีคะแนน Reading';
-    if (reading < 15) return 'ยังไม่ถึงเป้าสัปดาห์ 4 คือ 15 ข้อ ขาดอีก ' + (15 - reading) + ' ข้อ';
-    if (reading < 19) return 'ถึงเป้าสัปดาห์ 4 แล้ว ขาดอีก ' + (19 - reading) + ' ข้อจะถึงเป้า 5.5 คือ 19 ข้อ';
+    if (reading < 15) return 'ยังไม่ถึงเป้าของช่วงที่ 1 คือ 15 ข้อ ขาดอีก ' + (15 - reading) + ' ข้อ';
+    if (reading < 19) return 'ถึงเป้าของช่วงที่ 1 แล้ว ขาดอีก ' + (19 - reading) + ' ข้อจะถึงเป้า 5.5 คือ 19 ข้อ';
     if (reading < 23) return 'ถึงเป้า 5.5 แล้ว ขาดอีก ' + (23 - reading) + ' ข้อจะถึงเป้า 6.0 คือ 23 ข้อ';
     return 'ถึงเป้า 6.0 แล้ว';
   };

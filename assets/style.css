@@ -73,14 +73,9 @@ p{margin:0 0 1em}
 .lessons .soon .no,.lessons .soon .title{color:var(--ink-soft)}
 /* a draft lesson: written, its clip still has the trial voice */
 .lessons a.row .tag{display:inline-block;margin-right:.15rem;padding:.05rem .5rem;border:1.5px solid var(--pen);border-radius:.35rem;font-size:.85rem;font-weight:600;line-height:1.5;color:var(--pen);vertical-align:.12em}
-
-.phases{display:flex;gap:.5rem;margin:1.5rem 0 0;padding:0;list-style:none}
-.phases li{background:var(--paper);border:1px solid var(--line);border-radius:.4rem;padding:.9rem 1rem 1rem;min-width:0}
-.phases .here{display:block;font-family:var(--head);font-weight:600;font-size:.9rem;color:var(--pen)}
-.phases .weeks{font-family:var(--serif);font-weight:600;display:block}
-.phases .focus{font-family:var(--head);font-weight:600;font-size:1.1rem;display:block;margin:.1rem 0 .3rem}
-.phases .goal{color:var(--ink-soft);font-size:.95rem;line-height:1.6;display:block}
-.phases li.now{border-color:var(--pen)}
+/* the kind of a lesson (Grammar, Reading, ...) after its title, and the line of what it gives the learner */
+.lessons .kind{display:inline-block;margin-left:.2rem;padding:0 .5rem;border:1.5px solid var(--line);border-radius:.35rem;font-family:var(--head);font-size:.8rem;font-weight:600;line-height:1.6;color:var(--ink-soft);vertical-align:.15em;white-space:nowrap}
+.lessons .gain{grid-column:2;color:var(--ink-soft);font-size:.98rem}
 
 /* the lesson to study next, under the demo: home.js fills in the link and the line beside it */
 .continue{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.25rem}
@@ -88,28 +83,36 @@ p{margin:0 0 1em}
 /* shown only when the browser refuses to keep data */
 .notice{background:var(--paper);border:2px solid var(--bad);border-radius:.5rem;padding:.75rem 1rem;margin:1.5rem 0 0}
 
-/* the course, one group a week: home.js builds these from course.js
-   (.week-list, not .weeks: that name is a line of the 12-week strip above) */
-.week-list{border-top:2px solid var(--ink);margin-top:1.5rem}
-.week{border-bottom:1px solid var(--line)}
-.week > summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .9rem;padding:.9rem 0;cursor:pointer;list-style:none}
-.week > summary::-webkit-details-marker{display:none}
-.week > summary::before{content:'';flex:none;align-self:center;width:.5rem;height:.5rem;margin:0 .2rem 0 .25rem;border-right:2px solid var(--pen);border-bottom:2px solid var(--pen);transform:rotate(-45deg);transition:transform .15s ease}
-.week[open] > summary::before{transform:rotate(45deg)}
-.week .wk-no{font-family:var(--head);font-weight:600;font-size:1.2rem}
-.week .wk-title{color:var(--ink-soft)}
-.week .wk-state{margin-left:auto;font-size:.95rem;color:var(--ink-soft);white-space:nowrap}
-.week > summary:hover .wk-no{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
-.week .lessons{border-top:1px solid var(--line);margin-bottom:.75rem}
-.week .lessons li:last-child{border-bottom:0}
-.week .lessons .row{padding:.9rem 0}
+/* the course as one path: the pretest, then four stages by skill. home.js builds these from course.js */
+.stage-list{border-top:2px solid var(--ink);margin-top:1.5rem}
+.stage-list .stage{border-bottom:1px solid var(--line)}
+.stage-list .stage > summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .9rem;padding:.9rem 0;cursor:pointer;list-style:none}
+.stage-list .stage > summary::-webkit-details-marker{display:none}
+/* the arrow sits by the first line of the name (.92rem: half that line, less half the arrow), also when the name wraps */
+.stage-list .stage > summary::before{content:'';flex:none;align-self:flex-start;width:.5rem;height:.5rem;margin:.92rem .2rem 0 .25rem;border-right:2px solid var(--pen);border-bottom:2px solid var(--pen);transform:rotate(-45deg);transition:transform .15s ease}
+.stage-list .stage[open] > summary::before{transform:rotate(45deg)}
+.stage-list .st-head{flex:1 1 0;min-width:0}
+.stage-list .st-name{font-family:var(--head);font-weight:700;font-size:1.3rem;margin-right:.6rem}
+.stage-list .st-skills{color:var(--ink-soft);white-space:nowrap}
+.stage-list .st-state{margin-left:auto;font-size:.95rem;color:var(--ink-soft);white-space:nowrap}
+/* the goal sits on its own line, under the name (1.85rem: the arrow, its margins and the gap) */
+.stage-list .st-goal{flex-basis:100%;padding-left:1.85rem;font-size:.95rem;color:var(--ink-soft)}
+.stage-list .stage > summary:hover .st-name{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+.stage-list .stage .lessons{border-top:1px solid var(--line);margin-bottom:.75rem}
+.stage-list .stage .lessons li:last-child{border-bottom:0}
+.stage-list .stage .lessons .row{padding:.9rem 0}
+.stage-list .tasks-head{font-family:var(--head);font-weight:600;font-size:.95rem;color:var(--ink-soft);margin:0;padding:.4rem 0 .2rem}
 /* a practice task from a real test paper: a tick box where a lesson has its number */
 .lessons .practice .row{cursor:pointer}
 .lessons .practice .no{align-self:center;line-height:1}
 .lessons .practice input{display:block;width:1.3rem;height:1.3rem;margin:0;accent-color:var(--pen);cursor:pointer}
 .lessons .practice input:disabled{cursor:default}
 .lessons .practice .title{font-family:var(--sans);font-weight:400;font-size:1.0625rem}
-.lessons .practice .tag{font-family:var(--head);font-weight:600}
+/* the pretest, first on the path, above the stages: a practice task set like a lesson, with a link to the score log */
+.stage-list .lessons.pretest{border-top:0}
+.stage-list .pretest .practice .title{font-family:var(--head);font-weight:600;font-size:1.25rem}
+.stage-list .pretest .gain{margin:-.6rem 0 0;padding:0 0 .7rem 4rem}
+.stage-list .pretest .to-scores{display:flex;align-items:center;width:fit-content;min-height:2.75rem;font-family:var(--head);font-weight:600}
 
 /* score log and backup */
 .score-form{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:.9rem 1rem;align-items:end;max-width:60rem;margin-top:1.25rem}
@@ -344,10 +347,10 @@ td.en,td .en{font-family:var(--serif)}
   .table-wrap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .table-wrap tr{display:block;border:1px solid var(--line);border-radius:.4rem;margin-bottom:.6rem;padding:.3rem 0;background:var(--paper)}
   .table-wrap td{display:block;border:0;padding:.3rem .8rem}
-  .phases{flex-direction:column}
   .lessons .row{grid-template-columns:2.2rem 1fr}
   .lessons .state{grid-row:auto;grid-column:2}
-  .week .wk-state{margin-left:0;flex-basis:100%;padding-left:1.4rem}
+  .stage-list .st-state{margin-left:0;flex-basis:100%;padding-left:1.85rem}
+  .stage-list .pretest .gain{padding-left:3.2rem}
   .score-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .score-form .field.name{grid-column:1 / -1}
   .score-form .button{grid-column:1 / -1;justify-self:start}
@@ -359,7 +362,7 @@ td.en,td .en{font-family:var(--serif)}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .week > summary::before{transition:none}
+  .stage-list .stage > summary::before{transition:none}
   .demo .sentence .mark{transition:none}
   .progress span{transition:none}
 }
