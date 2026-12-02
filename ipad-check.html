@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ตรวจเครื่อง iPad</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  body{padding-bottom:env(safe-area-inset-bottom,0px)}
+  .check-intro{font-size:1.2rem;max-width:42rem;margin:2rem 0 1.5rem}
+  .check-actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin:0 0 2rem}
+  .check-actions .note{margin:0;color:var(--ink-soft);font-size:1.05rem}
+  .checks{margin:0 0 2.5rem;padding:0;border-top:1px solid var(--line)}
+  .checks > div{display:grid;grid-template-columns:minmax(12rem,1fr) 2fr;gap:.25rem 1.5rem;padding:.9rem 0;border-bottom:1px solid var(--line)}
+  .checks dt{font-family:var(--head);font-weight:600;font-size:1.15rem;line-height:1.4}
+  .checks dt small{display:block;font-family:var(--sans);font-weight:400;font-size:.9rem;color:var(--ink-soft)}
+  .checks dd{margin:0;font-size:1.4rem;line-height:1.45;overflow-wrap:anywhere}
+  .checks dd[data-check="userAgent"]{font-size:1.05rem}
+  .check-video{background:var(--paper);border:1px solid var(--line);border-radius:.75rem;padding:1.25rem;margin:0 0 2.5rem}
+  .check-video video{width:100%;max-width:40rem;background:#000;border-radius:.5rem;margin:0 0 1rem}
+  .check-video .check-actions{margin:0}
+  .check-page .button{min-height:44px;min-width:44px}
+  .check-page h2{margin:0 0 1rem}
+  pre[data-check-summary]{background:var(--paper);border:1px solid var(--line);border-radius:.5rem;padding:1rem;font-size:1rem;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
+  .probe{position:fixed;top:0;left:0;width:1px;visibility:hidden;pointer-events:none}
+  @media (max-width:40rem){.checks > div{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap check-page">
+  <header class="topbar">
+    <span class="site">ตรวจเครื่อง iPad</span>
+  </header>
+
+  <main>
+    <p class="check-intro">หน้านี้วัดขนาดจอและความสามารถของเครื่องที่เปิดอยู่ เพื่อนำไปปรับหน้าเว็บให้พอดีกับเครื่อง อ่านค่าด้านล่างให้ฟัง หรือกดปุ่มคัดลอกแล้ววางในแชต หรือจะถ่ายภาพหน้าจอส่งมาก็ได้</p>
+
+    <div class="check-actions">
+      <button type="button" class="button" data-action="copy">คัดลอกผลทั้งหมด</button>
+      <p class="note" data-copy-note role="status"></p>
+    </div>
+
+    <dl class="checks">
+      <div><dt>ขนาดหน้าต่าง<small>innerWidth x innerHeight</small></dt><dd data-check="inner">…</dd></div>
+      <div><dt>ขนาดส่วนที่มองเห็น<small>visualViewport</small></dt><dd data-check="visual">…</dd></div>
+      <div><dt>ความสูงเต็มจอ<small>100dvh และ 100vh</small></dt><dd data-check="dvh">…</dd></div>
+      <div><dt>ชี้เมาส์ค้างได้ไหม<small>(hover: hover)</small></dt><dd data-check="hover">…</dd></div>
+      <div><dt>มีอุปกรณ์ไหนชี้ค้างได้<small>(any-hover: hover)</small></dt><dd data-check="anyHover">…</dd></div>
+      <div><dt>ใช้นิ้วแตะเป็นหลัก<small>(pointer: coarse)</small></dt><dd data-check="pointerCoarse">…</dd></div>
+      <div><dt>มีจอสัมผัสอยู่ด้วย<small>(any-pointer: coarse)</small></dt><dd data-check="anyPointerCoarse">…</dd></div>
+      <div><dt>เปิดจากไอคอนบนหน้าจอหลัก<small>(display-mode: standalone)</small></dt><dd data-check="standalone">…</dd></div>
+      <div><dt>จำนวนนิ้วที่แตะพร้อมกันได้<small>navigator.maxTouchPoints</small></dt><dd data-check="touchPoints">…</dd></div>
+      <div><dt>ขอบปลอดภัยของจอ<small>safe-area-inset บน ขวา ล่าง ซ้าย</small></dt><dd data-check="safeArea">…</dd></div>
+      <div><dt>แนวจอ<small>orientation</small></dt><dd data-check="orientation">…</dd></div>
+      <div><dt>ขอไฟล์คลิปทีละส่วน<small>Range bytes=0-1</small></dt><dd data-check="range">…</dd></div>
+      <div><dt>คลิปพร้อมแค่ไหน<small>readyState</small></dt><dd data-check="videoReady">…</dd></div>
+      <div><dt>มีภาพก่อนกดเล่นไหม<small>canvas sample</small></dt><dd data-check="framePainted">…</dd></div>
+      <div><dt>สถานะคลิป<small>currentTime, paused, playbackRate</small></dt><dd data-check="videoState">…</dd></div>
+      <div><dt>ชื่อเบราว์เซอร์<small>userAgent</small></dt><dd data-check="userAgent">…</dd></div>
+    </dl>
+
+    <section class="check-video">
+      <h2>ลองเล่นคลิปบทที่ 5</h2>
+      <p>ดูก่อนว่ามีภาพในกรอบก่อนกดเล่นหรือไม่ แล้วลองกดทั้งสามปุ่ม</p>
+      <video playsinline preload="metadata" src="media/lesson-05.mp4"></video>
+      <div class="check-actions">
+        <button type="button" class="button" data-action="play">เล่น</button>
+        <button type="button" class="button quiet" data-action="seek">ข้ามไป 30 วินาที</button>
+        <button type="button" class="button quiet" data-action="rate" aria-pressed="false">ความเร็ว 1.5 เท่า</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>ผลทั้งหมดเป็นข้อความ</h2>
+      <p>ถ้าปุ่มคัดลอกใช้ไม่ได้ กดค้างที่กล่องนี้เพื่อเลือกข้อความแล้วคัดลอกเอง</p>
+      <pre data-check-summary></pre>
+    </section>
+  </main>
+
+  <div class="probe" id="probe-dvh" style="height:100dvh"></div>
+  <div class="probe" id="probe-vh" style="height:100vh"></div>
+  <div class="probe" id="probe-safe" style="padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)"></div>
+</div>
+<script>
+(function () {
+  'use strict';
+  var NAMES = ['inner', 'visual', 'dvh', 'hover', 'anyHover', 'pointerCoarse', 'anyPointerCoarse', 'standalone',
+    'touchPoints', 'safeArea', 'orientation', 'range', 'videoReady', 'framePainted', 'videoState', 'userAgent'];
+  var values = {};
+  var summary = document.querySelector('pre[data-check-summary]');
+
+  function set(name, text) {
+    values[name] = String(text);
+    var el = document.querySelector('[data-check="' + name + '"]');
+    if (el) el.textContent = values[name];
+    summary.textContent = NAMES.map(function (n) { return n + ': ' + (values[n] || '…'); }).join('\n');
+  }
+  function safe(fn, fallback) {
+    try { return fn(); } catch (e) { return fallback + ' (' + reason(e) + ')'; }
+  }
+  function reason(e) { return e && e.message ? e.message : e; }
+  function px(n) { return Math.round(n * 10) / 10; }
+  function yesNo(query) {
+    return safe(function () {
+      if (!window.matchMedia) return 'ตรวจไม่ได้ (ไม่มี matchMedia)';
+      return window.matchMedia(query).matches ? 'ใช่ (true)' : 'ไม่ใช่ (false)';
+    }, 'ตรวจไม่ได้');
+  }
+
+  function measure() {
+    set('inner', window.innerWidth + ' x ' + window.innerHeight);
+    set('visual', safe(function () {
+      var vv = window.visualViewport;
+      if (!vv) return 'ไม่รองรับ (no visualViewport)';
+      return px(vv.width) + ' x ' + px(vv.height) + ', ซูม ' + px(vv.scale);
+    }, 'ตรวจไม่ได้'));
+    set('dvh', safe(function () {
+      var vh = px(document.getElementById('probe-vh').getBoundingClientRect().height);
+      var supported = window.CSS && CSS.supports && CSS.supports('height', '100dvh');
+      var dvh = supported ? px(document.getElementById('probe-dvh').getBoundingClientRect().height) + ' px' : 'ไม่รองรับ (not supported)';
+      return '100dvh = ' + dvh + ', 100vh = ' + vh + ' px';
+    }, 'ตรวจไม่ได้'));
+    set('hover', yesNo('(hover: hover)'));
+    set('anyHover', yesNo('(any-hover: hover)'));
+    set('pointerCoarse', yesNo('(pointer: coarse)'));
+    set('anyPointerCoarse', yesNo('(any-pointer: coarse)'));
+    set('standalone', yesNo('(display-mode: standalone)'));
+    set('touchPoints', typeof navigator.maxTouchPoints === 'number' ? navigator.maxTouchPoints : 'ไม่มีค่า');
+    set('safeArea', safe(function () {
+      var cs = getComputedStyle(document.getElementById('probe-safe'));
+      return 'บน ' + parseFloat(cs.paddingTop) + ' ขวา ' + parseFloat(cs.paddingRight) +
+        ' ล่าง ' + parseFloat(cs.paddingBottom) + ' ซ้าย ' + parseFloat(cs.paddingLeft) +
+        ' (ค่าที่เครื่องบอกเมื่อหน้าเว็บเต็มจอถึงขอบ ซึ่งหน้าบทเรียนยังไม่ได้ใช้)';
+    }, 'ตรวจไม่ได้'));
+    set('orientation', safe(function () {
+      var portrait = window.matchMedia && window.matchMedia('(orientation: portrait)').matches;
+      var type = screen.orientation && screen.orientation.type ? screen.orientation.type
+        : (typeof window.orientation === 'number' ? 'angle ' + window.orientation : 'no screen.orientation');
+      return (portrait ? 'แนวตั้ง' : 'แนวนอน') + ' (' + type + ')';
+    }, 'ตรวจไม่ได้'));
+    set('userAgent', navigator.userAgent || 'ไม่มีค่า');
+  }
+
+  var timer = 0;
+  function later() { clearTimeout(timer); timer = setTimeout(measure, 150); }
+  window.addEventListener('resize', measure);
+  window.addEventListener('orientationchange', later);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', measure);
+  if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', later);
+
+  // Range: the server must answer 206 with Content-Range for the clip to seek well on Safari.
+  // Only the status and headers are needed: the body is cancelled, so a host that answers 200
+  // does not send the whole clip over mobile data.
+  function checkRange() {
+    if (location.protocol === 'file:') {
+      set('range', 'ตรวจได้เฉพาะตอนเปิดจากลิงก์เว็บ ตอนนี้เปิดจากไฟล์ในเครื่อง');
+      return;
+    }
+    if (!window.fetch) { set('range', 'ตรวจไม่ได้ (no fetch)'); return; }
+    set('range', 'กำลังตรวจ');
+    function failed(e) { set('range', 'ขอไฟล์ไม่สำเร็จ (' + reason(e) + ')'); }
+    try {
+      fetch('media/lesson-05.mp4', { headers: { Range: 'bytes=0-1' }, cache: 'no-store' }).then(function (r) {
+        var cr = r.headers.get('Content-Range');
+        set('range', 'status ' + r.status + ', Content-Range: ' + (cr || 'ไม่มี (missing)'));
+        try {
+          var done = r.body && r.body.cancel();
+          if (done && done.catch) done.catch(function () {});
+        } catch (e) { /* the status is already shown */ }
+      }).catch(failed);
+    } catch (e) {
+      failed(e);
+    }
+  }
+
+  // The clip
+  var video = document.querySelector('video');
+  var playBtn = document.querySelector('[data-action="play"]');
+  var rateBtn = document.querySelector('[data-action="rate"]');
+  var frameBefore = null, frameAfter = 'ยังไม่ได้กดเล่น', played = false;
+  var frameReady = false, pressedPlay = false, scriptStart = Date.now();
+  function sinceLoad() {
+    var ms = window.performance && performance.now ? performance.now() : Date.now() - scriptStart;
+    return Math.round(ms / 100) / 10;
+  }
+
+  function showState() {
+    set('videoState', 'เวลา ' + px(video.currentTime) + ' วินาที, ' +
+      (video.paused ? 'หยุดอยู่ (paused true)' : 'กำลังเล่น (paused false)') + ', ความเร็ว ' + video.playbackRate);
+    var fast = video.playbackRate === 1.5;
+    playBtn.textContent = video.paused ? 'เล่น' : 'หยุด';
+    rateBtn.setAttribute('aria-pressed', fast ? 'true' : 'false');
+    rateBtn.textContent = fast ? 'กลับเป็นความเร็วปกติ' : 'ความเร็ว 1.5 เท่า';
+  }
+  function showReady() {
+    var err = video.error ? ', ข้อผิดพลาด ' + (video.error.message || video.error.code) : '';
+    set('videoReady', 'readyState ' + video.readyState + err);
+  }
+  function sample() {
+    if (video.readyState < 2) return 'ยังไม่มีภาพให้ตรวจ (readyState ' + video.readyState + ')';
+    try {
+      var c = document.createElement('canvas');
+      c.width = 32; c.height = 18;
+      var ctx = c.getContext('2d');
+      ctx.drawImage(video, 0, 0, c.width, c.height);
+      var d = ctx.getImageData(0, 0, c.width, c.height).data;
+      for (var i = 0; i < d.length; i += 4) {
+        if (d[i] + d[i + 1] + d[i + 2] > 30) return 'มีภาพ (painted)';
+      }
+      return 'จอดำ (black)';
+    } catch (e) {
+      return 'ตรวจไม่ได้ในโหมดนี้ (canvas blocked)';
+    }
+  }
+  function showFrame() {
+    set('framePainted', 'ก่อนกดเล่น: ' + frameBefore + ' / หลังกดเล่น: ' + frameAfter);
+  }
+  // The result before Play: the 3 second timer may store "not ready", but a frame that comes later
+  // (slow mobile data) replaces it, with the time it came, until Play is pressed.
+  function sampleBefore() {
+    if (frameReady || pressedPlay) return;
+    frameReady = video.readyState >= 2;
+    frameBefore = sample() + (frameReady ? ' ภาพพร้อมเมื่อ ' + sinceLoad() + ' วินาทีหลังเปิดหน้า' : '');
+    showFrame();
+  }
+
+  video.addEventListener('loadedmetadata', showReady);
+  video.addEventListener('loadeddata', function () { showReady(); sampleBefore(); });
+  video.addEventListener('canplay', function () { showReady(); sampleBefore(); });
+  video.addEventListener('error', function () { showReady(); sampleBefore(); });
+  setTimeout(function () { showReady(); sampleBefore(); }, 3000);
+  ['play', 'pause', 'timeupdate', 'seeked', 'ratechange', 'loadedmetadata'].forEach(function (ev) {
+    video.addEventListener(ev, showState);
+  });
+  video.addEventListener('timeupdate', function () {
+    if (played || video.paused || video.currentTime <= 0) return;
+    played = true;
+    if (frameBefore === null) frameBefore = 'ยังไม่ได้ตรวจ';
+    frameAfter = sample();
+    showFrame();
+  });
+
+  function cannotPlay(e) { set('videoState', 'เล่นไม่ได้ (' + reason(e) + ')'); }
+  playBtn.addEventListener('click', function () {
+    if (!video.paused) { video.pause(); return; }
+    pressedPlay = true;
+    try {
+      var p = video.play();
+      if (p && p.catch) p.catch(cannotPlay);
+    } catch (e) {
+      cannotPlay(e);
+    }
+  });
+  document.querySelector('[data-action="seek"]').addEventListener('click', function () {
+    try {
+      var end = isFinite(video.duration) ? video.duration : Infinity;
+      video.currentTime = Math.min(end, video.currentTime + 30);
+    } catch (e) { /* not seekable yet; the state line shows the time */ }
+    showState();
+  });
+  rateBtn.addEventListener('click', function () {
+    video.playbackRate = video.playbackRate === 1.5 ? 1 : 1.5;
+    showState();
+  });
+
+  // Copy
+  var note = document.querySelector('[data-copy-note]');
+  document.querySelector('[data-action="copy"]').addEventListener('click', function () {
+    measure();
+    var text = summary.textContent;
+    function manual() { note.textContent = 'คัดลอกเองไม่ได้ กดค้างที่กล่องข้อความท้ายหน้าเพื่อเลือกแล้วคัดลอก'; }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          note.textContent = 'คัดลอกแล้ว วางในแชตได้เลย';
+        }, manual);
+      } else {
+        manual();
+      }
+    } catch (e) { manual(); }
+  });
+
+  measure();
+  showState();
+  showReady();
+  checkRange();
+}());
+</script>
+</body>
+</html>

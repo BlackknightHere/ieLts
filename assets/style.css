@@ -1,0 +1,370 @@
+/* Exam-paper look: cool paper, navy ink, and four highlighter colours that always
+   mean the same four word types. Thai is set in Plex Sans Thai, exam English in Plex Serif. */
+:root{
+  --page:#EEF2F7; --paper:#FBFCFE; --ink:#14213D; --ink-soft:#4A5672; --line:#CBD4E3;
+  --noun:#8EC5FF; --verb:#FFA69E; --adj:#9BE7A4; --adv:#FFE27A;
+  --pen:#1F4FD8; --ok:#17693A; --bad:#A8261B;
+  --sans:'IBM Plex Sans Thai Looped',system-ui,sans-serif;
+  --head:'IBM Plex Sans Thai','IBM Plex Sans Thai Looped',system-ui,sans-serif;
+  --serif:'IBM Plex Serif',Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1.5rem}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.8}
+img,video{max-width:100%;display:block}
+a{color:var(--pen);text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--pen);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--head);line-height:1.3;margin:0}
+p{margin:0 0 1em}
+.en{font-family:var(--serif);line-height:1.6}
+
+.mark{background-repeat:no-repeat;background-position:0 58%;background-size:100% 82%;padding:0 .12em;border-radius:.1em;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone}
+.mark.noun{background-image:linear-gradient(var(--noun),var(--noun))}
+.mark.verb{background-image:linear-gradient(var(--verb),var(--verb))}
+.mark.adj{background-image:linear-gradient(var(--adj),var(--adj))}
+.mark.adv{background-image:linear-gradient(var(--adv),var(--adv))}
+
+/* ---------- shell ---------- */
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+.topbar{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:1.25rem 0;border-bottom:2px solid var(--ink)}
+.topbar .site{font-family:var(--head);font-weight:700;font-size:1.15rem;color:var(--ink);text-decoration:none}
+.topbar nav a{margin-left:1.25rem}
+.foot{margin:5rem 0 2.5rem;padding-top:1.25rem;border-top:1px solid var(--line);color:var(--ink-soft);font-size:.95rem}
+
+.button{display:inline-block;font-family:var(--head);font-weight:600;font-size:1.05rem;line-height:1.3;color:#fff;background:var(--pen);
+  border:2px solid var(--pen);border-radius:.5rem;padding:.7rem 1.3rem;text-decoration:none;cursor:pointer}
+.button:hover{background:#173DAE;border-color:#173DAE}
+.button.quiet{background:transparent;color:var(--pen)}
+.button.quiet:hover{background:#E1E8FB}
+
+/* ---------- home ---------- */
+.hero{padding:3.5rem 0 3rem}
+.hero h1{font-weight:700;font-size:clamp(2.1rem,5.2vw,3.9rem);letter-spacing:-.015em;max-width:16em}
+.hero .lead{font-size:1.15rem;max-width:36rem;margin:1.1rem 0 2.25rem;color:var(--ink-soft)}
+.demo{background:var(--paper);border:1px solid var(--line);border-radius:.75rem;padding:clamp(1.25rem,3vw,2.25rem);margin-bottom:2rem}
+.demo .sentence{font-family:var(--serif);font-size:clamp(1.6rem,4.6vw,3.3rem);line-height:1.5;margin:0 0 1.25rem}
+.demo .sentence .mark{transition:background-size .25s ease}
+.demo[data-only] .sentence .mark{background-size:0 82%}
+.demo[data-only="noun"] .sentence .mark.noun,
+.demo[data-only="verb"] .sentence .mark.verb,
+.demo[data-only="adj"] .sentence .mark.adj,
+.demo[data-only="adv"] .sentence .mark.adv{background-size:100% 82%}
+.demo .legend{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.demo .legend button{font-family:var(--serif);font-weight:600;font-size:1.05rem;color:var(--ink);border:2px solid transparent;border-radius:.4rem;padding:.5rem 1rem;cursor:pointer}
+.demo .legend button[data-type="noun"]{background:var(--noun)} .demo .legend button[data-type="verb"]{background:var(--verb)}
+.demo .legend button[data-type="adj"]{background:var(--adj)} .demo .legend button[data-type="adv"]{background:var(--adv)}
+.demo .legend button[aria-pressed="true"]{border-color:var(--ink)}
+.demo .hint{margin:0 0 0 .4rem;color:var(--ink-soft);font-size:.95rem}
+
+.block{padding:2.5rem 0 0}
+.block > h2{font-weight:700;font-size:1.75rem;margin-bottom:1rem}
+.block > .sub{color:var(--ink-soft);max-width:40rem}
+
+.lessons{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.lessons li{border-bottom:1px solid var(--line)}
+.lessons .row{display:grid;grid-template-columns:3rem 1fr auto;gap:.25rem 1rem;align-items:baseline;padding:1.1rem 0;color:inherit;text-decoration:none}
+.lessons .no{font-family:var(--serif);font-weight:600;font-size:1.6rem;color:var(--pen)}
+.lessons .title{font-family:var(--head);font-weight:600;font-size:1.25rem}
+.lessons .meta{grid-column:2;color:var(--ink-soft);font-size:.98rem}
+.lessons .state{grid-row:1;grid-column:3;font-size:.95rem;color:var(--ink-soft);white-space:nowrap}
+.lessons a.row:hover .title{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+.lessons .soon .no,.lessons .soon .title{color:var(--ink-soft)}
+/* a draft lesson: written, its clip still has the trial voice */
+.lessons a.row .tag{display:inline-block;margin-right:.15rem;padding:.05rem .5rem;border:1.5px solid var(--pen);border-radius:.35rem;font-size:.85rem;font-weight:600;line-height:1.5;color:var(--pen);vertical-align:.12em}
+
+.phases{display:flex;gap:.5rem;margin:1.5rem 0 0;padding:0;list-style:none}
+.phases li{background:var(--paper);border:1px solid var(--line);border-radius:.4rem;padding:.9rem 1rem 1rem;min-width:0}
+.phases .here{display:block;font-family:var(--head);font-weight:600;font-size:.9rem;color:var(--pen)}
+.phases .weeks{font-family:var(--serif);font-weight:600;display:block}
+.phases .focus{font-family:var(--head);font-weight:600;font-size:1.1rem;display:block;margin:.1rem 0 .3rem}
+.phases .goal{color:var(--ink-soft);font-size:.95rem;line-height:1.6;display:block}
+.phases li.now{border-color:var(--pen)}
+
+/* the lesson to study next, under the demo: home.js fills in the link and the line beside it */
+.continue{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.25rem}
+.continue .where{margin:0;color:var(--ink-soft)}
+/* shown only when the browser refuses to keep data */
+.notice{background:var(--paper);border:2px solid var(--bad);border-radius:.5rem;padding:.75rem 1rem;margin:1.5rem 0 0}
+
+/* the course, one group a week: home.js builds these from course.js
+   (.week-list, not .weeks: that name is a line of the 12-week strip above) */
+.week-list{border-top:2px solid var(--ink);margin-top:1.5rem}
+.week{border-bottom:1px solid var(--line)}
+.week > summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .9rem;padding:.9rem 0;cursor:pointer;list-style:none}
+.week > summary::-webkit-details-marker{display:none}
+.week > summary::before{content:'';flex:none;align-self:center;width:.5rem;height:.5rem;margin:0 .2rem 0 .25rem;border-right:2px solid var(--pen);border-bottom:2px solid var(--pen);transform:rotate(-45deg);transition:transform .15s ease}
+.week[open] > summary::before{transform:rotate(45deg)}
+.week .wk-no{font-family:var(--head);font-weight:600;font-size:1.2rem}
+.week .wk-title{color:var(--ink-soft)}
+.week .wk-state{margin-left:auto;font-size:.95rem;color:var(--ink-soft);white-space:nowrap}
+.week > summary:hover .wk-no{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+.week .lessons{border-top:1px solid var(--line);margin-bottom:.75rem}
+.week .lessons li:last-child{border-bottom:0}
+.week .lessons .row{padding:.9rem 0}
+/* a practice task from a real test paper: a tick box where a lesson has its number */
+.lessons .practice .row{cursor:pointer}
+.lessons .practice .no{align-self:center;line-height:1}
+.lessons .practice input{display:block;width:1.3rem;height:1.3rem;margin:0;accent-color:var(--pen);cursor:pointer}
+.lessons .practice input:disabled{cursor:default}
+.lessons .practice .title{font-family:var(--sans);font-weight:400;font-size:1.0625rem}
+.lessons .practice .tag{font-family:var(--head);font-weight:600}
+
+/* score log and backup */
+.score-form{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:.9rem 1rem;align-items:end;max-width:60rem;margin-top:1.25rem}
+.field label{display:block;font-family:var(--head);font-weight:600;font-size:.98rem;line-height:1.4;margin-bottom:.35rem}
+.field input{font:inherit;width:100%;min-width:0;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:.35rem;padding:.5rem .65rem}
+.field input:disabled{background:#EDF1F7;border-color:var(--line)}
+.field input[aria-invalid="true"]{border-color:var(--bad)}
+.score-form .button:disabled,.backup-actions .button:disabled{opacity:.5;cursor:default}
+.score-form .button:disabled:hover{background:var(--pen);border-color:var(--pen)}
+.backup-actions .button.quiet:disabled:hover{background:transparent}
+/* a line of feedback beside a tool; it keeps its height so the page does not jump when it fills */
+.msg{min-height:1.8em;margin:.6rem 0 .4rem;color:var(--ink-soft)}
+.msg.bad{color:var(--bad)}
+.msg.good{color:var(--ok)}
+.empty{background:var(--paper);border:1px solid var(--line);border-radius:.5rem;padding:1rem 1.25rem;margin:0;max-width:40rem;color:var(--ink-soft)}
+.score-log td:last-child,.score-log th:last-child{width:1%;white-space:nowrap}
+/* the date and the two scores stay on one line; the name and the note take the rest */
+.score-log td:nth-child(1),.score-log td:nth-child(3),.score-log td:nth-child(4){white-space:nowrap}
+.score-log .remove{font:inherit;font-family:var(--head);font-weight:600;line-height:1.3;color:var(--pen);background:transparent;border:2px solid var(--pen);border-radius:.4rem;padding:.5rem 1rem;cursor:pointer}
+.score-log .remove:hover{background:#E1E8FB}
+.backup-actions{display:flex;flex-wrap:wrap;gap:.6rem .75rem;margin-top:1.25rem}
+.confirm{background:var(--paper);border:2px solid var(--ink);border-radius:.6rem;padding:1rem 1.25rem;max-width:44rem}
+.confirm p{margin:0 0 .6em}
+.confirm .warn{font-family:var(--head);font-weight:600;color:var(--bad)}
+.confirm .backup-actions{margin-top:.9rem}
+
+/* ---------- lesson ---------- */
+.lesson-head{padding:2.75rem 0 1.5rem}
+.lesson-head .no{font-family:var(--head);font-weight:600;color:var(--ink-soft);margin:0}
+.lesson-head h1{font-weight:700;font-size:clamp(2rem,4.6vw,3.2rem);letter-spacing:-.015em;margin:.1rem 0 .8rem}
+.lesson-head .lead{font-size:1.15rem;max-width:40rem;margin:0}
+.lesson-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:2rem}
+.rail ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;counter-reset:step}
+.rail li{counter-increment:step}
+.rail a{font-family:var(--head);font-weight:600;text-decoration:none;color:var(--ink)}
+.rail a::before{content:counter(step);font-family:var(--serif);color:var(--pen);margin-right:.5em}
+.rail a:hover{text-decoration:underline}
+.rail .time{display:block;font-family:var(--sans);font-weight:400;font-size:.9rem;color:var(--ink-soft);margin-left:1.2em}
+@media (min-width:62rem){
+  .lesson-grid{grid-template-columns:12rem minmax(0,46rem);gap:3.5rem}
+  .rail{position:sticky;top:1.5rem;align-self:start}
+  .rail ol{flex-direction:column;gap:1rem}
+}
+.part{padding-top:1rem;margin-bottom:3.5rem}
+.part > h2{font-weight:700;font-size:1.9rem;padding-bottom:.5rem;border-bottom:2px solid var(--ink);margin-bottom:1.5rem}
+.part h3{font-weight:700;font-size:1.35rem;margin:2.5rem 0 .75rem}
+.part h3:first-of-type{margin-top:0}
+.part ul,.part ol{padding-left:1.4rem;margin:0 0 1.1em}
+.part li{margin-bottom:.3em}
+
+.player video{width:100%;aspect-ratio:16/9;background:#0B1324;border-radius:.6rem;border:1px solid var(--line)}
+.player .tools{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin-top:.75rem;font-size:.98rem}
+.player .speed{display:flex;gap:.3rem;align-items:center}
+.player .speed button{font:inherit;font-size:.95rem;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:.4rem;padding:.5rem .8rem;cursor:pointer}
+.player .speed button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.player .caption{min-height:3.4em;margin:.9rem 0 0;padding:.75rem 1rem;background:var(--paper);border:1px solid var(--line);border-radius:.5rem}
+.player .caption[hidden]{display:none}
+.player .caption{font-size:1.2rem;line-height:1.7}
+.player .caption span{color:#667189}
+.player .caption span.said{color:var(--ink)}
+.player .caption span.now{background:linear-gradient(var(--adv),var(--adv)) no-repeat 0 60%/100% 80%}
+.player .compare{margin:1rem 0 0;color:var(--ink-soft);font-size:.98rem}
+.transcript{margin-top:1rem}
+.transcript summary{cursor:pointer;font-family:var(--head);font-weight:600}
+.transcript ol{list-style:none;margin:.75rem 0 0;padding:0;max-height:22rem;overflow:auto;border:1px solid var(--line);border-radius:.5rem;background:var(--paper)}
+.transcript li{margin:0}
+.transcript button{display:grid;grid-template-columns:3.2rem 1fr;gap:.5rem;width:100%;text-align:left;font:inherit;line-height:1.6;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);padding:.5rem .8rem;cursor:pointer}
+.transcript button:hover{background:#E9EEF8}
+.transcript button[aria-current="true"]{background:#DFE7FB}
+.transcript time{font-family:var(--serif);color:var(--ink-soft)}
+
+.table-wrap{overflow-x:auto;margin:0 0 1.25rem}
+table{border-collapse:collapse;width:100%;min-width:32rem;background:var(--paper)}
+th,td{text-align:left;vertical-align:top;padding:.6rem .8rem;border:1px solid var(--line)}
+th{font-family:var(--head);font-weight:600;background:#E4EAF4}
+td.en,td .en{font-family:var(--serif)}
+.example{font-family:var(--serif);font-size:1.5rem;line-height:1.6;background:var(--paper);border:1px solid var(--line);border-radius:.6rem;padding:1rem 1.25rem;margin:0 0 1.1rem}
+.passage{font-family:var(--serif);font-size:1.12rem;line-height:1.85;background:var(--paper);border:1px solid var(--line);border-radius:.6rem;padding:1.1rem 1.3rem;margin:0 0 1.25rem}
+.passage .evidence{background:linear-gradient(var(--pen),var(--pen)) no-repeat 0 100%/100% 3px;padding-bottom:2px}
+/* a passage of several paragraphs: an optional title, a letter before each paragraph */
+.passage h3{font-family:var(--serif);font-size:1.1em;margin:0 0 .55em}
+.passage p{margin:0 0 .75em}
+.passage p:last-child{margin-bottom:0}
+.passage .para{font-family:var(--head);font-weight:700;color:var(--pen);margin-right:.2em}
+.aside{background:#E4EAF4;border-radius:.5rem;padding:.75rem 1rem;margin:0 0 1.25rem;color:var(--ink-soft)}
+.gap{display:inline-block;width:4.5em;border-bottom:2px solid var(--ink);vertical-align:baseline}
+
+/* exercises */
+.set{margin-bottom:2.75rem}
+.set > p.how{color:var(--ink-soft)}
+.q{background:var(--paper);border:2px solid var(--line);border-radius:.5rem;padding:1rem 1.1rem;margin-bottom:.9rem}
+.q.is-right{border-color:var(--ok)}
+.q.is-wrong{border-color:var(--bad)}
+.q .q-text{display:block;font-family:var(--serif);font-size:1.2rem;line-height:1.7;margin:0 0 .7rem}
+/* question text and answer buttons are set for English; class "th" marks ones written in Thai */
+.q .q-text.th{font-family:var(--sans);line-height:1.75}
+.choices.th{flex-direction:column;align-items:stretch}
+.choices.th button{font-family:var(--head);text-align:left}
+.q .q-text u{text-decoration-thickness:2px;text-underline-offset:.22em}
+.q .n{font-family:var(--head);font-weight:600;color:var(--ink-soft);margin-right:.5em}
+.choices{display:flex;flex-wrap:wrap;gap:.5rem}
+.choices button{font-family:var(--serif);font-weight:600;font-size:1rem;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:.4rem;padding:.5rem 1rem;cursor:pointer}
+.choices button:hover:not(:disabled){background:#E1E8FB}
+.choices button:disabled{cursor:default;opacity:.55}
+.choices button.correct{opacity:1;background:var(--ok);border-color:var(--ok);color:#fff}
+.choices button.chosen.wrong{opacity:1;background:var(--bad);border-color:var(--bad);color:#fff}
+.q input[type=text]{font-family:var(--serif);font-size:1.1rem;width:9.5em;padding:.5rem .65rem;border:2px solid var(--ink);border-radius:.35rem;background:#fff;color:var(--ink)}
+.q input[type=text]:disabled{background:#EDF1F7}
+.q .actions{display:flex;gap:.5rem;flex-wrap:wrap}
+.q .actions button{font:inherit;font-family:var(--head);font-weight:600;border-radius:.4rem;padding:.5rem 1rem;cursor:pointer;border:2px solid var(--pen);background:var(--pen);color:#fff}
+.q .actions button.reveal{background:transparent;color:var(--pen)}
+.q .actions button:disabled{opacity:.5;cursor:default}
+.q .why{margin:.8rem 0 0;line-height:1.7}
+/* .verdict is the "right" or "not right" lead that app.js puts in front of an explanation */
+.q .why .verdict{font-family:var(--head)}
+.q.is-right .why .verdict{color:var(--ok)}
+.q.is-wrong .why .verdict{color:var(--bad)}
+.score{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.5rem;background:var(--paper);border:2px solid var(--ink);border-radius:.6rem;padding:1rem 1.25rem}
+.score .num{font-family:var(--serif);font-weight:600;font-size:1.6rem}
+.score p{margin:0}
+/* questions to try again, listed under the score by app.js: one line each, cut short if it does not fit */
+.missed{background:var(--paper);border:1px solid var(--line);border-radius:.6rem;padding:1rem 1.25rem;margin-top:1.5rem}
+.missed h3{font-family:var(--head);font-weight:600;font-size:1rem;color:var(--ink-soft);margin:0 0 .25rem}
+.missed p{margin:0}
+.missed ul{list-style:none;margin:0;padding:0}
+.missed li{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0;padding:.5rem 0;border-bottom:1px solid var(--line)}
+.missed li:last-child{border-bottom:0;padding-bottom:0}
+.missed .what{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.missed .what b{font-family:var(--head);font-weight:600}
+.missed .retry{font:inherit;font-family:var(--head);font-weight:600;line-height:1.3;white-space:nowrap;color:var(--pen);background:transparent;border:2px solid var(--pen);border-radius:.4rem;padding:.5rem 1rem;cursor:pointer}
+.missed .retry:hover{background:#E1E8FB}
+
+/* ---------- guided lesson: one screen at a time ---------- */
+/* The stage is as wide as the kind of screen needs: clip screens use the whole width,
+   question screens stay a readable column. flow.js sets data-kind on .flow. */
+.wrap.wide{max-width:96rem}
+.wrap.wide .topbar{padding:.85rem 0}
+.flow{padding-bottom:6.5rem;--stage:60rem}
+.flow[data-kind="watch"]{--stage:100%}
+.flow[data-kind="read"]{--stage:78rem}
+.flow .screen{max-width:var(--stage);margin-inline:auto}
+.flow-head{padding:1rem 0 1rem}
+.flow-head .no{font-family:var(--head);font-weight:600;color:var(--ink-soft);margin:0 0 .6rem}
+.flow-head .meter{display:flex;align-items:center;gap:1rem}
+.progress{flex:1;height:.6rem;background:#D5DDEA;border-radius:.3rem;overflow:hidden}
+.progress span{display:block;height:100%;width:0;background:var(--pen);border-radius:.3rem;transition:width .25s ease}
+.flow-head .count{margin:0;font-size:.95rem;color:var(--ink-soft);white-space:nowrap}
+.screen .kind{font-family:var(--head);font-weight:600;color:var(--pen);margin:0 0 .15rem}
+.screen > h2{font-weight:700;font-size:clamp(1.5rem,3.4vw,2.1rem);margin:0 0 .85rem}
+.screen > h2:focus{outline:none}
+/* Clip screens: the clip is as large as the window height allows (30rem is everything
+   else on the screen: top bar, progress, heading, caption, controls, bottom bar), and the
+   key point sits beside it. On a narrow window the key point drops below. */
+.watch-grid{display:flex;flex-wrap:wrap;gap:1.25rem 1.75rem;align-items:flex-start}
+.watch-grid > [data-use="clip"]{flex:0 1 auto;width:clamp(18rem,calc((100vh - 30rem) * 1.7778),100%)}
+.watch-grid > .point{flex:1 1 17rem}
+@media (min-width:60rem){
+  .watch-grid{flex-wrap:nowrap}
+  .watch-grid > [data-use="clip"]{width:clamp(max(34rem,52%),calc((100vh - 30rem) * 1.7778),70%)}
+  .watch-grid > .point{font-size:clamp(1.0625rem,1.15vw,1.3rem)}
+  .watch-grid > .point h3{font-size:.85em}
+}
+.point{background:var(--paper);border:1px solid var(--line);border-radius:.6rem;padding:1rem 1.25rem}
+.point h3{font-family:var(--head);font-weight:600;font-size:1rem;color:var(--ink-soft);margin:0 0 .5rem}
+.point p{margin:0 0 .6em}
+.point ul,.point ol{margin:0 0 .4em;padding-left:1.3rem}
+.point li{margin-bottom:.35rem}
+.point .rules{list-style:none;padding:0}
+.point .rules li{padding:.5rem 0;border-bottom:1px solid var(--line);margin:0}
+.point .rules li:last-child{border-bottom:0}
+.point .rules .mark{font-weight:600;margin-right:.5rem}
+.point details{margin-top:.5rem}
+.point summary{cursor:pointer;font-family:var(--head);font-weight:600;color:var(--pen);padding:.3rem 0}
+.point .small{font-size:.95rem;color:var(--ink-soft);margin:.5rem 0 0}
+.point.after{margin-top:1.5rem}
+.clipbox .frame{position:relative;aspect-ratio:16/9;background:#0B1324;border:1px solid var(--line);border-radius:.6rem;overflow:hidden}
+.clipbox .frame video{width:100%;height:100%;aspect-ratio:auto;border:0;border-radius:0;cursor:pointer}
+.bigplay{position:absolute;inset:0;margin:auto;width:4.5rem;height:4.5rem;border:0;border-radius:50%;background:rgba(20,33,61,.85);cursor:pointer}
+.bigplay::before{content:'';position:absolute;left:1.8rem;top:1.35rem;border-style:solid;border-width:.9rem 0 .9rem 1.4rem;border-color:transparent transparent transparent #fff}
+.clipbox.is-playing .bigplay{display:none}
+.segbar{display:flex;align-items:center;gap:.75rem;margin-top:.7rem}
+.segbar button{font:inherit;font-family:var(--head);font-weight:600;line-height:1.3;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:.4rem;padding:.5rem .9rem;cursor:pointer;white-space:nowrap}
+.segbar button:hover{background:#E1E8FB}
+.seek{flex:1;min-width:2.5rem;height:.6rem;background:#D5DDEA;border-radius:.3rem;cursor:pointer;overflow:hidden}
+.seek span{display:block;height:100%;width:0;background:var(--ink)}
+.segtime{font-family:var(--serif);font-size:.95rem;color:var(--ink-soft);white-space:nowrap}
+.flow-nav{position:fixed;left:0;right:0;bottom:0;background:var(--page);border-top:1px solid var(--line);padding:.8rem 1.25rem}
+.flow-nav .inner{max-width:min(var(--stage),93.5rem);margin:0 auto;display:flex;justify-content:space-between;gap:1rem}
+.flow-nav button{font:inherit;font-family:var(--head);font-weight:600;font-size:1.05rem;line-height:1.3;border-radius:.5rem;padding:.7rem 1.5rem;cursor:pointer;border:2px solid var(--pen);background:transparent;color:var(--pen)}
+.flow-nav .prev{border-color:var(--line);color:var(--ink)}
+.flow-nav .prev:disabled{opacity:.4;cursor:default}
+.flow-nav .next{margin-left:auto}
+.flow-nav .next.ready{background:var(--pen);color:#fff}
+.flow .q{margin-bottom:0}
+.flow .q .q-text{font-size:clamp(1.35rem,1.5vw,1.7rem)}
+.flow .q .q-text.th{font-size:clamp(1.15rem,1.25vw,1.4rem)}
+.flow .choices button{font-size:clamp(1rem,1.1vw,1.25rem);padding:.6rem 1.2rem}
+.flow .passage{margin-bottom:0}
+/* clip box: caption directly under the picture, then one row of controls */
+.flow .clipbox{container-type:inline-size}
+.flow .clipbox .caption{margin-top:.7rem;min-height:0;font-size:1.05rem}
+@container (max-width:50rem){.flow .clipbox .caption{min-height:5em}}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.5rem;margin-top:.7rem}
+.controls .segbar{flex:1 1 20rem;margin-top:0}
+.controls .tools{margin-top:0}
+/* single-question screens sit in the middle of a tall window instead of hugging the top */
+@media (min-width:60rem) and (min-height:44rem){
+  .flow[data-kind="ask"] .screen:not([hidden]){display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - 17rem);padding-bottom:8vh}
+}
+.screen[hidden]{display:none !important}
+/* gap-fill screens: read the question first on a narrow screen; passage beside it on a wide one, like the real test */
+.screen:has([data-use="passage"]){display:grid;grid-template-columns:minmax(0,1fr);column-gap:1.25rem}
+.screen:has([data-use="passage"]) > .q{order:1}
+.screen:has([data-use="passage"]) > [data-use="passage"]{order:2;margin-top:1rem}
+@media (min-width:60rem){
+  .screen:has([data-use="passage"]){grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start}
+  .screen:has([data-use="passage"]) > .kind,.screen:has([data-use="passage"]) > h2{grid-column:1 / -1}
+  .screen:has([data-use="passage"]) > [data-use="passage"]{order:1;margin-top:0}
+  .screen:has([data-use="passage"]) > .q{order:2}
+}
+
+@media (max-width:40rem){
+  .topbar{flex-wrap:wrap;gap:.35rem 1rem}
+  .topbar .site{white-space:nowrap}
+  .topbar nav{display:flex;flex-wrap:wrap;gap:.2rem 1.1rem}
+  .topbar nav a{margin-left:0;white-space:nowrap}
+  .segbar{flex-wrap:wrap}
+  .segbar .seek{order:5;flex-basis:100%}
+  .flow-nav button{padding:.7rem 1rem;flex:1}
+  .missed .what{white-space:normal}
+  .table-wrap table{min-width:0}
+  .table-wrap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .table-wrap tr{display:block;border:1px solid var(--line);border-radius:.4rem;margin-bottom:.6rem;padding:.3rem 0;background:var(--paper)}
+  .table-wrap td{display:block;border:0;padding:.3rem .8rem}
+  .phases{flex-direction:column}
+  .lessons .row{grid-template-columns:2.2rem 1fr}
+  .lessons .state{grid-row:auto;grid-column:2}
+  .week .wk-state{margin-left:0;flex-basis:100%;padding-left:1.4rem}
+  .score-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .score-form .field.name{grid-column:1 / -1}
+  .score-form .button{grid-column:1 / -1;justify-self:start}
+  /* the score table is a stack of cards here, so each value carries its column heading beside it */
+  .score-log table{background:transparent}
+  .score-log td[data-label]{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:.75rem;align-items:baseline;white-space:normal}
+  .score-log td[data-label]::before{content:attr(data-label);font-family:var(--head);font-weight:600;font-size:.9rem;color:var(--ink-soft)}
+  .score-log td:last-child{width:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .week > summary::before{transition:none}
+  .demo .sentence .mark{transition:none}
+  .progress span{transition:none}
+}
+@media print{
+  body{background:#fff;font-size:11pt}
+  .topbar nav,.rail,.player,.foot,.q .actions,.score .button,.missed .retry{display:none}
+  .lesson-grid{display:block}
+}
