@@ -1,0 +1,23 @@
+/* The login box of account.js, the same on the front page, the course page and the study page. */
+dialog.acct{box-sizing:border-box;width:min(26rem,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);overflow:auto;padding:1.5rem;border:1px solid #C9D3E6;border-radius:1rem;
+  background:#fff;color:#16223A;font-family:'IBM Plex Sans Thai Looped',system-ui,sans-serif;font-size:1rem;line-height:1.7;text-align:left}
+dialog.acct::backdrop{background:rgba(12,24,54,.6)}
+.acct h2{margin:0 0 .4rem;font-family:'IBM Plex Sans Thai',system-ui,sans-serif;font-size:1.4rem;line-height:1.35}
+.acct p{margin:0 0 .9rem}
+.acct button{display:block;width:100%;min-height:2.9rem;margin:0 0 .7rem;padding:.4rem 1rem;border:2px solid #1D4ED8;border-radius:.6rem;background:#fff;color:#1D4ED8;
+  font:600 1rem/1.3 'IBM Plex Sans Thai',system-ui,sans-serif;cursor:pointer}
+.acct button:hover{background:#EAF0FF}
+.acct .acct-main,.acct [type=submit]{background:#1D4ED8;color:#fff}
+.acct .acct-main:hover,.acct [type=submit]:hover{background:#173FAF}
+.acct button:disabled{opacity:.55;cursor:default}
+.acct label{display:block;margin:0 0 .7rem;font-weight:600}
+.acct input{display:block;box-sizing:border-box;width:100%;min-height:2.9rem;margin-top:.2rem;padding:0 .8rem;border:1px solid #5A6A88;border-radius:.6rem;background:#fff;color:inherit;font:400 1rem 'IBM Plex Sans Thai Looped',system-ui,sans-serif}
+.acct .acct-or{color:#4C5B78}
+.acct .acct-msg{color:#A8261B;font-weight:600}
+.acct .acct-msg.good{color:#1F6B42}
+.acct h2:focus{outline:none}
+.acct .acct-msg:empty,.acct .acct-saved:empty{display:none}
+.acct .acct-links{display:flex;flex-wrap:wrap;gap:0 1rem;margin:0}
+.acct .acct-links button{width:auto;min-width:2.75rem;min-height:2.75rem;margin:0;padding:0;border:0;background:none;text-decoration:underline;text-underline-offset:.2em}
+.acct .acct-small{margin:.4rem 0 .6rem;font-size:.9rem;color:#4C5B78}
+.acct :focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}

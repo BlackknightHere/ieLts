@@ -1,5 +1,6 @@
 // Guided lesson: one screen at a time. A screen is a section of the clip with its key
-// point, a single practice question, or the finish screen. The clip and the passage are
+// point, a single practice question, a set of questions checked together, a writing or speaking
+// task (tasks.js), or the finish screen. The clip and the passage are
 // single elements that move into whichever screen is showing. A practice page has no clip:
 // everything about the clip below is skipped when the page has none.
 (function () {
@@ -13,6 +14,7 @@
   screens.forEach((sc, i) => { if (!sc.dataset.screen) sc.dataset.screen = 's' + (i + 1); });
   const ids = screens.map((sc) => sc.dataset.screen);
   const asks = screens.filter((s) => s.dataset.type === 'ask');
+  const sets = screens.filter((s) => s.dataset.type === 'set');
   const shared = {};
   flow.querySelectorAll('[data-shared]').forEach((el) => { shared[el.dataset.shared] = el; });
   const clip = shared.clip || null;
@@ -42,7 +44,22 @@
     each(stored.watched, (id, w) => { if (w === true) saved.watched[id] = true; });
   })();
   let lastSave = 0;
-  const save = () => { try { localStorage.setItem(storeKey, JSON.stringify(saved)); } catch (e) { /* progress is simply not kept */ } };
+  const raw = () => { try { return localStorage.getItem(storeKey); } catch (e) { return null; } };
+  let known = raw(); // the place as this page last read or wrote it
+  // A page that app.js has stopped (it is about to load again, or the learner started over) saves nothing.
+  // The steps still work on a page where app.js failed, so neither of its two calls is taken for granted.
+  const { stopped = () => false, stale = () => {} } = window.IELTS || {};
+  const save = () => {
+    if (stopped()) return;
+    try { localStorage.setItem(storeKey, JSON.stringify(saved)); known = raw(); } catch (e) { /* progress is simply not kept */ }
+  };
+  // Another tab took over clips watched on another device: they are kept with the ones of this page.
+  addEventListener('storage', (e) => {
+    if (e.key !== storeKey || !e.newValue) return;
+    try { Object.entries(JSON.parse(e.newValue).watched).forEach(([id, w]) => { if (w === true && ids.includes(id)) saved.watched[id] = true; }); } catch (err) { /* damaged: nothing to take */ }
+  });
+  // Brought back by Back after another copy of the lesson moved on: load again, at the newer place.
+  addEventListener('pageshow', (e) => { if (e.persisted && raw() !== known) stale(); });
 
   const meter = flow.querySelector('.progress');
   const meterFill = meter.querySelector('span');
@@ -69,6 +86,8 @@
   screens.forEach((sc) => {
     const kind = sc.querySelector('.kind');
     if (sc.dataset.type === 'ask') kind.textContent = 'ฝึก ข้อ ' + (asks.indexOf(sc) + 1) + ' จาก ' + asks.length;
+    if (sc.dataset.type === 'set') kind.textContent = (sc.querySelector('.qset[data-rec]') ? 'ฝึกฟัง' : 'ฝึก') + ' ชุด ' + (sets.indexOf(sc) + 1) + ' · ' + sc.querySelectorAll('.q').length + ' ข้อ';
+    if (sc.dataset.type === 'learn') kind.textContent = screens.slice(screens.indexOf(sc)).some((s) => s.querySelector('.q, .task')) ? 'อ่านก่อนฝึก' : 'อ่านหลังฝึก';
     if (sc.dataset.type === 'watch' && video) { const r = range(sc); kind.textContent = 'ดูคลิป ' + spoken(r.end - r.start); }
   });
 
@@ -109,6 +128,7 @@
       delete saved.times[ids[index]];
       saved.watched[ids[index]] = true;
       save();
+      if (window.IELTS && !stopped()) IELTS.touch(flow.dataset.lesson);
       video.pause();
       nextBtn.classList.add('ready');
     };
@@ -170,14 +190,15 @@
     back = -1;
     index = Math.max(0, Math.min(screens.length - 1, i));
     if (video) video.pause();
+    flow.querySelectorAll('audio').forEach((a) => a.pause()); // the recording of a set stops with its screen
     screens.forEach((sc, k) => { sc.hidden = k !== index; });
     const sc = screens[index];
-    // the stylesheet sizes the stage by kind: watch (wide), read (question beside a passage), ask, done
-    flow.dataset.kind = sc.dataset.type === 'ask' && sc.querySelector('[data-use="passage"]') ? 'read' : sc.dataset.type;
+    // the stylesheet sizes the stage by kind: watch (wide), read (questions beside a passage), learn, ask, set, write, speak, done
+    flow.dataset.kind = (sc.dataset.type === 'ask' || sc.dataset.type === 'set') && sc.querySelector('[data-use="passage"]') ? 'read' : sc.dataset.type;
     sc.querySelectorAll('[data-use]').forEach((slot) => {
       const node = shared[slot.dataset.use];
       if (!node) return;
-      slot.appendChild(node);
+      if (node.parentNode !== slot) slot.appendChild(node); // moving it would lose the place it is scrolled to
       node.hidden = false;
     });
     if (openSection && sc.dataset.type === 'watch') openSection(sc, startClip);
@@ -193,9 +214,25 @@
     window.scrollTo(0, 0);
     const heading = sc.querySelector('h2');
     if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
+    // Says which screen now shows, for scripts with something to stop on the screen being left (a
+    // recording of the learner's own voice, on a speaking task). The recording of a set was paused
+    // above; a set's countdown is not stopped: it keeps running, as the time does in the exam.
+    window.dispatchEvent(new CustomEvent('lesson:screen', { detail: ids[index] }));
   }
-  // A question screen is finished once its buttons or its input are locked.
+  // A question screen is finished once its buttons or its input are locked; a set once it is
+  // checked (app.js marks it data-mode="review", and keeps it so when a question is tried again);
+  // a write or speak screen once its task is sent or done (tasks.js marks it .is-done, on load too).
+  // A learn screen is only read, so Next is ready at once.
   function answered(sc) {
+    if (sc.dataset.type === 'learn') return true;
+    if (sc.dataset.type === 'set') {
+      const qsets = [...sc.querySelectorAll('.qset')];
+      return qsets.length > 0 && qsets.every((s) => s.dataset.mode === 'review');
+    }
+    if (sc.dataset.type === 'write' || sc.dataset.type === 'speak') {
+      const tasks = [...sc.querySelectorAll('.task')];
+      return tasks.length > 0 && tasks.every((t) => t.classList.contains('is-done'));
+    }
     return sc.dataset.type === 'ask' && !!sc.querySelector('.q .choices button:disabled, .q input:disabled');
   }
   const forward = () => (back >= 0 ? show(back, false) : show(index + 1, true));
@@ -204,6 +241,8 @@
   nextBtn.addEventListener('click', forward);
   flow.addEventListener('click', () => setTimeout(() => { if (answered(screens[index])) nextBtn.classList.add('ready'); }, 0));
   flow.addEventListener('keyup', (e) => { if (e.key === 'Enter' && answered(screens[index])) nextBtn.classList.add('ready'); });
+  // a speaking task can end without a click, when its time runs out (tasks.js says so)
+  window.addEventListener('lesson:task', () => { if (answered(screens[index])) nextBtn.classList.add('ready'); });
   document.addEventListener('keydown', (e) => {
     if (e.target.closest('input, textarea, select, [role="slider"]') || e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.key === 'ArrowRight' && index < screens.length - 1) forward();
@@ -217,10 +256,6 @@
     show(to, false);
     if (screens[from].dataset.type === 'done') { back = from; nextBtn.textContent = 'กลับไปจอสุดท้าย'; }
   });
-
-  // "Start over" (handled in app.js, which reloads the page) must not be undone by the save on leaving.
-  const resetBtn = flow.querySelector('.reset');
-  if (resetBtn) resetBtn.addEventListener('click', () => { seg = null; saved.screen = ids[0]; saved.times = {}; saved.watched = {}; save(); });
 
   // A ?step= link is a visit to that screen; without one the lesson opens where the learner left it.
   const asked = parseInt(new URLSearchParams(location.search).get('step'), 10);

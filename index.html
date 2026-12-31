@@ -4,52 +4,92 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>สมุดติว IELTS</title>
+<title>กูเทพอิง</title>
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/account.css">
 </head>
 <body>
-<div class="wrap">
+<div class="wrap home">
   <header class="topbar">
-    <a class="site" href="index.html">สมุดติว IELTS</a>
-    <nav><a href="#lessons">บทเรียน</a><a href="#scores">คะแนนซ้อม</a></nav>
+    <a class="site" href="ielts.html">กูเทพอิง</a>
+    <nav><a href="main.html#courses">คอร์สทั้งหมด</a><a href="#lessons">บทเรียน</a><a href="#scores">คะแนนซ้อม</a></nav>
   </header>
 
   <main>
+    <!-- home.js fills the greeting: the learner's name, what to study now, and the score so far -->
+    <section class="hello" aria-labelledby="hello-name">
+      <div class="hello-say">
+        <h1 id="hello-name">สวัสดี</h1>
+        <p id="hello-next"></p>
+        <p><span id="hello-score"></span> <a id="hello-weak" href="#weak" hidden>ดูจุดอ่อน</a></p>
+      </div>
+      <div class="hello-side">
+        <button type="button" class="link" id="name-edit" hidden>แก้ชื่อ</button>
+        <form id="name-form" hidden>
+          <label for="name-in">ให้เรียกคุณว่าอะไร</label>
+          <span class="row"><input id="name-in" name="nickname" type="text" maxlength="40" autocomplete="nickname"><button class="button quiet" id="name-save" type="submit">บันทึกชื่อ</button></span>
+          <span class="msg" id="name-msg" role="status"></span>
+        </form>
+        <div class="account" id="account"></div>
+      </div>
+    </section>
     <!-- shown by home.js only when the browser refuses to keep data -->
     <p class="notice" id="storage-note" hidden>เบราว์เซอร์นี้ไม่ยอมให้เก็บข้อมูล ความคืบหน้า งานฝึกที่ติ๊ก และคะแนนซ้อมจะไม่ถูกบันทึก ลองเปิดด้วย Chrome หน้าต่างปกติ ไม่ใช่หน้าต่างไม่ระบุตัวตน</p>
 
-    <section class="hero">
-      <h1>เรียน IELTS ทีละบท ให้ถึง 5.5 ถึง 6.0</h1>
-      <p class="lead">แต่ละบทมีคลิปสั้น ใจความสำคัญ และแบบฝึกที่เฉลยพร้อมเหตุผล เริ่มจาก Reading กับ Grammar ก่อน</p>
-
-      <div class="demo">
-        <p class="sentence" lang="en">A <span class="mark adj">German</span> <span class="mark noun">inventor</span> <span class="mark adv">quickly</span> <span class="mark verb">built</span> a <span class="mark adj">wooden</span> <span class="mark noun">machine</span>.</p>
-        <div class="legend">
-          <button type="button" data-type="noun" aria-pressed="false">noun</button>
-          <button type="button" data-type="verb" aria-pressed="false">verb</button>
-          <button type="button" data-type="adj" aria-pressed="false">adjective</button>
-          <button type="button" data-type="adv" aria-pressed="false">adverb</button>
-          <p class="hint">กดชนิดของคำ เพื่อดูว่าคำไหนในประโยคเป็นชนิดนั้น</p>
+    <!-- Two columns on a wide screen: the lesson to study next and the whole course on the left,
+         the path of lessons on the right. One column on a narrow screen. -->
+    <section class="home-grid" id="lessons">
+      <div class="home-side">
+        <!-- home.js fills the whole card: until it has run, it names no lesson, so nothing wrong can show or be tapped -->
+        <div class="card next-card">
+          <a class="cover" id="continue-cover-link" href="#lessons" tabindex="-1" aria-hidden="true"></a>
+          <div class="in">
+            <p class="lab" id="continue-stage"></p>
+            <h2 class="title" id="continue-where"></h2>
+            <span class="meter" id="continue-bar" aria-hidden="true"><span></span></span>
+            <p class="nums" id="continue-nums"></p>
+            <a class="button study" id="continue" href="#lessons">เรียน</a>
+            <a class="to-task" id="continue-pretest" href="#pretest" hidden>ยังไม่ได้ทำทดสอบก่อนเรียน ทำก่อนก็ได้</a>
+            <a class="to-task" id="continue-task" href="#lessons" hidden></a>
+          </div>
+        </div>
+        <div class="card course-line">
+          <p><b>ทั้งคอร์ส</b> <span id="course-done"></span></p>
+          <span class="meter" id="course-bar" aria-hidden="true"><span></span></span>
         </div>
       </div>
 
-      <!-- home.js points this at the lesson to study next and says where the learner is -->
-      <div class="continue">
-        <a class="button" id="continue" href="lessons/01-word-types.html">เริ่มบทที่ 1</a>
-        <p class="where" id="continue-where"></p>
+      <div class="home-path">
+        <h2>บทเรียน</h2>
+        <p class="sub">เริ่มจากทดสอบก่อนเรียน แล้วเรียนไปตามเลขบท แบ่งเป็น 4 ช่วง คือ อ่าน ฟัง เขียน พูด ระหว่างทางมีงานฝึกจากข้อสอบจริง ทำนอกเว็บนี้แล้วกลับมาติ๊ก</p>
+        <a class="to-papers" href="#papers">หาข้อสอบจริงได้จากไหน</a>
+        
+        <div class="stage-list" id="stages"></div>
       </div>
     </section>
 
-    <section class="block" id="lessons">
-      <h2>บทเรียน</h2>
-      <p class="sub">เริ่มจากทดสอบก่อนเรียน แล้วเรียนไปตามเลขบท แบ่งเป็น 4 ช่วง คือ อ่าน ฟัง เขียน พูด ท้ายแต่ละช่วงมีงานฝึกจากข้อสอบจริงที่ทำบนกระดาษแล้วกลับมาติ๊ก บทที่มีป้าย ร่าง เรียนได้ครบทุกขั้น แต่คลิปยังใช้เสียงพากย์ทดลอง บทที่ขึ้นว่ายังไม่เปิดเป็นหัวข้อที่วางไว้ ยังไม่ได้ทำ</p>
-      <div class="stage-list" id="stages"></div>
+    <section class="block" id="weak">
+      <h2>จุดอ่อนของคุณ</h2>
+      <p class="sub">บทและหน้าฝึกที่ยังตอบผิดหลายข้อ เรียงจากที่ควรทบทวนก่อน กด กลับไปทบทวน จะเจอรายการข้อที่พลาด แล้วกด ลองใหม่ ทีละข้อ พอตอบถูกเกือบหมด ชื่อบทจะหายไปจากตรงนี้</p>
+      <p class="empty" id="weak-empty" hidden></p>
+      <ol class="weak-pages" id="weak-pages"></ol>
+      <h3 id="weak-skills-title" hidden>ตอบถูกตั้งแต่ครั้งแรก แยกตามทักษะ</h3>
+      <ul class="weak-skills" id="weak-skills"></ul>
     </section>
 
     <section class="block" id="scores">
       <h2>คะแนนซ้อมจากข้อสอบจริง</h2>
       <p class="sub">ทำข้อสอบจริง ตรวจกับเฉลย แล้วใส่จำนวนข้อที่ถูก ใส่ทักษะเดียวก็ได้</p>
+      <div class="papers" id="papers">
+        <h3>หาข้อสอบจากไหน</h3>
+        <ul>
+          <li><b>ทดสอบก่อนเรียน และทำเต็มชุดให้ได้คะแนน</b> ทำบนคอมเหมือนวันสอบ ฟรี ส่งผล Reading กับ Listening ทางอีเมล จึงต้องกรอกชื่อกับอีเมล<span class="links"><a href="https://www.britishcouncil.or.th/en/exam/ielts/prepare/ielts-computer-familiarisation-test" target="_blank" rel="noopener">ชุดซ้อมของ British Council</a></span></li>
+          <li><b>งานฝึก Reading ทีละบทความ และซ้อมหลายชุด</b> หนังสือ Cambridge IELTS Academic เล่มจริง มีข้อสอบเต็มชุดพร้อมเฉลย แนะนำให้ซ้อมกับข้อสอบ Cambridge</li>
+          <li><b>ฝึกทีละแบบโจทย์</b> โจทย์สั้น ๆ ของ British Council มีไฟล์เฉลย ไม่ต้องสมัคร<span class="links"><a href="https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/reading" target="_blank" rel="noopener">Reading</a> <a href="https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/listening" target="_blank" rel="noopener">Listening</a> <a href="https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/writing" target="_blank" rel="noopener">Writing</a> <a href="https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic/speaking" target="_blank" rel="noopener">Speaking</a></span></li>
+          <li><b>ลองหน้าจอแบบวันสอบ</b> ไม่ต้องสมัคร แต่ยังไม่พบเฉลยของชุดเต็ม จึงเหมาะกับลองหน้าจอมากกว่าเก็บคะแนน<span class="links"><a href="https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test" target="_blank" rel="noopener">ตัวอย่างทางการของ ielts.org</a></span></li>
+        </ul>
+      </div>
       <form class="score-form" id="score-form" novalidate>
         <div class="field name">
           <label for="score-name">ชื่อข้อสอบ</label>
@@ -77,7 +117,7 @@
 
     <section class="block" id="backup">
       <h2>สำรองข้อมูล</h2>
-      <p class="sub">ความคืบหน้าและคะแนนเก็บอยู่ในเบราว์เซอร์นี้ที่เดียว ถ้าล้างข้อมูลเบราว์เซอร์หรือเปลี่ยนเครื่อง ข้อมูลจะหาย บันทึกไฟล์สำรองไว้เป็นระยะ และเปิดเว็บด้วยวิธีเดิมทุกครั้ง</p>
+      <p class="sub" id="kept-where">ความคืบหน้าและคะแนนเก็บอยู่ในเบราว์เซอร์นี้ที่เดียว ถ้าล้างข้อมูลเบราว์เซอร์หรือเปลี่ยนเครื่อง ข้อมูลจะหาย บันทึกไฟล์สำรองไว้เป็นระยะ และเปิดเว็บด้วยวิธีเดิมทุกครั้ง</p>
       <div class="backup-actions">
         <button type="button" class="button quiet" id="backup-save">บันทึกไฟล์สำรอง</button>
         <button type="button" class="button quiet" id="backup-open">กู้จากไฟล์</button>
@@ -96,10 +136,13 @@
     </section>
   </main>
 
-  <footer class="foot">ความคืบหน้าและคะแนนเก็บอยู่ในเบราว์เซอร์เครื่องนี้เท่านั้น บันทึกไฟล์สำรองไว้เป็นระยะ</footer>
+  <footer class="foot">กูเทพอิง ห้องเรียน IELTS</footer>
 </div>
 <script src="assets/course.js"></script>
 <script src="assets/app.js"></script>
 <script src="assets/home.js"></script>
+<script src="assets/account-config.js"></script>
+<script src="assets/sync.js"></script>
+<script src="assets/account.js"></script>
 </body>
 </html>

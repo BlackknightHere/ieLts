@@ -1,9 +1,14 @@
-/* Exam-paper look: cool paper, navy ink, and four highlighter colours that always
-   mean the same four word types. Thai is set in Plex Sans Thai, exam English in Plex Serif. */
+/* Plain study-app look: light grey page, white cards, near-black ink, a muted blue (--pen) for
+   study buttons, progress and links, a brick accent for practice tasks, and four highlighter
+   colours that always mean the same four word types. Text colours are only used on the
+   backgrounds checked in video/test/palette.test.mjs; --accent is for borders and fills, not text.
+   Thai is set in Plex Sans Thai, exam English in Plex Serif. */
 :root{
-  --page:#EEF2F7; --paper:#FBFCFE; --ink:#14213D; --ink-soft:#4A5672; --line:#CBD4E3;
+  --page:#F3F4F6; --paper:#FFFFFF; --ink:#1C2230; --ink-soft:#5A6272; --line:#E2E5EA;
   --noun:#8EC5FF; --verb:#FFA69E; --adj:#9BE7A4; --adv:#FFE27A;
-  --pen:#1F4FD8; --ok:#17693A; --bad:#A8261B;
+  --pen:#2D5BA6; --pen-dark:#244A88; --pen-soft:#E7EDF7;
+  --accent:#C0743A; --accent-ink:#8F4A18; --accent-soft:#F6EADF;
+  --ok:#2E7A4F; --ok-soft:#EAF5EE; --bad:#A8261B;
   --sans:'IBM Plex Sans Thai Looped',system-ui,sans-serif;
   --head:'IBM Plex Sans Thai','IBM Plex Sans Thai Looped',system-ui,sans-serif;
   --serif:'IBM Plex Serif',Georgia,serif;
@@ -35,90 +40,190 @@ p{margin:0 0 1em}
 
 .button{display:inline-block;font-family:var(--head);font-weight:600;font-size:1.05rem;line-height:1.3;color:#fff;background:var(--pen);
   border:2px solid var(--pen);border-radius:.5rem;padding:.7rem 1.3rem;text-decoration:none;cursor:pointer}
-.button:hover{background:#173DAE;border-color:#173DAE}
+.button:hover{background:var(--pen-dark);border-color:var(--pen-dark)}
 .button.quiet{background:transparent;color:var(--pen)}
-.button.quiet:hover{background:#E1E8FB}
+.button.quiet:hover{background:var(--pen-soft)}
 
 /* ---------- home ---------- */
-.hero{padding:3.5rem 0 3rem}
-.hero h1{font-weight:700;font-size:clamp(2.1rem,5.2vw,3.9rem);letter-spacing:-.015em;max-width:16em}
-.hero .lead{font-size:1.15rem;max-width:36rem;margin:1.1rem 0 2.25rem;color:var(--ink-soft)}
-.demo{background:var(--paper);border:1px solid var(--line);border-radius:.75rem;padding:clamp(1.25rem,3vw,2.25rem);margin-bottom:2rem}
-.demo .sentence{font-family:var(--serif);font-size:clamp(1.6rem,4.6vw,3.3rem);line-height:1.5;margin:0 0 1.25rem}
-.demo .sentence .mark{transition:background-size .25s ease}
-.demo[data-only] .sentence .mark{background-size:0 82%}
-.demo[data-only="noun"] .sentence .mark.noun,
-.demo[data-only="verb"] .sentence .mark.verb,
-.demo[data-only="adj"] .sentence .mark.adj,
-.demo[data-only="adv"] .sentence .mark.adv{background-size:100% 82%}
-.demo .legend{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
-.demo .legend button{font-family:var(--serif);font-weight:600;font-size:1.05rem;color:var(--ink);border:2px solid transparent;border-radius:.4rem;padding:.5rem 1rem;cursor:pointer}
-.demo .legend button[data-type="noun"]{background:var(--noun)} .demo .legend button[data-type="verb"]{background:var(--verb)}
-.demo .legend button[data-type="adj"]{background:var(--adj)} .demo .legend button[data-type="adv"]{background:var(--adv)}
-.demo .legend button[aria-pressed="true"]{border-color:var(--ink)}
-.demo .hint{margin:0 0 0 .4rem;color:var(--ink-soft);font-size:.95rem}
-
-.block{padding:2.5rem 0 0}
-.block > h2{font-weight:700;font-size:1.75rem;margin-bottom:1rem}
-.block > .sub{color:var(--ink-soft);max-width:40rem}
-
-.lessons{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
-.lessons li{border-bottom:1px solid var(--line)}
-.lessons .row{display:grid;grid-template-columns:3rem 1fr auto;gap:.25rem 1rem;align-items:baseline;padding:1.1rem 0;color:inherit;text-decoration:none}
-.lessons .no{font-family:var(--serif);font-weight:600;font-size:1.6rem;color:var(--pen)}
-.lessons .title{font-family:var(--head);font-weight:600;font-size:1.25rem}
-.lessons .meta{grid-column:2;color:var(--ink-soft);font-size:.98rem}
-.lessons .state{grid-row:1;grid-column:3;font-size:.95rem;color:var(--ink-soft);white-space:nowrap}
-.lessons a.row:hover .title{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
-.lessons .soon .no,.lessons .soon .title{color:var(--ink-soft)}
-/* a draft lesson: written, its clip still has the trial voice */
-.lessons a.row .tag{display:inline-block;margin-right:.15rem;padding:.05rem .5rem;border:1.5px solid var(--pen);border-radius:.35rem;font-size:.85rem;font-weight:600;line-height:1.5;color:var(--pen);vertical-align:.12em}
-/* the kind of a lesson (Grammar, Reading, ...) after its title, and the line of what it gives the learner */
-.lessons .kind{display:inline-block;margin-left:.2rem;padding:0 .5rem;border:1.5px solid var(--line);border-radius:.35rem;font-family:var(--head);font-size:.8rem;font-weight:600;line-height:1.6;color:var(--ink-soft);vertical-align:.15em;white-space:nowrap}
-.lessons .gain{grid-column:2;color:var(--ink-soft);font-size:.98rem}
-
-/* the lesson to study next, under the demo: home.js fills in the link and the line beside it */
-.continue{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.25rem}
-.continue .where{margin:0;color:var(--ink-soft)}
+/* Laid out like a study app: a white top bar, then cards on the grey page. On a wide screen the
+   continue card and the whole-course line sit on the left and the path of lessons on the right. */
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.wrap.home{max-width:76rem}
+/* the white of the bar and its bottom line reach both edges of the window without widening the page */
+.wrap.home > .topbar{align-items:center;padding:.4rem 0;border-bottom:0;
+  border-image:linear-gradient(to top,var(--line) 1px,var(--paper) 1px) fill 0 / 0 / 0 100vmax}
+.wrap.home > .topbar .site{display:inline-flex;align-items:center;min-height:2.75rem}
+.wrap.home > .topbar nav{display:flex;gap:.25rem}
+.wrap.home > .topbar nav a{display:inline-flex;align-items:center;min-height:2.75rem;margin:0;padding:0 .85rem;border-radius:.6rem;
+  font-family:var(--head);font-weight:600;color:var(--ink-soft);text-decoration:none}
 /* shown only when the browser refuses to keep data */
 .notice{background:var(--paper);border:2px solid var(--bad);border-radius:.5rem;padding:.75rem 1rem;margin:1.5rem 0 0}
 
-/* the course as one path: the pretest, then four stages by skill. home.js builds these from course.js */
-.stage-list{border-top:2px solid var(--ink);margin-top:1.5rem}
-.stage-list .stage{border-bottom:1px solid var(--line)}
-.stage-list .stage > summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .9rem;padding:.9rem 0;cursor:pointer;list-style:none}
+/* the greeting over the two columns: words on the left, the name and the account on the right */
+.hello{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem 2rem;padding-top:1.1rem}
+.hello h1{font-weight:700;font-size:1.5rem;overflow-wrap:anywhere}
+.hello p{margin:0;font-size:1rem;line-height:1.6}
+.hello-side{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem}
+.hello .link{min-height:2.75rem;padding:0 .4rem;border:0;background:none;color:var(--pen);font:600 .95rem/1.4 var(--head);text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.hello a{display:inline-flex;align-items:center;min-height:2.75rem;font-weight:600}
+.hello form:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .7rem}
+.hello label{font-size:.95rem}
+.hello .row{display:flex;gap:.5rem}
+.hello input{width:10rem;min-height:2.75rem;font:inherit;font-size:1rem;color:var(--ink);background:var(--paper);border:1px solid var(--ink-soft);border-radius:.5rem;padding:0 .75rem}
+.hello .button{min-height:2.75rem;padding:.3rem 1rem;font-size:1rem}
+.hello [hidden]{display:none}
+/* the weak points: pages missed most, then each skill */
+.weak-pages{list-style:none;margin:0 0 1.5rem;padding:0}
+.weak-pages li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem 1.5rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
+.weak-pages .what{display:block;font-family:var(--head);font-weight:600}
+.weak-pages .miss{color:var(--ink-soft)}
+.hello .msg{margin:0;color:var(--bad);font-size:.95rem}
+.hello .msg:empty{display:none}
+#weak h3{margin:0 0 .6rem;font-size:1.05rem}
+.weak-skills{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem 2rem}
+.weak-skills span{color:var(--ink-soft)}
+.weak-skills .meter{margin-top:.3rem}
+
+.home-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;padding-top:1.1rem;scroll-margin-top:16rem} /* the links to #lessons land with the top bar in view */
+.home-side{display:flex;flex-direction:column;gap:1rem}
+.home-side .card{background:var(--paper);border:1px solid var(--line);border-radius:1rem}
+/* the continue card: home.js points it at the lesson to study next */
+.next-card{overflow:hidden}
+.next-card .cover{position:relative;display:block;aspect-ratio:16/9;background:var(--page);border-bottom:1px solid var(--line)}
+.next-card .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center} /* the words of a title card sit on its left */
+/* a play sign in the corner of the picture, clear of the words on it: the picture is a link to the lesson too */
+.next-card .cover::after{content:'';position:absolute;right:.6rem;bottom:.6rem;width:2.75rem;height:2.75rem;border-radius:50%;background:var(--ink);opacity:.8}
+.next-card .cover::before{content:'';position:absolute;z-index:1;right:1.4rem;bottom:1.425rem;border-style:solid;border-width:.55rem 0 .55rem .85rem;border-color:transparent transparent transparent #fff}
+.next-card .in{display:flex;flex-direction:column;gap:.55rem;padding:1rem 1.15rem 1.15rem}
+.next-card .lab{margin:0;font-family:var(--head);font-weight:600;font-size:.9rem;line-height:1.45;color:var(--pen)}
+.next-card .title{font-weight:700;font-size:1.3rem;line-height:1.35}
+.next-card .nums{margin:0;font-size:.92rem;line-height:1.45;color:var(--ink-soft)}
+.home .button.study{display:flex;align-items:center;justify-content:center;min-height:3rem;margin-top:.25rem;border-radius:.75rem;font-size:1.1rem}
+.next-card .to-task{display:flex;align-items:center;justify-content:center;min-height:2.75rem;margin-top:-.25rem;text-align:center;font-family:var(--head);font-weight:600;font-size:.95rem;line-height:1.4}
+.next-card [hidden]{display:none} /* the display set above would win over hidden: the two links, and the cover of a practice page */
+/* a bar for a share done; the numbers beside it say the same in words */
+.home .meter{display:block;height:.5rem;border-radius:.25rem;background:var(--line);overflow:hidden}
+.home .meter span{display:block;width:0;height:100%;border-radius:.25rem;background:var(--pen)}
+.course-line{display:flex;flex-direction:column;gap:.45rem;padding:.8rem 1.15rem .95rem}
+.course-line p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 1rem;margin:0;font-size:.95rem;line-height:1.5}
+.course-line b{font-family:var(--head)}
+.course-line p span{color:var(--ink-soft)}
+.home-path > h2{font-weight:700;font-size:1.35rem;margin:0 0 .2rem}
+.home-path > .sub{max-width:46rem;margin:0 0 1.1rem;font-size:.95rem;line-height:1.7;color:var(--ink-soft)}
+/* the picture beside the words while the card has the whole width; above them on a phone */
+@media (min-width:40rem) and (max-width:63.99rem){
+  .next-card{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+  .next-card .cover{aspect-ratio:auto;min-height:11rem;border-bottom:0;border-right:1px solid var(--line)}
+  .next-card:has(.cover[hidden]){display:block}
+}
+/* a short wide window (an iPad on its side): a lower picture, so the whole card stays in view under the greeting */
+@media (min-width:64rem) and (max-height:50rem){ .next-card .cover{aspect-ratio:12/5} .next-card .cover img{object-position:left 15%} }
+/* two columns; the left one stays in view while the path scrolls, and scrolls itself if the window is too short */
+@media (min-width:64rem){
+  .home-grid{grid-template-columns:clamp(22.5rem,32vw,25rem) minmax(0,1fr);align-items:start}
+  .home-side{position:sticky;top:1.5rem;max-height:calc(100vh - 3rem);max-height:calc(100dvh - 3rem);overflow:auto}
+}
+
+/* The course as one path, built by home.js from course.js: the pretest, then four stages by skill.
+   Every lesson and practice task is a card beside a round dot on one vertical line. A lesson is
+   done (a green dot with a tick), now (the lesson the continue card offers, with the big study
+   button), todo, or lock (not released: dashed and compact). A practice task has its tick box in the dot. */
+.lessons{list-style:none;margin:0;padding:0;position:relative}
+.lessons::before{content:'';position:absolute;left:1.375rem;top:1.75rem;bottom:.65rem;width:2px;margin-left:-1px;background:var(--line)}
+.lessons > li{position:relative;margin:0 0 .65rem 3.6rem;background:var(--paper);border:1px solid var(--line);border-radius:.9rem}
+.lessons .row{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .75rem;min-height:3.5rem;padding:.7rem 1rem;color:inherit;text-decoration:none;border-radius:inherit}
+/* the dot, on the line left of the card (1px: the card's border) */
+.lessons .no{position:absolute;z-index:1;left:calc(-3.6rem - 1px);top:.375rem;display:flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;
+  border:2px solid var(--line);border-radius:50%;background:var(--paper);font-family:var(--serif);font-weight:600;font-size:1.05rem;line-height:1;color:var(--ink-soft)}
+.lessons .title{order:0;flex:1 1 100%;min-width:0;font-family:var(--head);font-weight:600;font-size:1.1rem;line-height:1.45}
+.lessons .gain{order:1;flex-basis:100%;font-size:.95rem;line-height:1.6;color:var(--ink-soft)}
+.lessons .meta{order:2;flex-basis:100%;font-size:.88rem;line-height:1.6;color:var(--ink-soft)}
+.lessons .state{order:3;font-size:.9rem;line-height:1.6;color:var(--ink-soft)}
+.lessons .again{order:4;margin-left:auto;display:inline-flex;align-items:center;min-height:2.25rem;padding:0 .9rem;border:2px solid var(--line);border-radius:.6rem;
+  font-family:var(--head);font-weight:600;font-size:.9rem;line-height:1.3;color:var(--pen)}
+.lessons .nums{order:5;flex-basis:100%;margin-top:.2rem;font-size:.9rem;line-height:1.5;color:var(--ink-soft)}
+.lessons .meter{order:6;flex-basis:100%;margin-top:.15rem}
+.lessons .study{order:7;flex-basis:100%;display:flex;align-items:center;justify-content:center;min-height:3rem;margin-top:.6rem;border-radius:.75rem;
+  background:var(--pen);color:#fff;font-family:var(--head);font-weight:600;font-size:1.1rem;line-height:1.3}
+/* a draft lesson: written, its clip still has the trial voice */
+.lessons a.row .tag{display:inline-block;margin-right:.15rem;padding:0 .5rem;border:1.5px solid var(--pen);border-radius:.35rem;font-size:.82rem;font-weight:600;line-height:1.5;color:var(--pen);vertical-align:.12em}
+/* the kind of a lesson (Grammar, Reading, ...) after its title */
+.lessons .kind{display:inline-block;margin-left:.3rem;padding:0 .55rem;border-radius:1rem;background:var(--pen-soft);font-family:var(--head);font-size:.78rem;font-weight:600;line-height:1.7;color:var(--pen-dark);vertical-align:.15em;white-space:nowrap}
+.lessons > li.done .no{border-color:var(--ok);background:var(--ok);color:transparent} /* the number stays for a screen reader */
+.lessons > li.done .no::after{content:'';position:absolute;left:50%;top:50%;width:.5rem;height:.95rem;border:solid #fff;border-width:0 3px 3px 0;transform:translate(-50%,-62%) rotate(45deg)}
+.lessons > li.done .state{color:var(--ok)}
+.lessons > li.done .meta{display:none} /* how long the lesson takes matters before it, not after */
+.lessons > li.now{border-color:var(--pen);box-shadow:inset 0 0 0 1px var(--pen);background:var(--pen-soft)}
+.lessons > li.now .no{border-color:var(--pen);background:var(--pen);color:#fff;box-shadow:0 0 0 .3rem var(--pen-soft)}
+.lessons > li.now .kind{background:var(--paper)}
+.lessons > li.now .state{color:var(--ink-soft)}
+.lessons > li.lock{border-style:dashed;background:transparent}
+.lessons > li.lock .row{min-height:2.75rem;align-items:center;padding:.35rem 1rem}
+.lessons > li.lock .no{top:0;border-style:dashed;background:var(--page)}
+.lessons > li.lock .title{flex:1 1 12rem;font-size:1rem;color:var(--ink-soft)}
+.lessons > li.lock .state{order:0}
+.lessons > li.lock .gain{display:none}
+.lessons > li.lock .kind{background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink-soft)}
+/* a practice task from a real test paper: the tick box sits in the dot, in the accent colour, green once ticked */
+.lessons .practice .row{align-items:center;cursor:pointer}
+.lessons .practice .no{border-color:var(--accent);background:var(--accent-soft)}
+.lessons .practice:has(input:checked) .no{border-color:var(--ok);background:var(--ok-soft)}
+.lessons .practice input{display:block;width:1.3rem;height:1.3rem;margin:0;accent-color:var(--ok);cursor:pointer}
+.lessons .practice input:disabled{cursor:default}
+.lessons .practice .title{flex:1 1 12rem;font-family:var(--sans);font-weight:400;font-size:1rem;line-height:1.6}
+.lessons .practice .state{order:0}
+.lessons .practice .kind{background:var(--accent-soft);color:var(--accent-ink)}
+/* a practice page: a dashed dot with no number, solid once done */
+.lessons > li.drill:not(.done):not(.now) .no{border-style:dashed;border-color:var(--ok)}
+.lessons .drill .kind{background:var(--ok-soft);color:var(--ok)}
+
+.stage-list .stage{margin:0 0 1rem}
+.stage-list .stage > summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .9rem;margin:0 0 .75rem;padding:.75rem 1.1rem;background:var(--paper);border:1px solid var(--line);border-radius:.9rem;cursor:pointer;list-style:none}
+.stage-list .stage:not([open]) > summary{margin-bottom:0}
 .stage-list .stage > summary::-webkit-details-marker{display:none}
 /* the arrow sits by the first line of the name (.92rem: half that line, less half the arrow), also when the name wraps */
 .stage-list .stage > summary::before{content:'';flex:none;align-self:flex-start;width:.5rem;height:.5rem;margin:.92rem .2rem 0 .25rem;border-right:2px solid var(--pen);border-bottom:2px solid var(--pen);transform:rotate(-45deg);transition:transform .15s ease}
 .stage-list .stage[open] > summary::before{transform:rotate(45deg)}
 .stage-list .st-head{flex:1 1 0;min-width:0}
-.stage-list .st-name{font-family:var(--head);font-weight:700;font-size:1.3rem;margin-right:.6rem}
+.stage-list .st-name{font-family:var(--head);font-weight:700;font-size:1.2rem;margin-right:.6rem}
 .stage-list .st-skills{color:var(--ink-soft);white-space:nowrap}
-.stage-list .st-state{margin-left:auto;font-size:.95rem;color:var(--ink-soft);white-space:nowrap}
+.stage-list .st-state{margin-left:auto;font-size:.92rem;color:var(--ink-soft);white-space:nowrap}
 /* the goal sits on its own line, under the name (1.85rem: the arrow, its margins and the gap) */
-.stage-list .st-goal{flex-basis:100%;padding-left:1.85rem;font-size:.95rem;color:var(--ink-soft)}
-.stage-list .stage > summary:hover .st-name{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
-.stage-list .stage .lessons{border-top:1px solid var(--line);margin-bottom:.75rem}
-.stage-list .stage .lessons li:last-child{border-bottom:0}
-.stage-list .stage .lessons .row{padding:.9rem 0}
-.stage-list .tasks-head{font-family:var(--head);font-weight:600;font-size:.95rem;color:var(--ink-soft);margin:0;padding:.4rem 0 .2rem}
-/* a practice task from a real test paper: a tick box where a lesson has its number */
-.lessons .practice .row{cursor:pointer}
-.lessons .practice .no{align-self:center;line-height:1}
-.lessons .practice input{display:block;width:1.3rem;height:1.3rem;margin:0;accent-color:var(--pen);cursor:pointer}
-.lessons .practice input:disabled{cursor:default}
-.lessons .practice .title{font-family:var(--sans);font-weight:400;font-size:1.0625rem}
-/* the pretest, first on the path, above the stages: a practice task set like a lesson, with a link to the score log */
-.stage-list .lessons.pretest{border-top:0}
-.stage-list .pretest .practice .title{font-family:var(--head);font-weight:600;font-size:1.25rem}
-.stage-list .pretest .gain{margin:-.6rem 0 0;padding:0 0 .7rem 4rem}
-.stage-list .pretest .to-scores{display:flex;align-items:center;width:fit-content;min-height:2.75rem;font-family:var(--head);font-weight:600}
+.stage-list .st-goal{flex-basis:100%;padding-left:1.85rem;font-size:.92rem;color:var(--ink-soft)}
+/* the pretest, first on the path, above the stages: a practice task with a link to the score log */
+.stage-list .lessons.pretest{margin-bottom:1rem}
+.stage-list .lessons.pretest::before{display:none}
+.stage-list .pretest .practice .title{font-family:var(--head);font-weight:600;font-size:1.1rem}
+.stage-list .practice > .gain{margin:-.35rem 0 0;padding:0 1rem .5rem;font-size:.95rem;line-height:1.6;color:var(--ink-soft)}
+.stage-list .practice .to-scores{display:flex;align-items:center;width:fit-content;min-height:2.75rem;font-family:var(--head);font-weight:600}
 
-/* score log and backup */
+/* the score log and the backup: a card each, under the path */
+.block{margin-top:1.5rem;padding:1.25rem 1.5rem 1.5rem;background:var(--paper);border:1px solid var(--line);border-radius:1rem}
+.block > h2{font-weight:700;font-size:1.35rem;margin-bottom:.5rem}
+.block > .sub{color:var(--ink-soft);max-width:44rem}
+.home .foot{margin-top:2.5rem}
+@media (hover:hover){
+  .wrap.home > .topbar nav a:hover{color:var(--pen);background:var(--pen-soft)}
+  .lessons a.row:hover .title{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+  .lessons a.row:hover .study{background:var(--pen-dark)}
+  .stage-list .stage > summary:hover .st-name{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+  .score-log .remove:hover{background:var(--pen-soft)}
+}
+
+/* where to get real papers: official pages, opened in a new tab */
+.papers{max-width:46rem;margin-top:1rem;scroll-margin-top:5rem}
+.papers h3{font-weight:600;font-size:1.05rem}
+.papers ul{margin:.4rem 0 0;padding-left:1.2rem;line-height:1.75}
+.papers li + li{margin-top:.6rem}
+.papers .links{display:flex;flex-wrap:wrap;gap:0 1.4rem}
+.papers .links a,.to-papers{display:flex;align-items:center;width:fit-content;min-width:2.75rem;min-height:2.75rem;font-family:var(--head);font-weight:600}
+.to-papers{margin:-.6rem 0 .5rem}
+.to-papers + .to-papers{margin-top:-.5rem}
+
 .score-form{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:.9rem 1rem;align-items:end;max-width:60rem;margin-top:1.25rem}
 .field label{display:block;font-family:var(--head);font-weight:600;font-size:.98rem;line-height:1.4;margin-bottom:.35rem}
 .field input{font:inherit;width:100%;min-width:0;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:.35rem;padding:.5rem .65rem}
-.field input:disabled{background:#EDF1F7;border-color:var(--line)}
+.field input:disabled{background:var(--page);border-color:var(--line)}
 .field input[aria-invalid="true"]{border-color:var(--bad)}
 .score-form .button:disabled,.backup-actions .button:disabled{opacity:.5;cursor:default}
 .score-form .button:disabled:hover{background:var(--pen);border-color:var(--pen)}
@@ -127,12 +232,11 @@ p{margin:0 0 1em}
 .msg{min-height:1.8em;margin:.6rem 0 .4rem;color:var(--ink-soft)}
 .msg.bad{color:var(--bad)}
 .msg.good{color:var(--ok)}
-.empty{background:var(--paper);border:1px solid var(--line);border-radius:.5rem;padding:1rem 1.25rem;margin:0;max-width:40rem;color:var(--ink-soft)}
+.empty{background:var(--page);border-radius:.6rem;padding:1rem 1.25rem;margin:0;max-width:44rem;color:var(--ink-soft)}
 .score-log td:last-child,.score-log th:last-child{width:1%;white-space:nowrap}
 /* the date and the two scores stay on one line; the name and the note take the rest */
 .score-log td:nth-child(1),.score-log td:nth-child(3),.score-log td:nth-child(4){white-space:nowrap}
-.score-log .remove{font:inherit;font-family:var(--head);font-weight:600;line-height:1.3;color:var(--pen);background:transparent;border:2px solid var(--pen);border-radius:.4rem;padding:.5rem 1rem;cursor:pointer}
-.score-log .remove:hover{background:#E1E8FB}
+.score-log .remove{min-width:2.75rem;min-height:2.75rem;font:inherit;font-family:var(--head);font-weight:600;line-height:1.3;color:var(--pen);background:transparent;border:2px solid var(--pen);border-radius:.4rem;padding:.5rem 1rem;cursor:pointer}
 .backup-actions{display:flex;flex-wrap:wrap;gap:.6rem .75rem;margin-top:1.25rem}
 .confirm{background:var(--paper);border:2px solid var(--ink);border-radius:.6rem;padding:1rem 1.25rem;max-width:44rem}
 .confirm p{margin:0 0 .6em}
@@ -171,7 +275,7 @@ p{margin:0 0 1em}
 .player .caption{min-height:3.4em;margin:.9rem 0 0;padding:.75rem 1rem;background:var(--paper);border:1px solid var(--line);border-radius:.5rem}
 .player .caption[hidden]{display:none}
 .player .caption{font-size:1.2rem;line-height:1.7}
-.player .caption span{color:#667189}
+.player .caption span{color:var(--ink-soft)}
 .player .caption span.said{color:var(--ink)}
 .player .caption span.now{background:linear-gradient(var(--adv),var(--adv)) no-repeat 0 60%/100% 80%}
 .player .compare{margin:1rem 0 0;color:var(--ink-soft);font-size:.98rem}
@@ -180,14 +284,14 @@ p{margin:0 0 1em}
 .transcript ol{list-style:none;margin:.75rem 0 0;padding:0;max-height:22rem;overflow:auto;border:1px solid var(--line);border-radius:.5rem;background:var(--paper)}
 .transcript li{margin:0}
 .transcript button{display:grid;grid-template-columns:3.2rem 1fr;gap:.5rem;width:100%;text-align:left;font:inherit;line-height:1.6;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);padding:.5rem .8rem;cursor:pointer}
-.transcript button:hover{background:#E9EEF8}
-.transcript button[aria-current="true"]{background:#DFE7FB}
+.transcript button:hover{background:var(--page)}
+.transcript button[aria-current="true"]{background:var(--pen-soft)}
 .transcript time{font-family:var(--serif);color:var(--ink-soft)}
 
 .table-wrap{overflow-x:auto;margin:0 0 1.25rem}
 table{border-collapse:collapse;width:100%;min-width:32rem;background:var(--paper)}
 th,td{text-align:left;vertical-align:top;padding:.6rem .8rem;border:1px solid var(--line)}
-th{font-family:var(--head);font-weight:600;background:#E4EAF4}
+th{font-family:var(--head);font-weight:600;background:var(--pen-soft)}
 td.en,td .en{font-family:var(--serif)}
 .example{font-family:var(--serif);font-size:1.5rem;line-height:1.6;background:var(--paper);border:1px solid var(--line);border-radius:.6rem;padding:1rem 1.25rem;margin:0 0 1.1rem}
 .passage{font-family:var(--serif);font-size:1.12rem;line-height:1.85;background:var(--paper);border:1px solid var(--line);border-radius:.6rem;padding:1.1rem 1.3rem;margin:0 0 1.25rem}
@@ -197,7 +301,7 @@ td.en,td .en{font-family:var(--serif)}
 .passage p{margin:0 0 .75em}
 .passage p:last-child{margin-bottom:0}
 .passage .para{font-family:var(--head);font-weight:700;color:var(--pen);margin-right:.2em}
-.aside{background:#E4EAF4;border-radius:.5rem;padding:.75rem 1rem;margin:0 0 1.25rem;color:var(--ink-soft)}
+.aside{background:var(--pen-soft);border-radius:.5rem;padding:.75rem 1rem;margin:0 0 1.25rem;color:var(--ink-soft)}
 .gap{display:inline-block;width:4.5em;border-bottom:2px solid var(--ink);vertical-align:baseline}
 
 /* exercises */
@@ -215,12 +319,17 @@ td.en,td .en{font-family:var(--serif)}
 .q .n{font-family:var(--head);font-weight:600;color:var(--ink-soft);margin-right:.5em}
 .choices{display:flex;flex-wrap:wrap;gap:.5rem}
 .choices button{font-family:var(--serif);font-weight:600;font-size:1rem;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:.4rem;padding:.5rem 1rem;cursor:pointer}
-.choices button:hover:not(:disabled){background:#E1E8FB}
+.choices button:hover:not(:disabled){background:var(--pen-soft)}
+/* a pick not yet checked: in a set before its check, and in a choose-N question before its Nth pick */
+.choices button[aria-pressed="true"]{background:var(--pen-soft);border-color:var(--pen);box-shadow:inset 0 0 0 2px var(--pen)}
 .choices button:disabled{cursor:default;opacity:.55}
 .choices button.correct{opacity:1;background:var(--ok);border-color:var(--ok);color:#fff}
 .choices button.chosen.wrong{opacity:1;background:var(--bad);border-color:var(--bad);color:#fff}
+/* a right answer of a choose-N question that was not picked: outlined, so the picked ones stand out */
+.choices button.correct.missing{background:var(--ok-soft);color:var(--ok);border-style:dashed}
+.q[data-pick] .choices button,.qset .choices button{min-height:2.75rem}
 .q input[type=text]{font-family:var(--serif);font-size:1.1rem;width:9.5em;padding:.5rem .65rem;border:2px solid var(--ink);border-radius:.35rem;background:#fff;color:var(--ink)}
-.q input[type=text]:disabled{background:#EDF1F7}
+.q input[type=text]:disabled{background:var(--page)}
 .q .actions{display:flex;gap:.5rem;flex-wrap:wrap}
 .q .actions button{font:inherit;font-family:var(--head);font-weight:600;border-radius:.4rem;padding:.5rem 1rem;cursor:pointer;border:2px solid var(--pen);background:var(--pen);color:#fff}
 .q .actions button.reveal{background:transparent;color:var(--pen)}
@@ -228,6 +337,8 @@ td.en,td .en{font-family:var(--serif)}
 .q .why{margin:.8rem 0 0;line-height:1.7}
 /* .verdict is the "right" or "not right" lead that app.js puts in front of an explanation */
 .q .why .verdict{font-family:var(--head)}
+/* under the verdict of a wrong choose-N answer: each pick right or wrong, and what was missed */
+.q .why .picks{display:block;font-family:var(--head);font-weight:600}
 .q.is-right .why .verdict{color:var(--ok)}
 .q.is-wrong .why .verdict{color:var(--bad)}
 .score{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.5rem;background:var(--paper);border:2px solid var(--ink);border-radius:.6rem;padding:1rem 1.25rem}
@@ -243,7 +354,7 @@ td.en,td .en{font-family:var(--serif)}
 .missed .what{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .missed .what b{font-family:var(--head);font-weight:600}
 .missed .retry{font:inherit;font-family:var(--head);font-weight:600;line-height:1.3;white-space:nowrap;color:var(--pen);background:transparent;border:2px solid var(--pen);border-radius:.4rem;padding:.5rem 1rem;cursor:pointer}
-.missed .retry:hover{background:#E1E8FB}
+.missed .retry:hover{background:var(--pen-soft)}
 
 /* ---------- guided lesson: one screen at a time ---------- */
 /* The stage is as wide as the kind of screen needs: clip screens use the whole width,
@@ -257,7 +368,7 @@ td.en,td .en{font-family:var(--serif)}
 .flow-head{padding:1rem 0 1rem}
 .flow-head .no{font-family:var(--head);font-weight:600;color:var(--ink-soft);margin:0 0 .6rem}
 .flow-head .meter{display:flex;align-items:center;gap:1rem}
-.progress{flex:1;height:.6rem;background:#D5DDEA;border-radius:.3rem;overflow:hidden}
+.progress{flex:1;height:.6rem;background:var(--line);border-radius:.3rem;overflow:hidden}
 .progress span{display:block;height:100%;width:0;background:var(--pen);border-radius:.3rem;transition:width .25s ease}
 .flow-head .count{margin:0;font-size:.95rem;color:var(--ink-soft);white-space:nowrap}
 .screen .kind{font-family:var(--head);font-weight:600;color:var(--pen);margin:0 0 .15rem}
@@ -278,6 +389,14 @@ td.en,td .en{font-family:var(--serif)}
 .point{background:var(--paper);border:1px solid var(--line);border-radius:.6rem;padding:1rem 1.25rem}
 .point h3{font-family:var(--head);font-weight:600;font-size:1rem;color:var(--ink-soft);margin:0 0 .5rem}
 .point p{margin:0 0 .6em}
+/* a learn screen: blocks to read before practising, one under the other */
+.screen[data-type="learn"] .point + .point{margin-top:1rem}
+.screen[data-type="learn"] .point .table-wrap:last-child{margin-bottom:0}
+/* the clip on this screen still says it the old way: the line gives the right version */
+.point .clipfix{margin:0 0 .8em;padding:.5rem .75rem;border-radius:.45rem;background:var(--accent-soft);color:var(--accent-ink)}
+/* the one-page view of lesson 1: the line stands alone, under the caption */
+.player > .point{margin-top:.8rem}
+.player > .point .clipfix{margin:0}
 .point ul,.point ol{margin:0 0 .4em;padding-left:1.3rem}
 .point li{margin-bottom:.35rem}
 .point .rules{list-style:none;padding:0}
@@ -295,11 +414,14 @@ td.en,td .en{font-family:var(--serif)}
 .clipbox.is-playing .bigplay{display:none}
 .segbar{display:flex;align-items:center;gap:.75rem;margin-top:.7rem}
 .segbar button{font:inherit;font-family:var(--head);font-weight:600;line-height:1.3;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:.4rem;padding:.5rem .9rem;cursor:pointer;white-space:nowrap}
-.segbar button:hover{background:#E1E8FB}
-.seek{flex:1;min-width:2.5rem;height:.6rem;background:#D5DDEA;border-radius:.3rem;cursor:pointer;overflow:hidden}
+.segbar button:hover{background:var(--pen-soft)}
+.seek{flex:1;min-width:2.5rem;height:.6rem;background:var(--line);border-radius:.3rem;cursor:pointer;overflow:hidden}
 .seek span{display:block;height:100%;width:0;background:var(--ink)}
 .segtime{font-family:var(--serif);font-size:.95rem;color:var(--ink-soft);white-space:nowrap}
-.flow-nav{position:fixed;left:0;right:0;bottom:0;background:var(--page);border-top:1px solid var(--line);padding:.8rem 1.25rem}
+.keep{white-space:nowrap} /* a word of a heading that must not break in two: Thai has no spaces, and a browser may cut it wrong */
+.flow-nav{position:fixed;z-index:2;left:0;right:0;bottom:0;background:var(--page);border-top:1px solid var(--line);padding:.8rem 1.25rem}
+/* what the keyboard moves to, or a link leads to, stops above the bar */
+html:has(.flow-nav){scroll-padding-bottom:6rem}
 .flow-nav .inner{max-width:min(var(--stage),93.5rem);margin:0 auto;display:flex;justify-content:space-between;gap:1rem}
 .flow-nav button{font:inherit;font-family:var(--head);font-weight:600;font-size:1.05rem;line-height:1.3;border-radius:.5rem;padding:.7rem 1.5rem;cursor:pointer;border:2px solid var(--pen);background:transparent;color:var(--pen)}
 .flow-nav .prev{border-color:var(--line);color:var(--ink)}
@@ -325,14 +447,190 @@ td.en,td .en{font-family:var(--serif)}
 .screen[hidden]{display:none !important}
 /* gap-fill screens: read the question first on a narrow screen; passage beside it on a wide one, like the real test */
 .screen:has([data-use="passage"]){display:grid;grid-template-columns:minmax(0,1fr);column-gap:1.25rem}
-.screen:has([data-use="passage"]) > .q{order:1}
+.screen:has([data-use="passage"]) > .q,.screen:has([data-use="passage"]) > .qset{order:1}
 .screen:has([data-use="passage"]) > [data-use="passage"]{order:2;margin-top:1rem}
 @media (min-width:60rem){
   .screen:has([data-use="passage"]){grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start}
   .screen:has([data-use="passage"]) > .kind,.screen:has([data-use="passage"]) > h2{grid-column:1 / -1}
   .screen:has([data-use="passage"]) > [data-use="passage"]{order:1;margin-top:0}
-  .screen:has([data-use="passage"]) > .q{order:2}
+  .screen:has([data-use="passage"]) > .q,.screen:has([data-use="passage"]) > .qset{order:2}
+  /* a set is longer than the window: its passage stays beside it and scrolls by itself, like the test on a computer */
+  .screen:has(> .qset) > [data-use="passage"]{position:sticky;top:1rem}
+  .screen:has(> .qset) > [data-use="passage"] .passage{max-height:calc(100vh - 7.5rem);max-height:calc(100dvh - 7.5rem);overflow:auto}
 }
+/* a set of questions on one passage: on a narrow screen the passage stays at the top, in a box that
+   scrolls, and the questions move under it */
+@media (max-width:59.99rem){
+  .screen:has(> .qset):has([data-use="passage"]){display:flex;flex-direction:column}
+  .screen:has(> .qset) > [data-use="passage"]{order:0;margin:0 0 1rem;position:sticky;top:0;z-index:1;background:var(--page);padding:.4rem 0}
+  .screen:has(> .qset) > [data-use="passage"] .passage{max-height:42vh;max-height:42dvh;overflow:auto}
+  /* what the keyboard moves to stops below the passage and above the buttons, not under them */
+  html:has(.screen:not([hidden]) > .qset):has(.flow[data-kind="read"]){scroll-padding:calc(42vh + 2rem) 0 6rem;scroll-padding:calc(42dvh + 2rem) 0 6rem}
+}
+/* a very short window has no room for both, and an on-screen keyboard would leave the gap being typed in under the passage */
+@media (max-width:59.99rem) and (max-height:29.99rem){
+  .screen:has(> .qset) > [data-use="passage"]{position:static}
+}
+@media (max-width:59.99rem) and (hover:none) and (pointer:coarse){
+  .screen:has(> .qset input:focus) > [data-use="passage"]{position:static}
+}
+/* the arrow between two steps of a flow-chart to complete */
+.qset .down{margin:-.3rem 0 .6rem;text-align:center;color:var(--ink-soft);line-height:1}
+
+/* Set screens: several questions checked with one button. app.js wraps the page's own content in
+   .set-main and adds the timer, the recording player, the check button and the transcript.
+   data-mode on .qset is "exam" before the check and "review" after it. */
+.qset{display:flex;flex-direction:column;gap:1rem;min-width:0}
+.qset [hidden]{display:none}
+.set-body{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem;align-items:start}
+.set-main{display:flex;flex-direction:column;gap:.9rem;min-width:0}
+.set-main > h3,.set-main > h4{font-family:var(--serif);font-size:1.2rem;margin:0}
+.set-main > p{margin:0}
+.set-main > .instr{font-family:var(--serif);font-weight:600}
+/* a gap is checked with the set, not on its own; a gap tried again after the check has its buttons back */
+.qset[data-mode="exam"] .q .actions,.qset .q:has(input:disabled) .actions{display:none}
+.set-check{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem}
+.check-all{font:inherit;font-family:var(--head);font-weight:600;font-size:1.05rem;line-height:1.3;min-height:2.75rem;color:#fff;background:var(--pen);border:2px solid var(--pen);border-radius:.5rem;padding:.65rem 1.3rem;cursor:pointer}
+.check-all:hover{background:var(--pen-dark);border-color:var(--pen-dark)}
+.set-msg{margin:0;font-family:var(--head);font-weight:600}
+.set-msg:empty{display:none}
+.set-timer{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;color:var(--ink-soft)}
+.set-clock{font-family:var(--serif);font-variant-numeric:tabular-nums;font-size:1.25rem;color:var(--ink)}
+.timer-start{font:inherit;font-family:var(--head);font-weight:600;line-height:1.3;min-height:2.75rem;color:var(--pen);background:transparent;border:2px solid var(--pen);border-radius:.5rem;padding:.5rem 1rem;cursor:pointer}
+.timer-start:hover{background:var(--pen-soft)}
+.set-timer-msg{font-family:var(--head);font-weight:600;color:var(--bad)}
+/* the recording: play and pause, a bar that can be sought only after the check, the time */
+.listen{background:var(--paper);border:2px solid var(--line);border-radius:.5rem;padding:.7rem 1rem}
+.listen-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1rem}
+.listen-play{font:inherit;font-family:var(--head);font-weight:600;line-height:1.3;min-height:2.75rem;color:#fff;background:var(--pen);border:2px solid var(--pen);border-radius:.5rem;padding:.6rem 1.2rem;cursor:pointer;white-space:nowrap}
+.listen-play:hover:not(:disabled){background:var(--pen-dark);border-color:var(--pen-dark)}
+/* heard to the end in exam mode: off until the set is checked */
+.listen-play:disabled{color:var(--ink-soft);background:var(--page);border-color:var(--line);cursor:default}
+/* the bar is drawn thin inside a target 44px tall */
+.listen-seek{position:relative;flex:1 1 10rem;min-width:6rem;height:2.75rem;cursor:pointer}
+.listen-seek::before,.listen-seek span{content:'';position:absolute;left:0;top:50%;height:.6rem;margin-top:-.3rem;border-radius:.3rem}
+.listen-seek::before{right:0;background:var(--line)}
+.listen-seek span{width:0;background:var(--pen)}
+.listen-seek[aria-disabled="true"]{cursor:default}
+.listen-seek[aria-disabled="true"] span{background:var(--ink-soft)}
+.listen-time{font-family:var(--serif);font-variant-numeric:tabular-nums;color:var(--ink-soft);white-space:nowrap}
+.listen-note{margin:.3rem 0 0;font-size:.95rem;color:var(--ink-soft)}
+.listen-error{margin:0;padding:.6rem .9rem;border:2px solid var(--bad);border-radius:.5rem;background:var(--paper)}
+/* the transcript, after the check: every line plays from its start; the line being heard is marked */
+.listen-script{background:var(--paper);border:2px solid var(--line);border-radius:.5rem;padding:.8rem .9rem;min-width:0}
+.listen-script h3{font-family:var(--head);font-weight:600;font-size:1rem;color:var(--ink-soft);margin:0 0 .4rem}
+.listen-script ol{list-style:none;margin:0;padding:0}
+.listen-script li{margin:0}
+.listen-script .line{display:grid;grid-template-columns:minmax(0,1fr);gap:0 .75rem;width:100%;min-height:2.75rem;text-align:left;font:inherit;color:var(--ink);background:transparent;border:0;border-radius:.3rem;padding:.35rem .5rem;cursor:pointer}
+.listen-script .line:hover{background:var(--page)}
+.listen-script .line[aria-current="true"]{background:var(--pen-soft)}
+.listen-script .who{font-family:var(--head);font-weight:600;font-size:.92rem;line-height:1.6;color:var(--ink-soft)}
+.listen-script .say{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere}
+.listen-script .evidence{background:linear-gradient(var(--pen),var(--pen)) no-repeat 0 100%/100% 3px;padding-bottom:2px}
+@media (min-width:40rem){
+  .listen-script .line{grid-template-columns:7rem minmax(0,1fr)}
+}
+/* the transcript sits beside the questions on a wide screen, below them on a narrow one */
+.flow[data-kind="set"]:has(.screen:not([hidden]) .listen-script:not([hidden])){--stage:78rem}
+@media (min-width:60rem){
+  .set-body:has(> .listen-script:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+
+/* Charts drawn by chart.js from a <table class="chart">: the chart scales to the width it has (its
+   text with it), the legend under it is page text, and the table sits in a closed "ดูเป็นตาราง".
+   Series differ by line style and marker, bars by fill, and by colour as well. */
+.chart-box{max-width:32rem;margin:.75rem 0 0}
+.chart-svg{display:block;width:100%;height:auto;overflow:visible}
+.chart-svg text{font-family:var(--serif);font-size:14px;fill:var(--ink-soft)}
+.chart-svg .xlab{fill:var(--ink)}
+.chart-svg .tick line{stroke:var(--line);stroke-width:1}
+.chart-svg .tick.zero line{stroke:var(--ink-soft)}
+.chart-svg .line,.chart-key .line{fill:none;stroke-width:2.5}
+.chart-svg .pt,.chart-key .pt{stroke-width:2}
+.chart-svg .bar,.chart-key .bar{stroke-width:1.5}
+.chart-svg .s0,.chart-key .s0{stroke:var(--ink)}
+.chart-svg .s1,.chart-key .s1{stroke:var(--pen)}
+.chart-svg .s2,.chart-key .s2{stroke:var(--accent-ink)}
+.chart-svg .s3,.chart-key .s3{stroke:var(--ok)}
+.chart-svg .pt.s0,.chart-key .pt.s0,.chart-svg .bar.s0,.chart-key .bar.s0{fill:var(--ink)}
+.chart-svg .pt.s1,.chart-key .pt.s1,.chart-svg .pt.s3,.chart-key .pt.s3{fill:var(--paper)}
+.chart-svg .pt.s2,.chart-key .pt.s2{fill:var(--accent-ink)}
+.chart-svg .bar.s2,.chart-key .bar.s2{fill:var(--accent-soft);stroke-width:2.5}
+.chart-svg .hatch rect,.chart-svg .dots rect{fill:var(--paper)}
+.chart-svg .hatch line{stroke:var(--pen);stroke-width:2.5}
+.chart-svg .dots circle{fill:var(--ok)}
+.chart-legend{display:flex;flex-wrap:wrap;gap:.2rem 1.25rem;list-style:none;margin:.35rem 0 0;padding:0;font-family:var(--serif);font-size:1rem;line-height:1.5}
+.chart-legend li{display:flex;align-items:center;gap:.45rem;margin:0}
+.chart-key{flex:none}
+.chart-data{margin-top:.4rem}
+.chart-data summary{cursor:pointer;font-family:var(--head);font-weight:600;color:var(--pen);padding:.55rem 0}
+.chart-scroll{overflow-x:auto}
+.chart-scroll table{min-width:0;width:auto;font-family:var(--serif);font-variant-numeric:tabular-nums}
+.chart-scroll td:not(:first-child),.chart-scroll th:not(:first-child){text-align:right}
+
+/* Write and speak tasks. tasks.js builds two columns: the lesson's prompt, cue card or questions
+   (.task-brief), and the work (.task-work): the box to type in or the timer and recorder, then what
+   shows after sending or speaking (.task-after). Side by side on a wide screen, one under the other
+   on a narrow one. A task that is sent or done is .is-done. */
+.flow[data-kind="write"],.flow[data-kind="speak"]{--stage:78rem}
+.task{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem;align-items:start}
+@media (min-width:60rem){
+  .task{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .task.speak .task-brief{position:sticky;top:1rem} /* the card stays beside a long checklist and model */
+}
+.task [hidden]{display:none !important}
+.task-brief,.task-work{display:flex;flex-direction:column;gap:.85rem;min-width:0}
+.task .prompt,.task .cue,.task .prompts{background:var(--paper);border:1px solid var(--line);border-radius:.6rem;padding:1rem 1.25rem;font-family:var(--serif);font-size:1.1rem;line-height:1.75}
+.task .prompt p,.task .cue p{margin:0 0 .6em}
+.task .cue ul{margin:0 0 .6em;padding-left:1.4rem}
+.task .cue > :last-child{margin-bottom:0}
+.task .prompts{margin:0;padding-left:2.6rem}
+.task .prompts li{margin:0;padding:.3rem .5rem;border-radius:.3rem}
+.task .prompts li[aria-current="true"]{background:var(--pen-soft);font-weight:600}
+.task-text,.task-notes,.ai-text{display:block;width:100%;font:inherit;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:.5rem;padding:.7rem .85rem;resize:vertical}
+.task-text,.task-notes{font-family:var(--serif);font-size:1.1rem;line-height:1.7}
+.task-text{min-height:16rem}
+.task-notes{min-height:7rem}
+.ai-text{min-height:9rem;font-size:.95rem;line-height:1.6}
+.notes-label{font-family:var(--head);font-weight:600;margin-bottom:-.5rem}
+.task-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.25rem;color:var(--ink-soft)}
+.task-meta b{font-family:var(--serif);font-variant-numeric:tabular-nums;font-size:1.15rem;color:var(--ink)}
+.task-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem}
+.task button{font:inherit;font-family:var(--head);font-weight:600;line-height:1.3;min-height:2.75rem;color:var(--pen);background:transparent;border:2px solid var(--pen);border-radius:.5rem;padding:.5rem 1.1rem;cursor:pointer}
+.task button:hover:not(:disabled){background:var(--pen-soft)}
+.task button.main{color:#fff;background:var(--pen)}
+.task button.main:hover:not(:disabled){background:var(--pen-dark);border-color:var(--pen-dark)}
+.task button:disabled{color:var(--ink-soft);background:var(--page);border-color:var(--line);cursor:default}
+.task-msg,.ai-msg,.task-phase{margin:0;font-family:var(--head);font-weight:600}
+.task-msg:empty,.ai-msg:empty{display:none}
+.task-restored{margin:0;color:var(--ok);font-family:var(--head);font-weight:600}
+.task-timeup,.task-nomic,.task-unsaved{margin:0;padding:.6rem .9rem;border:2px solid var(--bad);border-radius:.5rem;background:var(--paper);font-family:var(--head);font-weight:600}
+.task-run,.task-after{display:flex;flex-direction:column;gap:.75rem;background:var(--paper);border:1px solid var(--line);border-radius:.6rem;padding:1rem 1.15rem}
+.task-run .task-clock{margin:0;font-family:var(--serif);font-size:2.6rem;line-height:1.15;font-variant-numeric:tabular-nums}
+.task-rec{margin:0;font-family:var(--head);font-weight:600;color:var(--bad)}
+.task-rec::before{content:'';display:inline-block;width:.7rem;height:.7rem;margin-right:.5rem;border-radius:50%;background:var(--bad)}
+.task-after h3{font-family:var(--head);font-weight:600;font-size:1.05rem;margin:0}
+.task-takes{display:flex;flex-direction:column;gap:.6rem}
+.take-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.6rem}
+.take{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem}
+.take-name{font-family:var(--head);font-weight:600}
+.task audio{max-width:100%}
+.take audio{flex:1 1 14rem;min-width:0}
+.take-save{display:inline-flex;align-items:center;min-height:2.75rem;font-family:var(--head);font-weight:600}
+.takes-note,.model-count{margin:0;font-size:.95rem;color:var(--ink-soft)}
+.task .checklist{list-style:none;margin:0;padding:0}
+.task .checklist li{margin:0;border-bottom:1px solid var(--line)}
+.task .checklist li:last-child{border-bottom:0}
+.task .checklist label{display:flex;align-items:flex-start;gap:.7rem;min-height:2.75rem;padding:.5rem 0;line-height:1.6;cursor:pointer}
+.task .checklist label > span{min-width:0}
+.task .checklist input{flex:none;width:1.25rem;height:1.25rem;margin:.2rem 0 0;accent-color:var(--ok);cursor:pointer}
+.task .model{background:var(--paper);border:1px solid var(--line);border-radius:.6rem;padding:1rem 1.15rem;font-family:var(--serif);line-height:1.75}
+.task .model p{margin:0 0 .7em}
+.task .model ol{margin:0 0 .7em;padding-left:1.4rem}
+.blk s{color:var(--bad)} .blk .fixed{color:var(--ok)}
+.task .model .blk,.point .blk{display:block;font-family:var(--head);font-weight:600;font-size:.9rem;color:var(--accent-ink)}
+.task .model .model-count{font-family:var(--sans)}
+.model-audio{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;font-family:var(--head);font-weight:600}
 
 @media (max-width:40rem){
   .topbar{flex-wrap:wrap;gap:.35rem 1rem}
@@ -347,10 +645,12 @@ td.en,td .en{font-family:var(--serif)}
   .table-wrap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .table-wrap tr{display:block;border:1px solid var(--line);border-radius:.4rem;margin-bottom:.6rem;padding:.3rem 0;background:var(--paper)}
   .table-wrap td{display:block;border:0;padding:.3rem .8rem}
-  .lessons .row{grid-template-columns:2.2rem 1fr}
-  .lessons .state{grid-row:auto;grid-column:2}
+  /* a map, or numbers that mean nothing without their column, stays a grid */
+  .table-wrap.grid tr{display:table-row;border:0;border-radius:0;margin:0;padding:0;background:none}
+  .table-wrap.grid th,.table-wrap.grid td{display:table-cell;border:1px solid var(--line);padding:.4rem .3rem;font-size:.85rem}
   .stage-list .st-state{margin-left:0;flex-basis:100%;padding-left:1.85rem}
-  .stage-list .pretest .gain{padding-left:3.2rem}
+  .block{padding:1rem 1rem 1.25rem}
+  .wrap.home > .topbar nav{margin-left:-.85rem} /* the words of the first link line up with the site name above */
   .score-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .score-form .field.name{grid-column:1 / -1}
   .score-form .button{grid-column:1 / -1;justify-self:start}
@@ -363,11 +663,12 @@ td.en,td .en{font-family:var(--serif)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .stage-list .stage > summary::before{transition:none}
-  .demo .sentence .mark{transition:none}
   .progress span{transition:none}
 }
 @media print{
   body{background:#fff;font-size:11pt}
-  .topbar nav,.rail,.player,.foot,.q .actions,.score .button,.missed .retry{display:none}
+  .topbar nav,.rail,.player,.foot,.flow-nav,.q .actions,.score .button,.missed .retry{display:none}
   .lesson-grid{display:block}
+  .screen [data-use="passage"]{position:static!important}
+  .screen .passage{max-height:none!important;overflow:visible!important}
 }

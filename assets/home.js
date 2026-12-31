@@ -1,6 +1,7 @@
-// The home page: the course list drawn from course.js (the pretest, then four stages) with the
-// state of each lesson, the one continue button, the log of scores from real test papers, and
-// the backup file. No network calls: everything works when the files are opened straight from disk.
+// The home page: the continue card (the lesson to study next, with one study button), the course
+// drawn from course.js as a path (the pretest, then four stages) with the state of each lesson,
+// the log of scores from real test papers, and the backup file. No network calls: everything
+// works when the files are opened straight from disk. (An account is the work of account.js.)
 (function () {
   const course = window.COURSE;
   const progress = window.IELTS; // readLesson and rightCount, from app.js
@@ -59,13 +60,16 @@
   const thaiDay = (iso) => { const [y, m, d] = iso.split('-'); return +d + ' ' + MONTHS[+m - 1] + ' ' + y; };
 
   // ---- lessons, their state, and the lesson to study next ----
-  const lessons = [];
-  course.stages.forEach((stage) => stage.items.forEach((item) => { if (item.type === 'lesson') lessons.push({ item, stage }); }));
+  // steps: what is studied on a page of its own, in path order: lessons and practice pages (drills)
+  const steps = [];
+  course.stages.forEach((stage) => stage.items.forEach((item) => { if (item.type !== 'practice') steps.push({ item, stage }); }));
+  const lessons = steps.filter((s) => s.item.type === 'lesson');
   const numberOf = (item) => Number(item.id);
   const pageOf = (item) => 'lessons/' + item.slug + '.html';
   // The step-by-step page stores its position as soon as it is opened. Only the current shape
   // counts as "opened": an older record (a bare number, or one keyed by position) is ignored.
-  const opened = (id) => { const flow = read(PREFIX + 'flow.' + id); return plain(flow) && flow.v === 2 && typeof flow.screen === 'string'; };
+  const flowOf = (id) => { const flow = read(PREFIX + 'flow.' + id); return plain(flow) && flow.v === 2 && typeof flow.screen === 'string' ? flow : null; };
+  const opened = (id) => !!flowOf(id);
   // kind: 'closed' (not released), 'new', 'doing' or 'done'
   const stateOf = (item) => {
     if (!item.released) return { kind: 'closed', text: 'ยังไม่เปิด' };
@@ -75,12 +79,59 @@
     const right = stored ? Math.min(progress.rightCount(stored), item.questions) : 0;
     return { kind: done ? 'done' : 'doing', text: (done ? 'เรียนจบแล้ว' : 'กำลังเรียน') + ', แบบฝึกถูก ' + right + ' จาก ' + item.questions };
   };
-  // The first released lesson that is not finished; the first released lesson when all are.
-  const nextLesson = () => {
-    const released = lessons.filter((l) => l.item.released);
-    if (!released.length) return null;
-    const next = released.find((l) => stateOf(l.item).kind !== 'done');
-    return { ...(next || released[0]), allDone: !next };
+  // How far the learner is inside a lesson: the clip sections watched to the end (from the position
+  // record) and the questions answered, right or wrong; neither more than the lesson has. A lesson
+  // with no clip count in course.js is counted by its questions only.
+  // Write and speak tasks count too, so the bar is not full before the essay.
+  // Gives the line "ดูคลิป 3/8 · แบบฝึก 5/17" and the share done, 0 to 100.
+  const countsOf = (item) => {
+    const clips = Number.isInteger(item.clips) && item.clips > 0 ? item.clips : 0;
+    const questions = Number.isInteger(item.questions) ? item.questions : 0;
+    const flow = flowOf(item.id), stored = progress.readLesson(item.id);
+    const watched = flow && plain(flow.watched) ? Object.values(flow.watched).filter((w) => w === true).length : 0;
+    const answered = stored ? Object.values(stored.answers).filter((a) => plain(a) && typeof a.ok === 'boolean').length : 0;
+    const tasks = item.tasks || 0;
+    const handed = stored && plain(stored.tasks) ? Object.values(stored.tasks).filter((t) => plain(t) && (t.sent === true || t.done === true)).length : 0;
+    const w = Math.min(watched, clips), a = Math.min(answered, questions), t = Math.min(handed, tasks);
+    const all = clips + questions + tasks;
+    return {
+      text: (clips ? 'ดูคลิป ' + w + '/' + clips + ' · ' : '') + 'แบบฝึก ' + a + '/' + questions + (tasks ? ' · งาน ' + t + '/' + tasks : ''),
+      pct: all ? Math.round(100 * (w + a + t) / all) : 0,
+    };
+  };
+  const fill = (bar, pct) => { bar.firstElementChild.style.width = pct + '%'; };
+  // A bar for a share done; the numbers beside it say the same in words.
+  const meter = (pct) => {
+    const bar = el('span', 'meter');
+    bar.setAttribute('aria-hidden', 'true');
+    bar.append(el('span'));
+    fill(bar, pct);
+    return bar;
+  };
+  // The page studied last (ielts.last, kept by app.js) when it is begun and not finished. Otherwise
+  // the first released step that is not finished; the first released one when all are. A practice page
+  // that stands before the last lesson finished in order waits until no lesson is left, so a learner in
+  // mid-course is not sent back when new practice pages appear.
+  const nextStep = () => {
+    const open = steps.filter((s) => s.item.released);
+    if (!open.length) return null;
+    const isDone = open.map((s) => stateOf(s.item).kind === 'done');
+    const lessonAt = open.findIndex((s, i) => s.item.type === 'lesson' && !isDone[i]); // the first unfinished lesson
+    const before = open.reduce((last, s, i) => (s.item.type === 'lesson' && i < lessonAt ? i : last), -1); // the lesson before it
+    // a lesson the learner is inside of goes first: a practice page before it does not call them out of it
+    const inside = lessonAt >= 0 && countsOf(open[lessonAt].item).pct > 0;
+    // the page studied last goes before all of that, while it is begun and not finished
+    const last = read(PREFIX + 'last');
+    const lastAt = plain(last) ? open.findIndex((s, i) => s.item.id === last.id && !isDone[i] && countsOf(s.item).pct > 0) : -1;
+    const at = lastAt >= 0 ? lastAt : inside ? lessonAt : open.findIndex((s, i) => !isDone[i] && i > before);
+    return { ...open[Math.max(at, 0)], allDone: at < 0, lessonLeft: lessonAt >= 0 };
+  };
+  // The real-test task that is due: the first one not ticked among those that stand before the step on
+  // the card, or on the whole path once no lesson is left. null when there is none.
+  const dueTask = (next, ticked) => {
+    const path = course.stages.flatMap((stage) => stage.items);
+    const reached = next.lessonLeft ? path.indexOf(next.item) : path.length;
+    return path.slice(0, reached).find((i) => i.type === 'practice' && ticked[i.id] !== true) || null;
   };
   const ticks = () => { const stored = read(PREFIX + 'practice'); return plain(stored) ? stored : {}; };
   // "บทที่ 1 ถึง 16 เสร็จ 4 จาก 20": the stage's lessons, then how many of its lessons and practice tasks are done
@@ -89,25 +140,39 @@
     const first = inStage.length && numberOf(inStage[0]), last = inStage.length && numberOf(inStage[inStage.length - 1]);
     const range = inStage.length ? 'บทที่ ' + first + (last === first ? '' : ' ถึง ' + last) + ' ' : '';
     if (inStage.length && !inStage.some((i) => i.released)) return range + 'ยังไม่เปิด';
-    const done = stage.items.filter((i) => (i.type === 'lesson' ? stateOf(i).kind === 'done' : ticked[i.id] === true)).length;
+    const done = stage.items.filter((i) => (i.type === 'practice' ? ticked[i.id] === true : stateOf(i).kind === 'done')).length;
     return range + 'เสร็จ ' + done + ' จาก ' + stage.items.length;
   };
 
-  const lessonRow = (item) => {
-    const li = el('li', item.released ? '' : 'soon');
-    li.dataset.lessonId = item.id;
+  const studyWord = (item, kind) => (item.type === 'drill' ? (kind === 'doing' ? 'ฝึกต่อ' : 'เริ่มฝึก') : kind === 'doing' ? 'เรียนต่อ' : 'เริ่มเรียน');
+  // A lesson on the path is one of: done, now (the lesson the continue card offers, which holds the
+  // big study button), todo (released, not finished) or lock (not released). due: the lesson that is now.
+  // A practice page is drawn the same way, without a number.
+  const stepRow = (item, due) => {
+    const isDrill = item.type === 'drill';
+    const st = stateOf(item);
+    const place = !item.released ? 'lock' : st.kind === 'done' ? 'done' : item === due ? 'now' : 'todo';
+    const li = el('li', isDrill ? place + ' drill' : place);
+    li.dataset[isDrill ? 'drillId' : 'lessonId'] = item.id;
     const row = el(item.released ? 'a' : 'div', 'row');
     if (item.released) row.setAttribute('href', pageOf(item));
-    const state = el('span', 'state', stateOf(item).text);
+    const state = el('span', 'state', st.text);
     state.dataset.lessonState = item.id;
     const title = el('span', 'title');
     // a draft: the page is written, the clip still has the trial voice
     if (item.draft) title.append(el('span', 'tag', 'ร่าง'), ' ');
     title.append(item.title);
-    if (item.kind) title.append(' ', el('span', 'kind', item.kind)); // Grammar, Reading, ...
-    row.append(el('span', 'no', numberOf(item)), title, state);
+    if (isDrill || item.kind) title.append(' ', el('span', 'kind', isDrill ? 'หน้าฝึก' : item.kind)); // Grammar, Reading, ...
+    row.append(el('span', 'no', isDrill ? '' : numberOf(item)), title, state);
     if (item.gain) row.append(el('span', 'gain', item.gain)); // what the learner can do after the lesson
     if (item.note) row.append(el('span', 'meta', item.note));
+    // The whole row is the link, so the study button and the review mark are parts of it, not links of their own.
+    if (place === 'now' || (place === 'todo' && st.kind === 'doing')) {
+      const counts = countsOf(item);
+      row.append(el('span', 'nums', counts.text));
+      if (place === 'now') row.append(meter(counts.pct), el('span', 'study', studyWord(item, st.kind)));
+    }
+    if (place === 'done') row.append(el('span', 'again', 'ทบทวน'));
     li.append(row);
     return li;
   };
@@ -115,9 +180,11 @@
   // changed(ticks) runs once a tick is stored, so the stage it belongs to can count it.
   const practiceRow = (item, ticked, changed) => {
     const li = el('li', 'practice');
+    li.id = 'task-' + item.id; // the continue card links here
     const row = el('label', 'row');
     const box = el('input');
     box.type = 'checkbox';
+    box.autocomplete = 'off'; // on Back the browser puts no old tick over what is stored
     box.dataset.practice = item.id;
     box.checked = ticked[item.id] === true;
     box.disabled = !canStore;
@@ -132,36 +199,171 @@
     });
     const no = el('span', 'no');
     no.append(box);
-    row.append(no, el('span', 'title', item.title), state);
+    const title = el('span', 'title', item.title);
+    if (item !== course.pretest) title.append(' ', el('span', 'kind', 'ข้อสอบจริง')); // the row stands among lessons
+    row.append(no, title, state);
+    if (item.gain && item !== course.pretest) row.append(el('span', 'gain', item.gain)); // the pretest has its own line, with a link
     li.append(row);
+    if (item !== course.pretest) { // outside the label, so following it does not tick the box
+      const where = el('p', 'gain'), link = el('a', 'to-scores', 'หาข้อสอบจริงได้จากไหน');
+      link.setAttribute('href', '#papers');
+      where.append(link);
+      li.append(where);
+    }
     return li;
   };
   // The pretest, first on the path: a tick box like any practice task, and a link down to the
   // score log for its score. The link sits outside the label, so following it does not tick the box.
   const pretestRow = (item, ticked) => {
-    const li = practiceRow(item, ticked);
+    const li = practiceRow(item, ticked, offerPretest);
     const gain = el('p', 'gain', item.gain ? item.gain + ' ' : '');
     const link = el('a', 'to-scores', 'ใส่คะแนนในตารางคะแนนซ้อม');
     link.setAttribute('href', '#scores');
     gain.append(link);
     li.append(gain);
     const list = el('ol', 'lessons pretest');
+    list.id = 'pretest'; // the continue card links here
     list.append(li);
     return list;
   };
 
-  function drawCourse() {
-    const next = nextLesson();
-    const ticked = ticks();
+  // A new learner (no released lesson opened or answered yet) who has not ticked the pretest is
+  // offered it under the study button.
+  function offerPretest(ticked) {
+    const fresh = lessons.every((l) => !l.item.released || stateOf(l.item).kind === 'new');
+    $('continue-pretest').hidden = !(course.pretest && fresh && ticked[course.pretest.id] !== true);
+  }
+
+  // One line that names the real-test task that is due and leads to its row, where it is ticked.
+  function offerTask(next, ticked) {
+    const task = next && dueTask(next, ticked), link = $('continue-task');
+    link.hidden = !task;
+    link.textContent = task ? 'ข้อสอบจริงที่ยังไม่ได้ทำ: ' + task.title.split(':')[0] : '';
+    if (task) link.setAttribute('href', '#task-' + task.id);
+  }
+  // The row may stand in a stage that is folded: open it before the browser goes there.
+  $('continue-task').addEventListener('click', () => {
+    const row = $($('continue-task').hash.slice(1));
+    if (row) row.closest('details').open = true;
+  });
+
+  // The continue card: the lesson to study next, its cover, its stage, how far the learner is
+  // inside it, and the one study button. Under it, how many lessons of the whole course are done.
+  function drawCard(next, ticked) {
     if (next) {
-      const no = numberOf(next.item), kind = stateOf(next.item).kind;
-      const button = $('continue');
+      const button = $('continue'), counts = countsOf(next.item);
       button.setAttribute('href', pageOf(next.item));
-      button.textContent = next.allDone ? 'ทบทวนบทที่ ' + no : kind === 'doing' ? 'เรียนต่อ บทที่ ' + no : 'เริ่มบทที่ ' + no;
-      $('continue-where').textContent = next.allDone
-        ? 'เรียนจบทุกบทที่เปิดแล้ว บทถัดไปยังไม่เปิด'
-        : 'ถึงช่วงที่ ' + next.stage.n + ' บทที่ ' + no + ' ' + next.item.title;
+      button.textContent = next.allDone ? 'ทบทวน' : studyWord(next.item, stateOf(next.item).kind);
+      const isDrill = next.item.type === 'drill'; // a practice page has no clip, so no cover picture
+      $('continue-cover-link').hidden = isDrill;
+      $('continue-cover-link').setAttribute('href', pageOf(next.item));
+      // the cover picture is made here, so the page never holds an image of the wrong lesson
+      let cover = $('continue-cover');
+      if (!cover) {
+        cover = el('img');
+        cover.id = 'continue-cover';
+        cover.alt = '';
+        cover.loading = 'lazy';
+        $('continue-cover-link').append(cover);
+      }
+      if (isDrill) cover.removeAttribute('src'); else cover.setAttribute('src', 'media/lesson-' + next.item.id + '.jpg');
+      $('continue-stage').textContent = next.allDone ? (lessons.every((l) => l.item.released) ? 'เรียนจบครบทุกบทแล้ว' : 'เรียนจบทุกบทที่เปิดแล้ว บทถัดไปยังไม่เปิด') : 'ช่วงที่ ' + next.stage.n + ' ' + next.stage.title;
+      $('continue-where').textContent = isDrill ? next.item.title : 'บทที่ ' + numberOf(next.item) + ' ' + next.item.title;
+      $('continue-nums').textContent = counts.text;
+      fill($('continue-bar'), counts.pct);
     }
+    offerPretest(ticked);
+    offerTask(next, ticked);
+    const done = lessons.filter((l) => stateOf(l.item).kind === 'done').length;
+    $('course-done').textContent = 'เรียนจบ ' + done + ' จาก ' + lessons.length + ' บท';
+    fill($('course-bar'), lessons.length ? Math.round(100 * done / lessons.length) : 0);
+  }
+
+  // ---- the greeting: ielts.profile = { name, at } ----
+  const nameForm = $('name-form'), nickIn = $('name-in'), nameEdit = $('name-edit');
+  const nameOf = () => { const p = read(PREFIX + 'profile'); return plain(p) && typeof p.name === 'string' ? p.name.trim().slice(0, 40) : ''; };
+  const drawName = (editing) => {
+    const name = nameOf();
+    // a learner may type the คุณ too (a name such as คุณากร keeps it: there a vowel follows)
+    $('hello-name').textContent = name ? 'สวัสดี คุณ' + name.replace(/^คุณ\s*(?=[ก-ฮเ-ไA-Za-z])/, '') : 'สวัสดี';
+    nameForm.hidden = !canStore || !(editing || !name);
+    nameEdit.hidden = !canStore || !nameForm.hidden;
+    if (document.activeElement !== nickIn || !editing) nickIn.value = name; // what is being typed stays
+    $('name-msg').textContent = '';
+  };
+  nameEdit.addEventListener('click', () => { drawName(true); nickIn.focus(); nickIn.select(); });
+  nameForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!nickIn.value.trim() && !nameOf()) { $('name-msg').textContent = 'พิมพ์ชื่อก่อน แล้วกดบันทึก'; nickIn.focus(); return; }
+    if (!write(PREFIX + 'profile', { name: nickIn.value.trim().slice(0, 40), at: Date.now() })) { $('storage-note').hidden = false; return; }
+    drawName();
+    if (!nameEdit.hidden) nameEdit.focus();
+  });
+
+  // What the answers of a page say. right and answered are what its row on the path counts. met also
+  // counts a question tried or opened again and still open; first counts those right at the first try. A pick of a set that is not checked yet ({ v }) is no answer.
+  const resultOf = (item) => {
+    const stored = progress.readLesson(item.id), most = item.questions || 0;
+    const all = stored ? Object.values(stored.answers).filter(plain) : [];
+    const met = all.filter((a) => typeof a.ok === 'boolean' || a.tries > 0);
+    const cap = (list) => Math.min(list.length, most);
+    return {
+      right: cap(all.filter((a) => a.ok === true)), answered: cap(all.filter((a) => typeof a.ok === 'boolean')),
+      met: cap(met), first: cap(met.filter((a) => a.ok === true && !(a.tries > 1))),
+    };
+  };
+  const nameOfPage = (item) => (item.type === 'drill' ? 'หน้าฝึก ' : 'บทที่ ' + numberOf(item) + ' ') + item.title;
+
+  // answers before a page is judged; questions not right yet, and their share, that make a weak point; pages listed
+  const ENOUGH = 5, PATTERN = 2, SHARE = .3, SHOWN = 5;
+  function drawResults(next) {
+    const results = steps.filter((s) => s.item.released).map(({ item }) => ({ item, ...resultOf(item) }));
+    const sum = (key, list = results) => list.reduce((n, r) => n + r[key], 0);
+    const left = lessons.filter((l) => stateOf(l.item).kind !== 'done').length;
+    const toStudy = lessons.filter((l) => l.item.released && stateOf(l.item).kind !== 'done').length;
+    if (next) {
+      const drill = next.item.type === 'drill', doing = stateOf(next.item).kind === 'doing';
+      $('hello-next').textContent = next.allDone ? (left ? 'เรียนจบทุกบทที่เปิดแล้ว กลับมาทบทวนบทไหนก็ได้' : 'เรียนจบครบทุกบทแล้ว กลับมาทบทวนบทไหนก็ได้')
+        : (left ? '' : 'เรียนจบครบทุกบทแล้ว ') + 'วันนี้มี' + nameOfPage(next.item) + ' ให้' + (drill ? (doing ? 'ทำต่อ' : 'ทำ') : doing ? 'เรียนต่อ' : 'เริ่มเรียน')
+          + (toStudy ? ' เหลืออีก ' + toStudy + ' บท' : '');
+    }
+    const answered = sum('answered');
+    $('hello-score').textContent = answered ? 'คะแนนของคุณ ถูก ' + sum('right') + ' จาก ' + answered + ' ข้อที่ทำแล้ว' : 'ยังไม่มีคะแนน ทำแบบฝึกข้อแรกแล้วคะแนนจะขึ้นตรงนี้';
+
+    const judged = results.filter((r) => r.met >= ENOUGH);
+    const missed = (r) => r.met - r.right; // trying a question again until it is right takes it off
+    const weak = judged.filter((r) => missed(r) >= PATTERN && missed(r) / r.met >= SHARE).sort((a, b) => missed(b) / b.met - missed(a) / a.met || missed(b) - missed(a)).slice(0, SHOWN);
+    $('hello-weak').hidden = !weak.length;
+    $('weak-empty').hidden = !!weak.length;
+    $('weak-empty').textContent = judged.length ? 'ยังไม่มีหน้าไหนที่พลาดบ่อย เรียนต่อได้เลย' : 'ยังบอกไม่ได้ ทำแบบฝึกในบทเดียวกันอย่างน้อย ' + ENOUGH + ' ข้อก่อน แล้วกลับมาดูตรงนี้';
+    $('weak-pages').replaceChildren(...weak.map((r) => {
+      const li = el('li'), link = el('a', 'button quiet', 'กลับไปทบทวน'), words = el('div');
+      link.setAttribute('href', pageOf(r.item) + '?step=99'); // the last step, where the missed questions are listed
+      link.setAttribute('aria-label', 'กลับไปทบทวน ' + nameOfPage(r.item));
+      words.append(el('span', 'what', nameOfPage(r.item)), ' ', el('span', 'miss', 'ยังไม่ถูก ' + missed(r) + ' จาก ' + r.met + ' ข้อ'));
+      li.append(words, link);
+      return li;
+    }));
+    const skillOf = (item) => (item.type === 'drill' ? item.skill : item.kind);
+    const skills = [...new Set(results.map((r) => skillOf(r.item)))].filter(Boolean)
+      .map((skill) => { const list = results.filter((r) => skillOf(r.item) === skill); return { skill, met: sum('met', list), first: sum('first', list) }; })
+      .filter((s) => s.met);
+    $('weak-skills-title').hidden = !skills.length;
+    $('weak-skills').replaceChildren(...skills.map((s) => {
+      const li = el('li');
+      li.append(el('b', '', s.skill), ' ', el('span', '', 'ถูกตั้งแต่ครั้งแรก ' + s.first + ' จาก ' + s.met + ' ข้อ'), meter(Math.round(100 * s.first / s.met)));
+      return li;
+    }));
+  }
+
+  // keep: drawn again for the back/forward cache, so the stages stay exactly as the learner left them
+  function drawCourse({ keep = false } = {}) {
+    const next = nextStep();
+    const ticked = ticks();
+    drawCard(next, ticked);
+    drawName(!nameForm.hidden && nameForm.contains(document.activeElement));
+    drawResults(next);
+    const due = next && !next.allDone ? next.item : null; // when every released lesson is finished, none is due
     // Drawn again after a restore: the stages the learner has open stay open.
     const openNow = [...stagesBox.querySelectorAll('details.stage[open]')].map((d) => d.dataset.stage);
     stagesBox.textContent = '';
@@ -169,7 +371,8 @@
     course.stages.forEach((stage) => {
       const group = el('details', 'stage');
       group.dataset.stage = stage.n;
-      group.open = openNow.includes(String(stage.n)) || (!!next && next.stage === stage);
+      // the stage of the next step, and that of a task the address names (the page may be loaded again there)
+      group.open = openNow.includes(String(stage.n)) || (!keep && ((!!next && next.stage === stage) || stage.items.some((i) => location.hash === '#task-' + i.id)));
       const label = el('span', 'st-state', stageState(stage, ticked));
       // the spaces between the parts are for the text read aloud; the layout spaces them itself.
       // The name and the skills are one block, so on a narrow screen the skills wrap under the name.
@@ -179,12 +382,10 @@
       const head = el('summary');
       head.append(name, ' ', label);
       if (stage.goal) head.append(' ', el('span', 'st-goal', 'เป้า: ' + stage.goal));
-      const lessonList = el('ol', 'lessons');
-      const taskList = el('ol', 'lessons tasks');
-      const recount = (now) => { label.textContent = stageState(stage, now); };
-      stage.items.forEach((item) => (item.type === 'lesson' ? lessonList.append(lessonRow(item)) : taskList.append(practiceRow(item, ticked, recount))));
-      group.append(head, lessonList);
-      if (taskList.children.length) group.append(el('p', 'tasks-head', 'ฝึกกับข้อสอบจริง'), taskList);
+      const list = el('ol', 'lessons'); // one list, in the order of the path
+      const recount = (now) => { label.textContent = stageState(stage, now); offerTask(next, now); };
+      stage.items.forEach((item) => list.append(item.type === 'practice' ? practiceRow(item, ticked, recount) : stepRow(item, due)));
+      group.append(head, list);
       stagesBox.append(group);
     });
   }
@@ -278,7 +479,7 @@
   const saveBtn = $('backup-save'), openBtn = $('backup-open'), fileIn = $('backup-file'), backupMsg = $('backup-msg');
   const confirmBox = $('backup-confirm'), summary = $('backup-summary'), warn = $('backup-warn');
   const UNCHANGED = 'ข้อมูลในเบราว์เซอร์ไม่ถูกเปลี่ยน';
-  const NOT_OURS = 'ไฟล์นี้ไม่ใช่ไฟล์สำรองของสมุดติว IELTS';
+  const NOT_OURS = 'ไฟล์นี้ไม่ใช่ไฟล์สำรองของกูเทพอิง';
   const BROKEN = 'ไฟล์สำรองนี้เสียหรือถูกแก้ จึงไม่กู้ให้';
 
   saveBtn.addEventListener('click', () => {
@@ -321,8 +522,16 @@
   const contents = (data) => {
     let scores = [];
     try { scores = cleanMocks(JSON.parse(data[PREFIX + 'mocks'])); } catch (e) { /* no score list */ }
+    // the full test of mock.html: which skills it holds, and when it was last worked on
+    let test = {};
+    try { test = JSON.parse(data[PREFIX + 'mocktest']) || {}; } catch (e) { /* no full test */ }
+    const past = Array.isArray(test.history) ? test.history : [], skills = plain(test.skills) ? test.skills : {};
+    const names = ['listening', 'reading', 'writing', 'speaking'].filter((s) => plain(skills[s]) || past.some((h) => h && h.skill === s)).map((s) => s[0].toUpperCase() + s.slice(1));
+    const times = Object.values(skills).filter(plain).flatMap((s) => [s.startedAt, s.handedAt]).concat(past.map((h) => h && h.at)).filter(Number.isFinite);
     return {
-      text: 'ความคืบหน้า ' + Object.keys(data).filter((k) => k.startsWith(PREFIX + 'lesson.')).length + ' บท และคะแนนซ้อม ' + scores.length + ' รายการ',
+      lastTest: times.length ? Math.max(...times) : 0,
+      test: names.length ? ' และข้อสอบเต็มชุด ' + names.join(', ') : '',
+      text: 'ความคืบหน้า ' + Object.keys(data).filter((k) => k.startsWith(PREFIX + 'lesson.')).length + ' หน้า และคะแนนซ้อม ' + scores.length + ' รายการ',
       lastScore: scores.map((m) => m.date).sort().pop() || null,
     };
   };
@@ -335,19 +544,22 @@
     try { current = ours(); } catch (e) { say(backupMsg, 'อ่านข้อมูลในเบราว์เซอร์ไม่ได้ จึงกู้ไม่ได้', 'bad'); return; }
     const inFile = contents(checked.data), here = contents(current);
     const saved = new Date(checked.exportedAt);
+    const joins = !!window.Account && Account.state.status === 'in'; // account.js merges the file with the account
     const fileDay = typeof checked.exportedAt === 'string' && !Number.isNaN(saved.getTime()) ? isoDay(saved) : null;
     summary.textContent = '';
     summary.append(
-      el('p', '', (fileDay ? 'ไฟล์สำรองวันที่ ' + thaiDay(fileDay) : 'ไฟล์สำรองนี้ไม่บอกวันที่') + ' มี' + inFile.text),
-      el('p', '', 'ตอนนี้เบราว์เซอร์นี้มี' + here.text),
-      el('p', '', 'ถ้ากู้ ข้อมูลตอนนี้จะถูกแทนที่ด้วยข้อมูลในไฟล์ทั้งหมด'),
+      el('p', '', (fileDay ? 'ไฟล์สำรองวันที่ ' + thaiDay(fileDay) : 'ไฟล์สำรองนี้ไม่บอกวันที่') + ' มี' + inFile.text + inFile.test),
+      el('p', '', 'ตอนนี้เบราว์เซอร์นี้มี' + here.text + here.test),
+      el('p', '', joins ? 'ถ้ากู้ ข้อมูลในไฟล์จะรวมกับข้อมูลในบัญชี ของที่มีอยู่ไม่หาย' : 'ถ้ากู้ ข้อมูลตอนนี้จะถูกแทนที่ด้วยข้อมูลในไฟล์ทั้งหมด'),
       // a lesson page that is still open keeps its own copy of the progress and writes it back when it is left
       el('p', '', 'ถ้ามีหน้าบทเรียนเปิดค้างอยู่ในแท็บอื่น ให้ปิดแท็บบทเรียนนั้นก่อนกู้'),
     );
-    // The only dated thing in storage is a score, so that is what can be seen to be newer than the file.
+    // Scores and the full test have dates, so those are what can be seen to be newer than the file.
     const newer = !!fileDay && !!here.lastScore && here.lastScore > fileDay;
+    const newerTest = !!here.lastTest && (!fileDay || here.lastTest > saved.getTime());
     warn.textContent = newer ? 'ระวัง ตอนนี้มีคะแนนซ้อมวันที่ ' + thaiDay(here.lastScore) + ' ซึ่งใหม่กว่าไฟล์สำรอง ถ้ากู้ คะแนนนั้นจะหาย' : '';
-    warn.hidden = !newer;
+    if (newerTest) warn.textContent += (newer ? ' ' : 'ระวัง ') + 'ข้อสอบเต็มชุดที่ทำไว้ในเบราว์เซอร์นี้ใหม่กว่าไฟล์สำรอง ถ้ากู้ คำตอบและคะแนนชุดนั้นจะหาย';
+    warn.hidden = joins || (!newer && !newerTest);
     pending = checked.data;
     say(backupMsg, '');
     confirmBox.hidden = false;
@@ -386,7 +598,11 @@
     if (!pending) return;
     const data = pending;
     closeConfirm();
-    if (restore(data)) say(backupMsg, 'กู้ข้อมูลจากไฟล์แล้ว', 'good');
+    if (restore(data)) {
+      const signedIn = !!window.Account && Account.state.status === 'in';
+      say(backupMsg, 'กู้ข้อมูลจากไฟล์แล้ว' + (signedIn ? ' และรวมกับข้อมูลในบัญชี' : ''), 'good');
+      window.dispatchEvent(new CustomEvent('progress:restored'));
+    }
     else say(backupMsg, 'กู้ข้อมูลไม่สำเร็จ เบราว์เซอร์ไม่ยอมให้เขียนข้อมูล ข้อมูลเดิมถูกใส่กลับแล้ว', 'bad');
     drawCourse();
     drawScores();
@@ -407,6 +623,27 @@
     openBtn.disabled = true;
     say(backupMsg, 'สำรองและกู้ข้อมูลไม่ได้ เพราะเบราว์เซอร์นี้ไม่ยอมให้เก็บข้อมูล', 'bad');
   }
+
+  // A page restored from the back/forward cache (the browser's back button) still shows what it
+  // showed when it was left; the lesson studied since then has changed the progress.
+  // Coming back with the back button: draw the progress as it is now, and put the focus back on the same row.
+  window.addEventListener('pageshow', (e) => {
+    if (!e.persisted) return;
+    const marks = ['data-lesson-id', 'data-drill-id', 'data-practice', 'data-stage'];
+    const was = document.activeElement && document.activeElement.closest && document.activeElement.closest(marks.map((m) => '[' + m + ']').join());
+    const mark = was && marks.find((m) => was.hasAttribute(m));
+    const key = mark && '[' + mark + '="' + was.getAttribute(mark) + '"]';
+    const focusedTag = document.activeElement && document.activeElement.tagName;
+    drawCourse({ keep: true });
+    drawScores();
+    if (!key) return;
+    const row = stagesBox.querySelector(key);
+    const target = row && (row.matches('details') ? row.querySelector('summary') : focusedTag === 'INPUT' ? row.querySelector('input') || row : row.matches('a, input') ? row : row.querySelector('a, input'));
+    if (target) target.focus({ preventScroll: true });
+  });
+
+  // account.js took over progress made on another device, or someone signed in or out
+  window.addEventListener('account:applied', () => { drawCourse({ keep: true }); drawScores(); });
 
   drawCourse();
   drawScores();
